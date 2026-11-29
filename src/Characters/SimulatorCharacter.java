@@ -114,19 +114,12 @@ public class SimulatorCharacter {
     }
 
     /**
-     * Méthode qui fait déplacer les personnages
-     */
-    public void move() {
-        // TODO : Se deplace dans les divers batiments
-    }
-
-    /**
      * Méthode qui fait faire manger les personnages
      * @param food
      * @return true ou false selon les cas
      */
     public boolean eat(Food food) {
-        if (sleep()) {
+        if (!sleep()) {
             System.out.println(getName() + " mange...");
             return true;
         }
@@ -143,10 +136,10 @@ public class SimulatorCharacter {
     public boolean sleep() {
         if (isTirednessMeter()) {
             System.out.println(getName() + " s'endort...");
-            return false;
+            return true;
         }
         else {
-            return true;
+            return false;
         }
     }
 
@@ -155,7 +148,7 @@ public class SimulatorCharacter {
      * @return false ou true selon les cas
      */
     public boolean doActivity() {
-        if (sleep() || !eat(new Food(FoodType.BISCUIT))) {
+        if (!sleep() || !eat(new Food(FoodType.BISCUIT))) {
             System.out.println(getName() + " pars faire son activité...");
             return true;
         }
@@ -176,7 +169,7 @@ public class SimulatorCharacter {
             magic += 10;
         }
         else {
-            System.out.println(getName() + " ne s'amuse pas et perd de la magie de Noel");
+            System.out.println(getName() + " ne fait rien, sa magie descend.");
             magic -= 10;
         }
         return magic;
