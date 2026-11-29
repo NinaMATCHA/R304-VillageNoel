@@ -5,7 +5,7 @@ import Abilities.Worker;
 
 public class Reindeer extends Creature implements Worker, Entertainable {
 
-    public Reindeer(String Name, String Sexe, String Race, int Age, int HungerMeter, boolean TirednessMeter, int Magic) {
-        super(Name, Sexe, Race, Age, HungerMeter, TirednessMeter, Magic);
+    public Reindeer(String name, String sexe, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, sexe, race, age, hungerMeter, tirednessMeter, magic);
     }
 }

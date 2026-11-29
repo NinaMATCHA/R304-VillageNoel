@@ -8,7 +8,7 @@ import Characters.SimulatorCharacter;
 
 public class Elf extends Humanoid implements Worker {
 
-    public Elf(String Name, String Sexe, String Race, int Age, int HungerMeter, boolean TirednessMeter, int Magic) {
-        super(Name, Sexe, Race, Age, HungerMeter, TirednessMeter, Magic);
+    public Elf(String name, String sexe, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, sexe, race, age, hungerMeter, tirednessMeter, magic);
     }
 }

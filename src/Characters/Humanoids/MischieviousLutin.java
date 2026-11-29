@@ -4,8 +4,8 @@ import java.util.Random;
 
 public class MischieviousLutin extends Lutin {
 
-    public MischieviousLutin(String Name, String Sexe, String Race, int Age, int HungerMeter, boolean TirednessMeter, int Magic) {
-        super(Name, Sexe, Race, Age, HungerMeter, TirednessMeter, Magic);
+    public MischieviousLutin(String name, String sexe, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, sexe, race, age, hungerMeter, tirednessMeter, magic);
     }
 
     /**
