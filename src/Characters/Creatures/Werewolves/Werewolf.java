@@ -9,40 +9,39 @@ public class Werewolf extends Creature {
         ADULT(2),
         OLD(0.5)
     }
+
     public enum Rank {
         ALPHA(1),
         BETA(2),
         GAMMA(3),
         OMEGA(4)
     }
+
     private Rank rank;
     private AgeCat ageCat;
     private int strength;
     private int dominationFactor;
     private int level;
     private int impetuosityFactor;
-    private String clan;
+    private Pack pack;
 
-    public Werewolf(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+    public Werewolf(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter,
+            int magic) {
         super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
     }
 
-    public Werewolf(AgeCat ageCat, int strength, int dominationFactor, Rank rank, int impetuosityFactor, String clan) {
+    public Werewolf(AgeCat ageCat, int strength, int dominationFactor, Rank rank, int impetuosityFactor, Pack pack) {
         this.ageCat = ageCat;
         this.strength = strength;
         this.dominationFactor = dominationFactor;
         this.rank = rank;
         this.impetuosityFactor = impetuosityFactor;
-        this.clan = clan;
-        this.level = calculateLevel();
+        this.pack = pack;
+        calculateLevel();
     }
 
-    private int calculateLevel() {
-        return this.strength + this.dominationFactor + this.rank.ordinal();
-    }
-
-    public Sexe getGender() {
-        return this.gender;
+    private void calculateLevel() {
+        this.level = this.strength + this.dominationFactor + this.rank.ordinal();
     }
 
     public AgeCat getAgeCat() {
@@ -57,21 +56,21 @@ public class Werewolf extends Creature {
         return this.level;
     }
 
-    public int getstrength(){
+    public int getstrength() {
         return this.strength;
     }
 
     public void setRank(Rank rank) {
         this.rank = rank;
-        this.calculerlevel();
+        calculateLevel();
     }
 
-    public String getClan() {
-        return this.clan;
+    public String getPack() {
+        return this.pack;
     }
 
-    public void setClan(String clan) {
-        this.clan = clan;
+    public void setPack(String pack) {
+        this.pack = pack;
     }
 
     @Override
@@ -93,25 +92,28 @@ public class Werewolf extends Creature {
         System.out.println("J'entends un hurlement au loin... *img depressive de loup random*");
     }
 
-    public void domination(Werewolf other) {
+    public boolean domination(Werewolf other) {
         if (other.getRank() == Rank.ALPHA && other.getGender() == Gender.F) {
-            System.out.println("Impossible : c'est la femelle alpha !");}
-        else if (impetuosityFactor * strength <= other.getstrength()){
-                System.out.println("Impossible : l'adversaire semble trop fort...");
-        }
-        else if( other.getRank() == Rank.OMEGA || other.getLevel() < this.getLevel()) {
+            System.out.println("Impossible : c'est la femelle alpha !");
+            return false;
+        } else if (impetuosityFactor * strength <= other.getstrength()) {
+            System.out.println("Impossible : l'adversaire semble trop fort...");
+            return false;
+        } else if (other.getRank() == Rank.OMEGA || other.getLevel() < this.getLevel()) {
             System.out.println("Domination");
             this.dominationFactor += 1;
             other.dominationFactor += -1;
-            if(this.getRank().ordinal() > other.getRank().ordinal()){
+            if (this.getRank().ordinal() > other.getRank().ordinal()) {
                 Rank tmp = this.getRank();
                 this.setRank(other.getRank());
                 other.setRank(tmp);
                 System.out.println("Rang echange : " + this.getRank());
+                calculateLevel();
                 System.out.println("level : " + this.getLevel());
+                return true;
             }
-        }
-        else {
+        } else {
+            return false;
         }
     }
 }

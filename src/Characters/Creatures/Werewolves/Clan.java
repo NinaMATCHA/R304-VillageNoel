@@ -1,22 +1,75 @@
-import java.util.Random;
-
 public class Clan {
-    private AlphaCouple couple;
-    private Werewolf[] members;
+    private String name;
+    private List<Pack> packs;
 
-    public Clan(AlphaCouple couple, Werewolf[] members) {
-        this.couple = couple;
-        this.members = members;
+    public Clan(String name, List<Pack> packs) {
+        this.name = name;
+        this.packs = packs;
     }
 
-    public void reproduire(Werewolf male, Werewolf female) {
-        System.out.println("Le couple alpha se reproduit !");
-        Random random = new Random();
-        int nbBaby = random.nextInt(7-1) + 1;
-        System.out.println("Le couple alpha a eu " + nbBaby + " bébés !");
-        for (int i = 0; i < nbBaby; i++) {
-            membres[i] = new Werewolf("sex", 10, 10, 10, "clan");
-        }
+    public String getName() {
+        return name;
+    }
 
+    public List<Pack> getPacks() {
+        return packs;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder string = new StringBuilder();
+        string.append("Nom du clan : ");
+        string.append(name);
+        string.append("\n");
+        for (Pack pack : packs) {
+            string.append(pack.toString());
+            string.append("\n");
+        }
+        return string.toString();
+    }
+
+    public void newPack(Pack newPack) {
+        this.packs.add(newPack);
+    }
+
+    public void removePack(Pack pack) {
+        this.packs.remove(pack);
+    }
+
+    public void loveSeason() {
+        for (Pack pack : packs) {
+            Werewolf male = pack.getCouple().getMale();
+            Werewolf female = pack.getCouple().getFemale();
+            pack.reproduce(male, female);
+        }
+    }
+
+    public void evolvePacks() {
+        for (Pack pack : packs) {
+            Werewolf male = pack.getCouple().getMale();
+            Werewolf female = pack.getCouple().getFemale();
+            for ( Werewolf member : pack.getMembers()) {
+                if (member.domination(male) && member.getGender() == Gender.MALE) {
+                    pack.newHierarchy(new AlphaCouple(member, female));
+                }
+            }
+        }
+    }
+
+    public void ageWerewolves() {
+        // Rend plus agé les membres de chaque meute
+        for (Pack pack : packs) {
+            for (Werewolf member : pack.getMembers()) {
+                member.setAge(member.getAge() + 1);
+            }
+        }
+    }
+
+    public void  generateHowls() {
+        // genere hurlements pour chaque meute
+    }
+
+    public void transformWerewolves() {
+        // transforme les humains en loup-garou
     }
 }
