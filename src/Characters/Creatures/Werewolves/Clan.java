@@ -7,7 +7,6 @@ public class Clan {
     public Clan(AlphaCouple couple, Werewolf[] members) {
         this.couple = couple;
         this.members = members;
-
     }
 
     public void reproduire(Werewolf male, Werewolf female) {

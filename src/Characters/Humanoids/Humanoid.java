@@ -8,8 +8,8 @@ public abstract class Humanoid extends SimulatorCharacter {
         super();
     }
 
-    public Humanoid(String name, String sexe, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
-        super(name, sexe, race, age, hungerMeter, tirednessMeter, magic);
+    public Humanoid(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
     }
 
     /**

@@ -16,7 +16,7 @@ public class FemaleCabin extends SimulatorBuilding {
      */
     @Override
     public boolean canAccept(SimulatorCharacter character) {
-        if (character instanceof Humanoid && character.getSexe().equals("Female")) {
+        if (character instanceof Humanoid && character.getGender().equals("Female")) {
             return true;
         } else {
             return false;

@@ -16,7 +16,7 @@ public class SimulatorCharacter {
     // --- VARIABLES ---
 
     private String name;
-    private String sexe;
+    public enum Gender {M, F}
     private String race;
     private int age;
     private int hungerMeter;
@@ -27,7 +27,7 @@ public class SimulatorCharacter {
 
     public SimulatorCharacter() {
         this.name = "";
-        this.sexe = "";
+        this.gender = "";
         this.race = "";
         this.age = 0;
         this.hungerMeter = 0;
@@ -35,9 +35,9 @@ public class SimulatorCharacter {
         this.magic = 0;
     }
 
-    public SimulatorCharacter(String name, String sexe, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+    public SimulatorCharacter(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
         this.name = name;
-        this.sexe = sexe;
+        this.gender = gender;
         this.race = race;
         this.age = age;
         this.hungerMeter = hungerMeter;
@@ -55,12 +55,12 @@ public class SimulatorCharacter {
         this.name = name;
     }
 
-    public String getSexe() {
-        return sexe;
+    public String getGender() {
+        return gender;
     }
 
-    public void setSexe(String sexe) {
-        this.sexe = sexe;
+    public void setGender(Gender gender) {
+        this.gender = gender;
     }
     
     public String getRace() {
@@ -109,7 +109,7 @@ public class SimulatorCharacter {
      * Méthode qui fait les bruits des créatures
      * @param race
      */
-    public void doNoice(String race) {
+    public void doNoise(String race) {
         System.out.println("Coucou, je suis " + getRace() + ", je m'appelle " + getName() + " et j'ai " + getAge());
     }
 

@@ -4,8 +4,8 @@ import Abilities.Entertainable;
 
 public class ChildVisitor extends Humanoid implements Entertainable {
 
-    public ChildVisitor(String name, String sexe, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
-        super(name, sexe, race, age, hungerMeter, tirednessMeter, magic);
+    public ChildVisitor(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
     }
 
     /**

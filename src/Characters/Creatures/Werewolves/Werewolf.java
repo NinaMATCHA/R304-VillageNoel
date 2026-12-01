@@ -3,9 +3,8 @@ package Characters.Creatures;
 import Abilities.Entertainable;
 import Abilities.Worker;
 
-public class Werewolf extends Creature implements Worker, Entertainable {
-    public enum Sex {M, F}
-    public enum Age {
+public class Werewolf extends Creature {
+    public enum AgeCat {
         YOUNG(1),
         ADULT(2),
         OLD(0.5)
@@ -16,22 +15,20 @@ public class Werewolf extends Creature implements Worker, Entertainable {
         GAMMA(3),
         OMEGA(4)
     }
-    private Sex sex;
     private Rank rank;
-    private Age age;
+    private AgeCat ageCat;
     private int strength;
     private int dominationFactor;
     private int level;
     private int impetuosityFactor;
     private String clan;
 
-    public Werewolf(String Name, String Sexe, String Race, int Age, int HungerMeter, boolean TirednessMeter, int Magic) {
-        super(Name, Sexe, Race, Age, HungerMeter, TirednessMeter, Magic);
+    public Werewolf(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
     }
 
-    public Werewolf(Sex sex, Age age, int strength, int dominationFactor, Rank rank, int impetuosityFactor, String clan) {
-        this.sex = sex;
-        this.age = age;
+    public Werewolf(AgeCat ageCat, int strength, int dominationFactor, Rank rank, int impetuosityFactor, String clan) {
+        this.ageCat = ageCat;
         this.strength = strength;
         this.dominationFactor = dominationFactor;
         this.rank = rank;
@@ -44,12 +41,12 @@ public class Werewolf extends Creature implements Worker, Entertainable {
         return this.strength + this.dominationFactor + this.rank.ordinal();
     }
 
-    public Sexe getSex() {
-        return this.sex;
+    public Sexe getGender() {
+        return this.gender;
     }
 
-    public Age getAge() {
-        return this.age;
+    public AgeCat getAgeCat() {
+        return this.ageCat;
     }
 
     public Rank getRank() {
@@ -80,14 +77,11 @@ public class Werewolf extends Creature implements Worker, Entertainable {
     @Override
     public String toString() {
         return "Werewolf{"
-                + "sexe='" + this.sexe + '\''
-                + ", age=" + this.age
                 + ", strength=" + this.strength
                 + ", dominationFactor=" + this.dominationFactor
                 + ", rank=" + this.rank
                 + ", level=" + this.level
                 + ", impetuosityFactor=" + this.impetuosityFactor
-                + ", clan='" + this.clan + '\''
                 + '}';
     }
 
@@ -100,7 +94,7 @@ public class Werewolf extends Creature implements Worker, Entertainable {
     }
 
     public void domination(Werewolf other) {
-        if (other.getRank() == Rank.ALPHA && other.getSex() == Sex.F) {
+        if (other.getRank() == Rank.ALPHA && other.getGender() == Gender.F) {
             System.out.println("Impossible : c'est la femelle alpha !");}
         else if (impetuosityFactor * strength <= other.getstrength()){
                 System.out.println("Impossible : l'adversaire semble trop fort...");
