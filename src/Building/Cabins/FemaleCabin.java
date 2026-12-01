@@ -16,7 +16,7 @@ public class FemaleCabin extends Cabin {
      */
     @Override
     public boolean canAccept(SimulatorCharacter character) {
-        return (character instanceof Humanoid && character.getGender().equals("F"));
+        return (character instanceof Humanoid && character.getGender().equals(Gender.F));
     }
 
 }
