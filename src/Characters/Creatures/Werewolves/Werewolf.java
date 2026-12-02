@@ -74,7 +74,7 @@ public class Werewolf extends Creature {
         return this.pack;
     }
 
-    public void setPack(String pack) {
+    public void setPack(Pack pack) {
         this.pack = pack;
     }
 
@@ -121,5 +121,6 @@ public class Werewolf extends Creature {
         } else {
             return false;
         }
+        return false;
     }
 }

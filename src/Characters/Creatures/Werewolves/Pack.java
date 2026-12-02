@@ -1,11 +1,13 @@
 package Characters.Creatures.Werewolves;
 import java.util.Random;
+import java.util.ArrayList;
+import Characters.SimulatorCharacter.Gender;
 
 public class Pack {
     private AlphaCouple couple;
-    private List<Werewolf> members;
+    private ArrayList<Werewolf> members;
 
-    public Pack(AlphaCouple couple, List<Werewolf> members) {
+    public Pack(AlphaCouple couple, ArrayList<Werewolf> members) {
         this.couple = couple;
         this.members = members;
     }
@@ -16,7 +18,18 @@ public class Pack {
         int nbBaby = random.nextInt(7 - 1) + 1;
         System.out.println("Le couple alpha a eu " + nbBaby + " bébés !");
         for (int i = 0; i < nbBaby; i++) {
-            members.add(new Werewolf("sex", 10, 10, 10, "clan"));
+            Werewolf baby = new Werewolf(
+                    Werewolf.AgeCat.YOUNG,
+                    random.nextInt(5) + 1,
+                    0,
+                    Werewolf.Rank.OMEGA,
+                    random.nextInt(3) + 1,
+                    this
+            );
+            baby.setName("Louveteau " + (i + 1));
+            baby.setGender(random.nextBoolean() ? Gender.M : Gender.F);
+
+            members.add(baby);
         }
     }
 
@@ -29,7 +42,7 @@ public class Pack {
         string.append(couple.getFemale());
         string.append(" ");
         string.append("Membres : ");
-        for (String member : members) {
+        for (Werewolf member : members) {
             string.append(member.getName());
             string.append(" ");
         }
@@ -50,5 +63,13 @@ public class Pack {
         this.couple = newAlpha;
         this.members.remove(newAlpha.getMale());
         this.members.remove(newAlpha.getFemale());
+    }
+
+    public AlphaCouple getCouple() {
+        return couple;
+    }
+
+    public ArrayList<Werewolf> getMembers() {
+        return members;
     }
 }
