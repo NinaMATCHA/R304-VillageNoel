@@ -1,7 +1,6 @@
-package Characters.Creatures;
+package Characters.Creatures.Werewolves;
 
-import Abilities.Entertainable;
-import Abilities.Worker;
+import Characters.Creatures.Creature;
 
 /**
  * Représente un lycanthrope
@@ -12,19 +11,25 @@ public class Werewolf extends Creature {
      * Catégories d'âge d'un lycanthrope
      */
     public enum AgeCat {
-        YOUNG,
-        ADULT,
-        OLD
+        YOUNG(1.0),
+        ADULT(2.0),
+        OLD( 0.5);
+
+        AgeCat(double i) {
+        }
     }
 
     /**
      * Rang d'un lycanthrope
      */
     public enum Rank {
-        ALPHA,
-        BETA,
-        GAMMA,
-        OMEGA
+        ALPHA(1),
+        BETA(2),
+        GAMMA(3),
+        OMEGA(4);
+
+        Rank(int i) {
+        }
     }
 
     private Rank rank;
@@ -86,7 +91,7 @@ public class Werewolf extends Creature {
         return this.strength;
     }
 
-    public String getPack() {
+    public Pack getPack() {
         return this.pack;
     }
 
@@ -95,7 +100,7 @@ public class Werewolf extends Creature {
         calculateLevel();
     }
 
-    public void setPack(String pack) {
+    public void setPack(Pack pack) {
         this.pack = pack;
     }
 
@@ -111,7 +116,7 @@ public class Werewolf extends Creature {
     }
 
     public void hurler(Howl howl) {
-        System.out.println("AAAAAAAAAAdam");
+        System.out.println("AAAAAAAAAAOU");
     }
 
     public void entendreHurler(Howl howl) {
@@ -119,7 +124,8 @@ public class Werewolf extends Creature {
     }
 
     public boolean domination(Werewolf other) {
-        if (other.getRank() == Rank.ALPHA && other.getGender() == Gender.F) {
+        // TODO : lever une exception (créer une nouvelle class exception gender) et la remplacer par le print
+        if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {
             System.out.println("Impossible : c'est la femelle alpha !");
             return false;
         } else if (impetuosityFactor * strength <= other.getStrength()) {

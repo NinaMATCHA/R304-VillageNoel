@@ -1,10 +1,11 @@
+package Characters.Creatures.Werewolves;
 import java.util.Random;
 
 public class Pack {
     private AlphaCouple couple;
     private List<Werewolf> members;
 
-    public Pack(AlphaCouple couple, Werewolf[] members) {
+    public Pack(AlphaCouple couple, List<Werewolf> members) {
         this.couple = couple;
         this.members = members;
     }

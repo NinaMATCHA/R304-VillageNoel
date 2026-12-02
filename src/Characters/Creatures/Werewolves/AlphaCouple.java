@@ -1,21 +1,23 @@
+package Characters.Creatures.Werewolves;
+
 public class AlphaCouple{
     private Werewolf male;
     private Werewolf female;
 
-    public Couple(Werewolf male, Werewolf female){
+    public void Couple(Werewolf male, Werewolf female){
         this.male = male;
         this.female = female;
     }
 
-    public getMale(){
+    public Werewolf getMale(){
         return male;
     }
 
-    public getFemale(){
+    public Werewolf getFemale(){
         return female;
     }
 
-    public setMale(Werewolf male){
+    public void setMale(Werewolf male){
         this.male = male;
     }
 }

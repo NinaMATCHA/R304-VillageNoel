@@ -1,5 +1,7 @@
 package Characters.Creatures;
 
+import Abilities.Entertainable;
+import Abilities.Worker;
 import Building.SimulatorBuilding;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
