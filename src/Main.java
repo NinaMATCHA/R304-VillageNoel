@@ -25,7 +25,6 @@ import Food.Food;
 import Food.FoodType;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -66,7 +65,8 @@ public class Main {
         Reindeer reindeer = new Reindeer("Rudolph", Gender.M, "renne", 6, 0, false, 60);
         Reindeer reindeer2 = new Reindeer("Comet", Gender.F, "renne", 5, 0, false, 55);
         Snowman snowman = new Snowman("Olaf", Gender.M, "bonhomme de neige", 2, 0, false, 35);
-        Werewolf wolf = new Werewolf("Fenrir", Gender.M, "lycanthrope", 7, 0, false, 45);
+        Werewolf wolf = new Werewolf("Fenrir", Gender.M, "lycanthrope", 7, 0, false, 45,
+                Werewolf.AgeCat.ADULT, 10, 0, Werewolf.Rank.BETA, 1, null);
 
         SimulatorCharacter[] all = {lutin, elf, child, prankster, reindeer, reindeer2, snowman, wolf};
         for (SimulatorCharacter c : all) {
@@ -227,24 +227,20 @@ public class Main {
 
     /** Partie lycanthropes : meute, domination, reproduction, clan. */
     private static void testWerewolves() {
-        Werewolf alphaMale = new Werewolf(Werewolf.AgeCat.ADULT, 15, 3, Werewolf.Rank.ALPHA, 2, null);
-        alphaMale.setName("Alpha-M");
-        alphaMale.setGender(Gender.M);
-        Werewolf alphaFemale = new Werewolf(Werewolf.AgeCat.ADULT, 12, 3, Werewolf.Rank.ALPHA, 2, null);
-        alphaFemale.setName("Alpha-F");
-        alphaFemale.setGender(Gender.F);
-        Werewolf beta = new Werewolf(Werewolf.AgeCat.ADULT, 8, 0, Werewolf.Rank.BETA, 1, null);
-        beta.setName("Beta");
-        beta.setGender(Gender.M);
-        Werewolf gamma = new Werewolf(Werewolf.AgeCat.ADULT, 10, 0, Werewolf.Rank.GAMMA, 2, null);
-        gamma.setName("Gamma");
-        gamma.setGender(Gender.M);
+        Werewolf alphaMale = new Werewolf("Alpha-M", Gender.M, "lycanthrope", 5, 0, false, 10,
+                Werewolf.AgeCat.ADULT, 15, 3, Werewolf.Rank.ALPHA, 2, null);
+        Werewolf alphaFemale = new Werewolf("Alpha-F", Gender.F, "lycanthrope", 5, 0, false, 10,
+                Werewolf.AgeCat.ADULT, 12, 3, Werewolf.Rank.ALPHA, 2, null);
+        Werewolf beta = new Werewolf("Beta", Gender.M, "lycanthrope", 3, 0, false, 5,
+                Werewolf.AgeCat.ADULT, 8, 0, Werewolf.Rank.BETA, 1, null);
+        Werewolf gamma = new Werewolf("Gamma", Gender.M, "lycanthrope", 3, 0, false, 5,
+                Werewolf.AgeCat.ADULT, 10, 0, Werewolf.Rank.GAMMA, 2, null);
 
-        List<Werewolf> members = new ArrayList<>();
+        ArrayList<Werewolf> members = new ArrayList<>();
         members.add(beta);
         members.add(gamma);
         AlphaCouple couple = new AlphaCouple(alphaMale, alphaFemale);
-        Pack pack = new Pack(couple, (ArrayList<Werewolf>) members);
+        Pack pack = new Pack(couple, members);
         for (Werewolf w : new Werewolf[]{alphaMale, alphaFemale, beta, gamma}) {
             w.setPack(pack);
         }

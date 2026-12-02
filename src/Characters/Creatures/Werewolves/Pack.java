@@ -7,18 +7,32 @@ public class Pack {
     private AlphaCouple couple;
     private ArrayList<Werewolf> members;
 
+    public enum Race {
+        GREY_WOLF,
+        BLACK_WOLF,
+        WHITE_WOLF
+    }
+
     public Pack(AlphaCouple couple, ArrayList<Werewolf> members) {
         this.couple = couple;
         this.members = members;
     }
 
     public void reproduce(Werewolf male, Werewolf female) {
+        Race[] babyRace = Race.values();
         System.out.println("Le couple alpha se reproduit !");
         Random random = new Random();
         int nbBaby = random.nextInt(7 - 1) + 1;
         System.out.println("Le couple alpha a eu " + nbBaby + " bébés !");
         for (int i = 0; i < nbBaby; i++) {
             Werewolf baby = new Werewolf(
+                    "Louveteau " + (i + 1),
+                    random.nextBoolean() ? Gender.M : Gender.F,
+                    babyRace[random.nextInt(babyRace.length)].name(),
+                    0,
+                    0,
+                    false,
+                    0,
                     Werewolf.AgeCat.YOUNG,
                     random.nextInt(5) + 1,
                     0,
@@ -26,9 +40,6 @@ public class Pack {
                     random.nextInt(3) + 1,
                     this
             );
-            baby.setName("Louveteau " + (i + 1));
-            baby.setGender(random.nextBoolean() ? Gender.M : Gender.F);
-
             members.add(baby);
         }
     }

@@ -1,6 +1,7 @@
 package Characters.Creatures.Werewolves;
 
 import Characters.Creatures.Creature;
+import Characters.SimulatorCharacter.Gender;
 
 public class Werewolf extends Creature {
 
