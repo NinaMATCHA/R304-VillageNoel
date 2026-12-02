@@ -1,20 +1,25 @@
-package Characters.Creatures;
+package Characters.Creatures.Werewolves;
 
-import Abilities.Entertainable;
-import Abilities.Worker;
+import Characters.Creatures.Creature;
 
 public class Werewolf extends Creature {
     public enum AgeCat {
-        YOUNG(1),
-        ADULT(2),
-        OLD(0.5)
+        YOUNG(1.0),
+        ADULT(2.0),
+        OLD( 0.5);
+
+        AgeCat(double i) {
+        }
     }
 
     public enum Rank {
         ALPHA(1),
         BETA(2),
         GAMMA(3),
-        OMEGA(4)
+        OMEGA(4);
+
+        Rank(int i) {
+        }
     }
 
     private Rank rank;
@@ -65,7 +70,7 @@ public class Werewolf extends Creature {
         calculateLevel();
     }
 
-    public String getPack() {
+    public Pack getPack() {
         return this.pack;
     }
 
@@ -93,7 +98,8 @@ public class Werewolf extends Creature {
     }
 
     public boolean domination(Werewolf other) {
-        if (other.getRank() == Rank.ALPHA && other.getGender() == Gender.F) {
+        // TODO : lever une exception (créer une nouvelle class exception gender) et la remplacer par le print
+        if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {
             System.out.println("Impossible : c'est la femelle alpha !");
             return false;
         } else if (impetuosityFactor * strength <= other.getstrength()) {

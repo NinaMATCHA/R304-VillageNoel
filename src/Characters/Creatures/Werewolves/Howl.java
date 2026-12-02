@@ -1,3 +1,5 @@
+package Characters.Creatures.Werewolves;
+
 public class Howl {
     Werewolf howler;
     enum HowlType {

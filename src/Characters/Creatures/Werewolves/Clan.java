@@ -1,3 +1,5 @@
+package Characters.Creatures.Werewolves;
+
 public class Clan {
     private String name;
     private List<Pack> packs;
