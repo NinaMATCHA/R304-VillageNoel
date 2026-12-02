@@ -3,18 +3,28 @@ package Characters.Creatures;
 import Abilities.Entertainable;
 import Abilities.Worker;
 
+/**
+ * Représente un lycanthrope
+ */
 public class Werewolf extends Creature {
+
+    /**
+     * Catégories d'âge d'un lycanthrope
+     */
     public enum AgeCat {
-        YOUNG(1),
-        ADULT(2),
-        OLD(0.5)
+        YOUNG,
+        ADULT,
+        OLD
     }
 
+    /**
+     * Rang d'un lycanthrope
+     */
     public enum Rank {
-        ALPHA(1),
-        BETA(2),
-        GAMMA(3),
-        OMEGA(4)
+        ALPHA,
+        BETA,
+        GAMMA,
+        OMEGA
     }
 
     private Rank rank;
@@ -25,19 +35,35 @@ public class Werewolf extends Creature {
     private int impetuosityFactor;
     private Pack pack;
 
-    public Werewolf(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter,
-            int magic) {
+    /**
+     * Constructeur de la classe Werewolf
+     * @param name
+     * @param gender
+     * @param race
+     * @param age
+     * @param hungerMeter
+     * @param tirednessMeter
+     * @param magic
+     * @param ageCat
+     * @param strength
+     * @param dominationFactor
+     * @param rank
+     * @param impetuosityFactor
+     * @param pack
+     */
+    public Werewolf(
+        String name, Gender gender, String race,
+        int age, int hungerMeter, boolean tirednessMeter,
+        int magic, AgeCat ageCat, int strength,
+        int dominationFactor, Rank rank, int impetuosityFactor, Pack pack) {
         super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
-    }
-
-    public Werewolf(AgeCat ageCat, int strength, int dominationFactor, Rank rank, int impetuosityFactor, Pack pack) {
         this.ageCat = ageCat;
         this.strength = strength;
         this.dominationFactor = dominationFactor;
         this.rank = rank;
         this.impetuosityFactor = impetuosityFactor;
         this.pack = pack;
-        calculateLevel();
+        this.calculateLevel();
     }
 
     private void calculateLevel() {
@@ -56,17 +82,17 @@ public class Werewolf extends Creature {
         return this.level;
     }
 
-    public int getstrength() {
+    public int getStrength() {
         return this.strength;
+    }
+
+    public String getPack() {
+        return this.pack;
     }
 
     public void setRank(Rank rank) {
         this.rank = rank;
         calculateLevel();
-    }
-
-    public String getPack() {
-        return this.pack;
     }
 
     public void setPack(String pack) {
@@ -96,7 +122,7 @@ public class Werewolf extends Creature {
         if (other.getRank() == Rank.ALPHA && other.getGender() == Gender.F) {
             System.out.println("Impossible : c'est la femelle alpha !");
             return false;
-        } else if (impetuosityFactor * strength <= other.getstrength()) {
+        } else if (impetuosityFactor * strength <= other.getStrength()) {
             System.out.println("Impossible : l'adversaire semble trop fort...");
             return false;
         } else if (other.getRank() == Rank.OMEGA || other.getLevel() < this.getLevel()) {
