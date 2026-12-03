@@ -2,10 +2,6 @@ package Characters.Humanoids;
 
 import Abilities.Entertainable;
 import Abilities.Worker;
-import Building.SimulatorBuilding;
-import Building.Workshops;
-import Characters.Creatures.Creature;
-import Characters.SimulatorCharacter;
 
 import java.util.Random;
 
