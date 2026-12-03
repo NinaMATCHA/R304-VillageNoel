@@ -57,14 +57,14 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        title("1. CREATION DES PERSONNAGES");
+
         Lutin lutin = new Lutin("Pipo", Gender.M, "lutin", 120, 0, false, 50);
         Elf elf = new Elf("Elvina", Gender.F, "elfe postier", 200, 0, false, 40);
         ChildVisitor child = new ChildVisitor("Lea", Gender.F, "enfant", 8, 0, false, 20);
         MischieviousLutin prankster = new MischieviousLutin("Farceur", Gender.M, "lutin farceur", 90, 0, false, 30);
         Reindeer reindeer = new Reindeer("Rudolph", Gender.M, "renne", 6, 0, false, 60);
         Reindeer reindeer2 = new Reindeer("Comet", Gender.F, "renne", 5, 0, false, 55);
-        Snowman snowman = new Snowman("Olaf", Gender.M, "bonhomme de neige", 2, 0, false, 35);
+        Snowman snowman = new Snowman("Olaf", Gender.M, "bonhomme de neige", 2, 0, false, 35, 0, true);
         Werewolf wolf = new Werewolf("Fenrir", Gender.M, "lycanthrope", 7, 0, false, 45,
                 Werewolf.AgeCat.ADULT, 10, 0, Werewolf.Rank.BETA, 1, null);
 

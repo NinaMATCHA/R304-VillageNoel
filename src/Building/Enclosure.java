@@ -41,6 +41,11 @@ public class Enclosure extends SimulatorBuilding {
         return character.getRace().equals(getPresentCharacters()[0].getRace());
     }
 
+    @Override
+    public boolean isIndoor() {
+        return !Open;
+    }
+
     /**
      * Méthode qui fait faire dormir tout le monde dans le bâtiment
      */
