@@ -11,20 +11,13 @@ import Building.StockRooms;
 import Building.Workshops;
 import Characters.Creatures.Reindeer;
 import Characters.Creatures.Snowman;
-import Characters.Creatures.Werewolves.AlphaCouple;
-import Characters.Creatures.Werewolves.Clan;
-import Characters.Creatures.Werewolves.Pack;
 import Characters.Creatures.Werewolves.Werewolf;
 import Characters.Humanoids.ChildVisitor;
 import Characters.Humanoids.Elf;
 import Characters.Humanoids.Lutin;
-import Characters.Humanoids.MischieviousLutin;
 import Characters.SimulatorCharacter;
 import Characters.SimulatorCharacter.Gender;
-import Food.Food;
-import Food.FoodType;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
