@@ -1,4 +1,5 @@
 import Building.*;
+import Characters.Humanoids.ChildVisitor;
 import Characters.Humanoids.Elf;
 import Characters.SimulatorCharacter;
 import org.junit.jupiter.api.Test;
@@ -126,5 +127,32 @@ public class BuildingTest {
         );
 
         assertEquals(Cleanliness.MAUVAIS, confectionery.getCleanliness());
+    }
+
+    @Test
+    void TestRetirePersonnageDeBatiment() {
+
+        Confectionery confectionery = new Confectionery(
+                55.0,
+                10,
+                Cleanliness.CORRECT
+        );
+
+        ChildVisitor den = new ChildVisitor(
+                "den",
+                SimulatorCharacter.Gender.M,
+                20,
+                0,
+                false,
+                20
+        );
+
+        assertTrue(confectionery.welcomeCharacter(den));
+        confectionery.removeCharacter(den);
+        assertEquals(0, confectionery.getCurrentCapacity());
+
+        InvalidRemoveCharacterException invalidRemoveCharacterException = assertThrows(
+                InvalidRemoveCharacterException.class, () -> confectionery.removeCharacter(den)
+        );
     }
 }

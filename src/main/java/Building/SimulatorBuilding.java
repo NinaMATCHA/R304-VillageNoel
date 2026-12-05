@@ -86,16 +86,21 @@ public abstract class SimulatorBuilding {
      * @param character
      */
     public void removeCharacter(SimulatorCharacter character) {
-        for (int i = 0; i < currentCapacity; i++) {
-            if (presentCharacters[i] == character) {
-                // On décale les suivants d'une case vers la gauche
-                for (int j = i; j < currentCapacity - 1; j++) {
-                    presentCharacters[j] = presentCharacters[j + 1];
+        if (this.getCurrentCapacity() != 0) {
+            for (int i = 0; i < currentCapacity; i++) {
+                if (presentCharacters[i] == character) {
+                    // On décale les suivants d'une case vers la gauche
+                    for (int j = i; j < currentCapacity - 1; j++) {
+                        presentCharacters[j] = presentCharacters[j + 1];
+                    }
+                    presentCharacters[currentCapacity - 1] = null;
+                    currentCapacity--;
+                    return;
                 }
-                presentCharacters[currentCapacity - 1] = null;
-                currentCapacity--;
-                return;
+                throw new InvalidRemoveCharacterException("Le personnage n'est pas dans le batiment ou a deja ete retire.");
             }
+        } else {
+            throw new InvalidRemoveCharacterException("Le batiment ne comprend aucun personnage.");
         }
     }
 

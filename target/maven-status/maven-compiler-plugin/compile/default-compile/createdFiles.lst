@@ -5,6 +5,7 @@ InvalidActionException.class
 Characters\Creatures\Reindeer.class
 Characters\Creatures\Werewolves\Howl.class
 Building\Cabins\FemaleCabin.class
+Building\InvalidRemoveCharacterException.class
 Characters\Creatures\Werewolves\Rank.class
 Characters\Creatures\Werewolves\Werewolf$Rank.class
 Characters\Humanoids\ChildVisitor.class
