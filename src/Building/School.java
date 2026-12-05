@@ -3,30 +3,32 @@ package Building;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 
-public class Shops extends SimulatorBuilding {
+public class School extends SimulatorBuilding{
 
-    public Shops(double area, int maxCapacity, Cleanliness cleanliness) {
+
+    public School(double area, int maxCapacity, Cleanliness cleanliness) {
         super(area, maxCapacity, cleanliness);
     }
 
     /**
-     * Méthode qui vérifie si le personnage peut être accepté dans le bâtiment
+     * Méthode qui verifie si le personnage peut etre accepte dans le batiment
      * @param character
-     * @return true ou false selon la race du personnage
+     * @return true
      */
     @Override
     public boolean canAccept(SimulatorCharacter character) {
-        return character instanceof Humanoid;
+        return true;
     }
 
     /**
-     * Méthode qui fait en sorte que les personnages puissent acheter dans le magasin
+     * Méthode qui fait faire l'activite du personnage en question qui est dedans
      */
-    public void buy() {
+    public void doWhatever() {
         SimulatorCharacter[] charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
             charactersPresent[i].doActivity();
             charactersPresent[i].setMagic(charactersPresent[i].getMagic() + 10);
         }
     }
+
 }

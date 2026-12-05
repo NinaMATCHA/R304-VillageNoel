@@ -3,16 +3,16 @@ package Building;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 
-public class Workshops extends SimulatorBuilding {
+public class Shop extends SimulatorBuilding {
 
-    public Workshops(double area, int maxCapacity, Cleanliness cleanliness) {
+    public Shop(double area, int maxCapacity, Cleanliness cleanliness) {
         super(area, maxCapacity, cleanliness);
     }
 
     /**
-     * Méthode qui verifie si le personnage peut etre accepté dans le batiment
+     * Méthode qui vérifie si le personnage peut être accepté dans le bâtiment
      * @param character
-     * @return true ou false selon les cas
+     * @return true ou false selon la race du personnage
      */
     @Override
     public boolean canAccept(SimulatorCharacter character) {
@@ -20,12 +20,11 @@ public class Workshops extends SimulatorBuilding {
     }
 
     /**
-     * Méthode qui fait faire travailler les personnages
+     * Méthode qui fait en sorte que les personnages puissent acheter dans le magasin
      */
-    public void work() {
+    public void buy() {
         SimulatorCharacter[] charactersPresent = getPresentCharacters();
-
-        for (int i = 0 ; i < getCurrentCapacity() ; i++) {
+        for (int i = 0; i < getCurrentCapacity(); i++) {
             charactersPresent[i].doActivity();
             charactersPresent[i].setMagic(charactersPresent[i].getMagic() + 10);
         }

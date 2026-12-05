@@ -52,14 +52,14 @@ public class Main {
     public static void main(String[] args) {
 
         // ==== CREATION DES PERSONNAGES ====
-        Lutin lutin = new Lutin("Pipo", Gender.M, "lutin", 120, 0, false, 50, 0);
-        Lutin lunti2 = new Lutin("Lou", Gender.F, "lutin", 88, 0, false, 10, 0);
-        Elf elf = new Elf("Elvina", Gender.F, "elfe postier", 200, 0, false, 40);
-        ChildVisitor child = new ChildVisitor("Lea", Gender.F, "enfant", 8, 0, false, 20);
-        Reindeer reindeer = new Reindeer("Rudolph", Gender.M, "renne", 6, 0, false, 60);
-        Reindeer reindeer2 = new Reindeer("Comet", Gender.F, "renne", 5, 0, false, 55);
-        Snowman snowman = new Snowman("Olaf", Gender.M, "bonhomme de neige", 2, 0, false, 35, 0, true);
-        Werewolf wolf = new Werewolf("Fenrir", Gender.M, "lycanthrope", 7, 0, false, 45,
+        Lutin lutin = new Lutin("Pipo", Gender.M, 120, 0, false, 50, 0);
+        Lutin lunti2 = new Lutin("Lou", Gender.F, 88, 0, false, 10, 0);
+        Elf elf = new Elf("Elvina", Gender.F, 200, 0, false, 40);
+        ChildVisitor child = new ChildVisitor("Lea", Gender.F, 8, 0, false, 20);
+        Reindeer reindeer = new Reindeer("Rudolph", Gender.M, 6, 0, false, 60);
+        Reindeer reindeer2 = new Reindeer("Comet", Gender.F, 5, 0, false, 55);
+        Snowman snowman = new Snowman("Olaf", Gender.M, 2, 0, false, 35, 0, true);
+        Werewolf wolf = new Werewolf("Fenrir", Gender.M, 7, 0, false, 45,
                 Werewolf.AgeCat.ADULT, 10, 0, Werewolf.Rank.BETA, 1, null);
 
         // ==== CREATION DES BATIMENTS ====
@@ -69,9 +69,9 @@ public class Main {
         FemaleCabin femaleCabin = new FemaleCabin(40, 3, Cleanliness.CORRECT);
         Enclosure enclosure = new Enclosure(60, 3, Cleanliness.MAUVAIS, false);
         Confectionery confectionery = new Confectionery(50, 5, Cleanliness.BON);
-        Workshops workshop = new Workshops(100, 4, Cleanliness.CORRECT);
-        Offices office = new Offices(35, 2, Cleanliness.BON);
-        StockRooms stock = new StockRooms(25, 0, Cleanliness.BON);
+        Workshop workshop = new Workshop(100, 4, Cleanliness.CORRECT);
+        Office office = new Office(35, 2, Cleanliness.BON);
+        StockRoom stock = new StockRoom(25, 0, Cleanliness.BON);
 
         SimulatorBuilding[] buildings = {house, tower, maleCabin, femaleCabin, enclosure,
                 confectionery, workshop, office, stock};

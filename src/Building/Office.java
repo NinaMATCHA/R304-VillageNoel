@@ -3,9 +3,9 @@ package Building;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 
-public class Offices extends SimulatorBuilding {
+public class Office extends SimulatorBuilding {
 
-    public Offices(double area, int maxCapacity, Cleanliness cleanliness) {
+    public Office(double area, int maxCapacity, Cleanliness cleanliness) {
         super(area, maxCapacity, cleanliness);
     }
 

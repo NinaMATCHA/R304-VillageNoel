@@ -6,11 +6,11 @@ import Food.Food;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StockRooms extends SimulatorBuilding {
+public class StockRoom extends SimulatorBuilding {
 
     private List<Food> stock = new ArrayList<>();
 
-    public StockRooms(double area, int maxCapacity, Cleanliness cleanliness) {
+    public StockRoom(double area, int maxCapacity, Cleanliness cleanliness) {
         super(area, maxCapacity, cleanliness);
     }
 
