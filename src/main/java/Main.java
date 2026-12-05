@@ -15,7 +15,6 @@ import Characters.Creatures.Werewolves.Werewolf;
 import Characters.Humanoids.ChildVisitor;
 import Characters.Humanoids.Elf;
 import Characters.Humanoids.Lutin;
-import Characters.SimulatorCharacter;
 import Characters.SimulatorCharacter.Gender;
 
 import java.util.Scanner;

@@ -1,6 +1,5 @@
 package Characters.Creatures.Werewolves;
 import Characters.Creatures.Creature;
-import Characters.SimulatorCharacter.Gender;
 
 public class Werewolf extends Creature {
 
@@ -115,7 +114,6 @@ public class Werewolf extends Creature {
     }
 
     public boolean domination(Werewolf other) {
-        // TODO : lever une exception (créer une nouvelle class exception gender) et la remplacer par le print
         if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {
             System.out.println("Impossible : c'est la femelle alpha !");
             return false;
