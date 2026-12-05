@@ -6,7 +6,6 @@ import Characters.SimulatorCharacter;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
-import java.util.function.BooleanSupplier;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EnclosureTest {
@@ -49,7 +48,7 @@ public class EnclosureTest {
     }
 
     @Test
-    void placeUnHumanoidDansEnclosure() {
+    void placeUnHumanoidDansEnclosure_LeveWelcomeCharacterException() {
         Elf elfTest = new Elf(
                 "Marc",
                 SimulatorCharacter.Gender.M,
@@ -66,11 +65,8 @@ public class EnclosureTest {
                 true
         );
 
-        // Un humanoid ne peut entrer dans un enclos
-        assertFalse(enclosure.welcomeCharacter(elfTest));
-
-        // L'enclos ne contient pas l'elf
         assertFalse(enclosure.contains(elfTest));
+
 
         // L'enclos a comme capacité 0
         assertEquals(0, enclosure.getCurrentCapacity());

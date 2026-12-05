@@ -1,12 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: EnclosureTest
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.063 s <<< FAILURE! -- in EnclosureTest
-EnclosureTest.placeUnHumanoidDansEnclosure -- Time elapsed: 0.034 s <<< ERROR!
-Building.InvalidWelcomeCharacterException: Marc n'est pas accepté pour entrer
-	at Building.SimulatorBuilding.welcomeCharacter(SimulatorBuilding.java:77)
-	at EnclosureTest.placeUnHumanoidDansEnclosure(EnclosureTest.java:70)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in EnclosureTest

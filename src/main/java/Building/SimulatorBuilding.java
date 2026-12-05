@@ -124,11 +124,11 @@ public abstract class SimulatorBuilding {
 
     public void cleanUp() {
         if (!canBeCleanUp()) {
-            System.out.println("Impossible, le bâtiment doit être nettoyer");
+            System.out.println("Impossible, le bâtiment est déjà propre.");
             return;
         }
-        cleanliness = Cleanliness.BON;
-        System.out.println("Le bâtiment a été nettoyé");
+        cleanliness = Cleanliness.CORRECT;
+        System.out.println("Le bâtiment a été nettoyé.");
     }
 
     /**
