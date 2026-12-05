@@ -1,6 +1,5 @@
 package Characters.Creatures;
-import Abilities.Entertainable;
-import Abilities.Worker;
+
 import Building.SimulatorBuilding;
 
 public class Snowman extends Creature {
@@ -26,7 +25,6 @@ public class Snowman extends Creature {
      * @return true si le bonhomme de neige vient de fondre
      */
     public boolean killSnowman(SimulatorBuilding building) {
-        // TODO : Tue les bonshommes de neige vivant s'ils restent trop longtemps dans un bâtiment à l'intérieur
         if (!alive) {
             return false;
         }

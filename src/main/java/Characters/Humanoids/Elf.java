@@ -1,10 +1,6 @@
 package Characters.Humanoids;
 
 import Abilities.Worker;
-import Building.SimulatorBuilding;
-import Building.Workshop;
-import Characters.Creatures.Creature;
-import Characters.SimulatorCharacter;
 
 public class Elf extends Humanoid implements Worker {
 

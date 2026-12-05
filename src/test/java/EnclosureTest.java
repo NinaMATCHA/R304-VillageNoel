@@ -5,8 +5,6 @@ import Characters.Humanoids.Elf;
 import Characters.SimulatorCharacter;
 import org.junit.jupiter.api.Test;
 
-import javax.swing.*;
-import java.util.function.BooleanSupplier;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EnclosureTest {
@@ -20,15 +18,6 @@ public class EnclosureTest {
                 0,
                 false,
                 40
-        );
-
-        Elf elfTest = new Elf(
-          "Marc",
-          SimulatorCharacter.Gender.M,
-          104,
-          0,
-          false,
-          25
         );
 
         Enclosure enclosure = new Enclosure(

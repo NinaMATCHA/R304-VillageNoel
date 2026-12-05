@@ -1,6 +1,6 @@
 package Characters.Creatures.Werewolves;
+
 import java.util.Random;
-import Characters.SimulatorCharacter.Gender;
 import Characters.SimulatorCharacter;
 import java.util.ArrayList;
 

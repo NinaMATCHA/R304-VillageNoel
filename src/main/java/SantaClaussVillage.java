@@ -1,7 +1,5 @@
 import Building.SimulatorBuilding;
 
-import java.util.Scanner;
-
 public class SantaClaussVillage {
     private SantaClaus santa;
     private double maxArea;

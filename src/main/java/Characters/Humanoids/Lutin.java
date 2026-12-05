@@ -1,11 +1,10 @@
 package Characters.Humanoids;
+
 import Characters.SimulatorCharacter;
 import Abilities.Entertainable;
 import Abilities.Worker;
 import Building.SimulatorBuilding;
 import Building.Workshop;
-
-import javax.sql.rowset.serial.SQLOutputImpl;
 import java.util.Random;
 
 public class Lutin extends Humanoid implements Worker, Entertainable {

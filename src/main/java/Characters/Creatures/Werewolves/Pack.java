@@ -1,4 +1,5 @@
 package Characters.Creatures.Werewolves;
+
 import java.util.Random;
 import java.util.ArrayList;
 import Characters.SimulatorCharacter.Gender;
@@ -19,7 +20,6 @@ public class Pack {
     }
 
     public void reproduce(Werewolf male, Werewolf female) {
-        Race[] babyRace = Race.values();
         System.out.println("Le couple alpha se reproduit !");
         Random random = new Random();
         int nbBaby = random.nextInt(7);

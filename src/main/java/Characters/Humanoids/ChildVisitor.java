@@ -1,4 +1,5 @@
 package Characters.Humanoids;
+
 import Abilities.Entertainable;
 
 public class ChildVisitor extends Humanoid implements Entertainable {

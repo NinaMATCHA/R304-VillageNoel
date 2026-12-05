@@ -1,6 +1,5 @@
 package Building;
 
-import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 
 public class School extends SimulatorBuilding{
