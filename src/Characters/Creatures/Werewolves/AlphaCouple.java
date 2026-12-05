@@ -4,7 +4,7 @@ public class AlphaCouple{
     private Werewolf male;
     private Werewolf female;
 
-    public void Couple(Werewolf male, Werewolf female){
+    public AlphaCouple(Werewolf male, Werewolf female){
         this.male = male;
         this.female = female;
     }

@@ -2,10 +2,6 @@ package Characters.Humanoids;
 
 import Abilities.Entertainable;
 import Abilities.Worker;
-import Building.SimulatorBuilding;
-import Building.Workshops;
-import Characters.Creatures.Creature;
-import Characters.SimulatorCharacter;
 
 import java.util.Random;
 
@@ -13,8 +9,8 @@ public class Lutin extends Humanoid implements Worker, Entertainable {
 
     private boolean prankster;
 
-    public Lutin(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
-        super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
+    public Lutin(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, gender, "Lutin", age, hungerMeter, tirednessMeter, magic);
     }
 
     /**

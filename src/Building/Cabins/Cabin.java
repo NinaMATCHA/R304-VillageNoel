@@ -1,7 +1,10 @@
-package Building;
+package Building.Cabins;
 
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
+import Characters.SimulatorCharacter.Gender;
+import Building.Cleanliness;
+import Building.SimulatorBuilding;
 
 public class Cabin extends SimulatorBuilding {
 

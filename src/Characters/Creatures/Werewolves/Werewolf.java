@@ -1,37 +1,10 @@
 package Characters.Creatures.Werewolves;
-
 import Characters.Creatures.Creature;
 
 /**
  * Représente un lycanthrope
  */
 public class Werewolf extends Creature {
-
-    /**
-     * Catégories d'âge d'un lycanthrope
-     */
-    public enum AgeCat {
-        YOUNG(1.0),
-        ADULT(2.0),
-        OLD( 0.5);
-
-        AgeCat(double i) {
-        }
-    }
-
-    /**
-     * Rang d'un lycanthrope
-     */
-    public enum Rank {
-        ALPHA(1),
-        BETA(2),
-        GAMMA(3),
-        OMEGA(4);
-
-        Rank(int i) {
-        }
-    }
-
     private Rank rank;
     private AgeCat ageCat;
     private int strength;
@@ -57,11 +30,11 @@ public class Werewolf extends Creature {
      * @param pack
      */
     public Werewolf(
-        String name, Gender gender, String race,
+        String name, Gender gender,
         int age, int hungerMeter, boolean tirednessMeter,
         int magic, AgeCat ageCat, int strength,
         int dominationFactor, Rank rank, int impetuosityFactor, Pack pack) {
-        super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
+        super(name, gender, "Werewolf", age, hungerMeter, tirednessMeter, magic);
         this.ageCat = ageCat;
         this.strength = strength;
         this.dominationFactor = dominationFactor;
@@ -115,11 +88,11 @@ public class Werewolf extends Creature {
                 + '}';
     }
 
-    public void hurler(Howl howl) {
+    public void howl(Howl howl) {
         System.out.println("AAAAAAAAAAOU");
     }
 
-    public void entendreHurler(Howl howl) {
+    public void listenHowling(Howl howl) {
         System.out.println("J'entends un hurlement au loin... *img depressive de loup random*");
     }
 
@@ -144,8 +117,11 @@ public class Werewolf extends Creature {
                 System.out.println("level : " + this.getLevel());
                 return true;
             }
-        } else {
-            return false;
         }
+        return false;
+    }
+
+    public void transform() {
+        System.out.println("Je me transforme en loup !");
     }
 }

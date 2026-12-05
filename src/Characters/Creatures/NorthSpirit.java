@@ -1,11 +1,8 @@
 package Characters.Creatures;
 
-import Abilities.Entertainable;
-import Abilities.Worker;
-
 public class NorthSpirit extends Creature {
 
-    public NorthSpirit(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
-        super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
+    public NorthSpirit(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, gender, "NorthSpirit", age, hungerMeter, tirednessMeter, magic);
     }
 }

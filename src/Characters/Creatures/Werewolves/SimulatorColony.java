@@ -1,10 +1,13 @@
 package Characters.Creatures.Werewolves;
+import java.util.List;
+import java.util.Random;
+import Characters.SimulatorCharacter.Gender;
 
-public class Clan {
+public class SimulatorColony {
     private String name;
     private List<Pack> packs;
 
-    public Clan(String name, List<Pack> packs) {
+    public SimulatorColony(String name, List<Pack> packs) {
         this.name = name;
         this.packs = packs;
     }
@@ -51,7 +54,7 @@ public class Clan {
             Werewolf male = pack.getCouple().getMale();
             Werewolf female = pack.getCouple().getFemale();
             for ( Werewolf member : pack.getMembers()) {
-                if (member.domination(male) && member.getGender() == Gender.MALE) {
+                if (member.domination(male) && member.getGender() == Gender.M) {
                     pack.newHierarchy(new AlphaCouple(member, female));
                 }
             }
@@ -67,11 +70,33 @@ public class Clan {
         }
     }
 
-    public void  generateHowls() {
+    public void generateHowls() {
         // genere hurlements pour chaque meute
+        Random random = new Random();
+        for (Pack pack : packs) {
+            for (Werewolf member : pack.getMembers()  ) {
+                Howl.HowlType type;
+                int rand = random.nextInt(3);
+                if (rand == 0) {
+                    type = Howl.HowlType.LONELY;
+                } else if (rand == 1) {
+                    type = Howl.HowlType.PACK;
+                } else {
+                    type = Howl.HowlType.ALPHA;
+                }
+                member.howl(new Howl(member, type));
+            }
+        }
     }
 
     public void transformWerewolves() {
         // transforme les humains en loup-garou
+        for (Pack pack : packs) {
+            for (Werewolf member : pack.getMembers()) {
+                if (member.getAge() >= 18 && member.getAge() <= 30) {
+                    member.transform();
+                }
+            }
+        }
     }
 }

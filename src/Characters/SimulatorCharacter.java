@@ -17,6 +17,7 @@ public class SimulatorCharacter {
 
     private String name;
     public enum Gender {M, F}
+    private Gender gender;
     private String race;
     private int age;
     private int hungerMeter;
@@ -27,7 +28,7 @@ public class SimulatorCharacter {
 
     public SimulatorCharacter() {
         this.name = "";
-        this.gender = "";
+        this.gender = null;
         this.race = "";
         this.age = 0;
         this.hungerMeter = 0;
@@ -55,7 +56,7 @@ public class SimulatorCharacter {
         this.name = name;
     }
 
-    public String getGender() {
+    public Gender getGender() {
         return gender;
     }
 
