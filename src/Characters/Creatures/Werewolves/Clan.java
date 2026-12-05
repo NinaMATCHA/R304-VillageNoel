@@ -1,10 +1,14 @@
 package Characters.Creatures.Werewolves;
 
+import Characters.SimulatorCharacter;
+
+import java.util.ArrayList;
+
 public class Clan {
     private String name;
-    private List<Pack> packs;
+    private ArrayList<Pack> packs;
 
-    public Clan(String name, List<Pack> packs) {
+    public Clan(String name, ArrayList<Pack> packs) {
         this.name = name;
         this.packs = packs;
     }
@@ -13,7 +17,7 @@ public class Clan {
         return name;
     }
 
-    public List<Pack> getPacks() {
+    public ArrayList<Pack> getPacks() {
         return packs;
     }
 
@@ -51,7 +55,7 @@ public class Clan {
             Werewolf male = pack.getCouple().getMale();
             Werewolf female = pack.getCouple().getFemale();
             for ( Werewolf member : pack.getMembers()) {
-                if (member.domination(male) && member.getGender() == Gender.MALE) {
+                if (member.domination(male) && member.getGender().equals(SimulatorCharacter.Gender.M)) {
                     pack.newHierarchy(new AlphaCouple(member, female));
                 }
             }

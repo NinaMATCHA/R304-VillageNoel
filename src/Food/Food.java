@@ -1,7 +1,7 @@
 package Food;
 
 public class Food {
-    private static String Name;
+    private String Name;
     private int Value;
 
     public Food() {

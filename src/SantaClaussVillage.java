@@ -74,8 +74,4 @@ public class SantaClaussVillage {
             System.out.println(building.showActualCharactersInBuildingAndBuildingInfo());
         }
     }
-
-    public static void main(String[] args) {
-
-    }
 }

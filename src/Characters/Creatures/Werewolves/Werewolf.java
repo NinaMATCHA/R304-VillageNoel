@@ -1,10 +1,8 @@
 package Characters.Creatures.Werewolves;
 
 import Characters.Creatures.Creature;
+import Characters.SimulatorCharacter.Gender;
 
-/**
- * Représente un lycanthrope
- */
 public class Werewolf extends Creature {
 
     /**
@@ -147,5 +145,6 @@ public class Werewolf extends Creature {
         } else {
             return false;
         }
+        return false;
     }
 }

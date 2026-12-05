@@ -1,22 +1,46 @@
 package Characters.Creatures.Werewolves;
 import java.util.Random;
+import java.util.ArrayList;
+import Characters.SimulatorCharacter.Gender;
 
 public class Pack {
     private AlphaCouple couple;
-    private List<Werewolf> members;
+    private ArrayList<Werewolf> members;
 
-    public Pack(AlphaCouple couple, List<Werewolf> members) {
+    public enum Race {
+        GREY_WOLF,
+        BLACK_WOLF,
+        WHITE_WOLF
+    }
+
+    public Pack(AlphaCouple couple, ArrayList<Werewolf> members) {
         this.couple = couple;
         this.members = members;
     }
 
     public void reproduce(Werewolf male, Werewolf female) {
+        Race[] babyRace = Race.values();
         System.out.println("Le couple alpha se reproduit !");
         Random random = new Random();
         int nbBaby = random.nextInt(7 - 1) + 1;
         System.out.println("Le couple alpha a eu " + nbBaby + " bébés !");
         for (int i = 0; i < nbBaby; i++) {
-            members.add(new Werewolf("sex", 10, 10, 10, "clan"));
+            Werewolf baby = new Werewolf(
+                    "Louveteau " + (i + 1),
+                    random.nextBoolean() ? Gender.M : Gender.F,
+                    babyRace[random.nextInt(babyRace.length)].name(),
+                    0,
+                    0,
+                    false,
+                    0,
+                    Werewolf.AgeCat.YOUNG,
+                    random.nextInt(5) + 1,
+                    0,
+                    Werewolf.Rank.OMEGA,
+                    random.nextInt(3) + 1,
+                    this
+            );
+            members.add(baby);
         }
     }
 
@@ -29,7 +53,7 @@ public class Pack {
         string.append(couple.getFemale());
         string.append(" ");
         string.append("Membres : ");
-        for (String member : members) {
+        for (Werewolf member : members) {
             string.append(member.getName());
             string.append(" ");
         }
@@ -50,5 +74,13 @@ public class Pack {
         this.couple = newAlpha;
         this.members.remove(newAlpha.getMale());
         this.members.remove(newAlpha.getFemale());
+    }
+
+    public AlphaCouple getCouple() {
+        return couple;
+    }
+
+    public ArrayList<Werewolf> getMembers() {
+        return members;
     }
 }

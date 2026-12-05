@@ -18,6 +18,11 @@ public class Playground extends SimulatorBuilding {
         return false;
     }
 
+    @Override
+    public boolean isIndoor() {
+        return false;
+    }
+
     /**
      * Méthode qui fait faire jouer les personnages
      */

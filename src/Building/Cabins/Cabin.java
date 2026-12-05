@@ -1,5 +1,7 @@
-package Building;
+package Building.Cabins;
 
+import Building.Cleanliness;
+import Building.SimulatorBuilding;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 
@@ -7,6 +9,11 @@ public class Cabin extends SimulatorBuilding {
 
     public Cabin(double area, int maxCapacity, Cleanliness cleanliness) {
         super(area, maxCapacity, cleanliness);
+    }
+
+    @Override
+    public boolean canAccept(SimulatorCharacter character) {
+        return character instanceof Humanoid;
     }
 
     /**

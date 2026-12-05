@@ -57,18 +57,24 @@ public abstract class SimulatorBuilding {
     public abstract boolean canAccept(SimulatorCharacter character);
 
     /**
+     * Indique si un bâtiment est fermé (interieur) ou ouvert (exterieur)
+     * @return true;
+     */
+    public boolean isIndoor() {
+        return true;
+    }
+
+    /**
      * Méthode qui fait ajouter des personnages dans les bâtiments
      * @param character
      * @return true ou false selon les cas
      */
     public boolean welcomeCharacter(SimulatorCharacter character) {
         if (currentCapacity >= maxCapacity) {
-            System.out.println("Le bâtiment est plein.");
-            return false;
+            throw new InvalidWelcomeCharacterException("Le bâtiment est plein.");
         }
         if (!canAccept(character)) {
-            System.out.println(character.getName() + " n'est pas accepté pour entrer.");
-            return false;
+            throw new InvalidWelcomeCharacterException(character.getName() + " n'est pas accepté pour entrer");
         }
         presentCharacters[currentCapacity] = character;
         currentCapacity++;
