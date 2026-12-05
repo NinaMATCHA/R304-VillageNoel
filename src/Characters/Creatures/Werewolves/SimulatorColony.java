@@ -1,13 +1,14 @@
 package Characters.Creatures.Werewolves;
-import java.util.List;
 import java.util.Random;
 import Characters.SimulatorCharacter.Gender;
+import Characters.SimulatorCharacter;
+import java.util.ArrayList;
 
 public class SimulatorColony {
     private String name;
-    private List<Pack> packs;
+    private ArrayList<Pack> packs;
 
-    public SimulatorColony(String name, List<Pack> packs) {
+    public SimulatorColony(String name, ArrayList<Pack> packs) {
         this.name = name;
         this.packs = packs;
     }
@@ -16,7 +17,7 @@ public class SimulatorColony {
         return name;
     }
 
-    public List<Pack> getPacks() {
+    public ArrayList<Pack> getPacks() {
         return packs;
     }
 
@@ -54,7 +55,7 @@ public class SimulatorColony {
             Werewolf male = pack.getCouple().getMale();
             Werewolf female = pack.getCouple().getFemale();
             for ( Werewolf member : pack.getMembers()) {
-                if (member.domination(male) && member.getGender() == Gender.M) {
+                if (member.domination(male) && member.getGender().equals(SimulatorCharacter.Gender.M)) {
                     pack.newHierarchy(new AlphaCouple(member, female));
                 }
             }

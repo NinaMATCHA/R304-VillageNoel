@@ -1,31 +1,46 @@
 package Characters.Creatures.Werewolves;
 import java.util.Random;
-import java.util.List;
+import java.util.ArrayList;
 import Characters.SimulatorCharacter.Gender;
-
 
 public class Pack {
     private AlphaCouple couple;
-    private List<Werewolf> members;
+    private ArrayList<Werewolf> members;
 
-    public Pack(AlphaCouple couple, List<Werewolf> members) {
+    public enum Race {
+        GREY_WOLF,
+        BLACK_WOLF,
+        WHITE_WOLF
+    }
+
+    public Pack(AlphaCouple couple, ArrayList<Werewolf> members) {
         this.couple = couple;
         this.members = members;
     }
 
     public void reproduce(Werewolf male, Werewolf female) {
+        Race[] babyRace = Race.values();
         System.out.println("Le couple alpha se reproduit !");
         Random random = new Random();
         int nbBaby = random.nextInt(7);
         System.out.println("Le couple alpha a eu " + nbBaby + " bébés !");
         for (int i = 0; i < nbBaby; i++) {
-            int gender = random.nextInt(2);
-            
-            if (gender == 0) {
-                members.add(new Werewolf("Ewan", Gender.M, 0, 10, false, 10, AgeCat.ADULT, 10, 10, Rank.ALPHA, 10, null));
-            } else {
-                members.add(new Werewolf("Bébé", Gender.F, 0, 10, false, 10, AgeCat.YOUNG, 10, 10, Rank.ALPHA, 10, null));
-            }
+            Werewolf baby = new Werewolf(
+                    "Louveteau " + (i + 1),
+                    random.nextBoolean() ? Gender.M : Gender.F,
+                    babyRace[random.nextInt(babyRace.length)].name(),
+                    0,
+                    0,
+                    false,
+                    0,
+                    Werewolf.AgeCat.YOUNG,
+                    random.nextInt(5) + 1,
+                    0,
+                    Werewolf.Rank.OMEGA,
+                    random.nextInt(3) + 1,
+                    this
+            );
+            members.add(baby);
         }
     }
 
@@ -65,7 +80,7 @@ public class Pack {
         return couple;
     }
 
-    public List<Werewolf> getMembers() {
+    public ArrayList<Werewolf> getMembers() {
         return members;
     }
 }

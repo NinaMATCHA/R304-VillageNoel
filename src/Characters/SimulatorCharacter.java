@@ -10,13 +10,16 @@ import Food.FoodType;
  * @author Ewan FRANCOIS
  * @version 1.1
  */
+public abstract class SimulatorCharacter {
 
-public class SimulatorCharacter {
+    // --- ENUM ---
+    public enum Gender {
+        M,
+        F
+    }
 
     // --- VARIABLES ---
-
     private String name;
-    public enum Gender {M, F}
     private Gender gender;
     private String race;
     private int age;
@@ -25,7 +28,6 @@ public class SimulatorCharacter {
     private int magic;
 
     // --- CONSTRUCTEURS ---
-
     public SimulatorCharacter() {
         this.name = "";
         this.gender = null;
@@ -36,10 +38,10 @@ public class SimulatorCharacter {
         this.magic = 0;
     }
 
-    public SimulatorCharacter(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+    public SimulatorCharacter(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter, int magic) {
         this.name = name;
         this.gender = gender;
-        this.race = race;
+        this.race = "";
         this.age = age;
         this.hungerMeter = hungerMeter;
         this.tirednessMeter = tirednessMeter;
@@ -47,7 +49,6 @@ public class SimulatorCharacter {
     }
 
     // --- GETTER ET SETTER ---
-
     public String getName() {
         return name;
     }

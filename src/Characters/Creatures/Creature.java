@@ -14,8 +14,9 @@ public abstract class Creature extends SimulatorCharacter implements Worker, Ent
         super();
     }
 
-    public Creature(String name, Gender gender, String race, int age, int hungerMeter, boolean tirednessMeter, int magic) {
-        super(name, gender, race, age, hungerMeter, tirednessMeter, magic);
+    public Creature(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+        super(name, gender, age, hungerMeter, tirednessMeter, magic);
+        super.setRace("Creature");
     }
 
     /**

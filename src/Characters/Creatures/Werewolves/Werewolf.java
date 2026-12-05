@@ -1,9 +1,7 @@
 package Characters.Creatures.Werewolves;
 import Characters.Creatures.Creature;
+import Characters.SimulatorCharacter.Gender;
 
-/**
- * Représente un lycanthrope
- */
 public class Werewolf extends Creature {
     private Rank rank;
     private AgeCat ageCat;
@@ -29,12 +27,10 @@ public class Werewolf extends Creature {
      * @param impetuosityFactor
      * @param pack
      */
-    public Werewolf(
-        String name, Gender gender,
-        int age, int hungerMeter, boolean tirednessMeter,
-        int magic, AgeCat ageCat, int strength,
-        int dominationFactor, Rank rank, int impetuosityFactor, Pack pack) {
-        super(name, gender, "Werewolf", age, hungerMeter, tirednessMeter, magic);
+    public Werewolf(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter,
+        int magic, AgeCat ageCat, int strength, int dominationFactor, Rank rank, int impetuosityFactor, Pack pack) {
+        super(name, gender, age, hungerMeter, tirednessMeter, magic);
+        super.setRace("Werewolf");
         this.ageCat = ageCat;
         this.strength = strength;
         this.dominationFactor = dominationFactor;
@@ -123,5 +119,6 @@ public class Werewolf extends Creature {
 
     public void transform() {
         System.out.println("Je me transforme en loup !");
+
     }
 }

@@ -1,5 +1,6 @@
-package Building;
+package Building.Cabins;
 
+import Building.Cleanliness;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 
@@ -16,7 +17,7 @@ public class FemaleCabin extends Cabin {
      */
     @Override
     public boolean canAccept(SimulatorCharacter character) {
-        return (character instanceof Humanoid && character.getGender().equals(Gender.F));
+        return (character instanceof Humanoid && character.getGender().equals(SimulatorCharacter.Gender.F));
     }
 
 }
