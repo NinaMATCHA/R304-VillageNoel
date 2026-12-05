@@ -92,6 +92,11 @@ public class BuildingTest {
         );
 
         assertTrue(confectionery.canBeCleanUp());
+
+        confectionery.cleanUp();
+
+        assertEquals(Cleanliness.BON, confectionery.getCleanliness());
+        assertFalse(confectionery.canBeCleanUp());
     }
 
     @Test
@@ -111,5 +116,15 @@ public class BuildingTest {
                 false,
                 20
         );
+
+        confectionery.welcomeCharacter(matteo);
+
+        assertFalse(confectionery.canBeCleanUp());
+
+        InvalidCleanException invalidCleanException = assertThrows(
+                InvalidCleanException.class, confectionery::cleanUp
+        );
+
+        assertEquals(Cleanliness.MAUVAIS, confectionery.getCleanliness());
     }
 }

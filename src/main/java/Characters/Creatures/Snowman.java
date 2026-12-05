@@ -36,7 +36,7 @@ public class Snowman extends Creature {
 
         turnsIndoors++;
         if (turnsIndoors < MAX_TURNS_INDOOR) {
-            System.out.println("Le bonhomme de neige " + getName() + " commence à fondre (" + turnsIndoors + " / " + MAX_TURNS_INDOOR + ")");
+            System.out.println("Le bonhomme de neige " + getName() + " commence a fondre (" + turnsIndoors + " / " + MAX_TURNS_INDOOR + ")");
             return false;
         }
 

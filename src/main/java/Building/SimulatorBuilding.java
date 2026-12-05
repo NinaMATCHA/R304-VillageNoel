@@ -71,10 +71,10 @@ public abstract class SimulatorBuilding {
      */
     public boolean welcomeCharacter(SimulatorCharacter character) {
         if (currentCapacity >= maxCapacity) {
-            throw new InvalidWelcomeCharacterException("Le bâtiment est plein.");
+            throw new InvalidWelcomeCharacterException("Le batiment est plein.");
         }
         if (!canAccept(character)) {
-            throw new InvalidWelcomeCharacterException(character.getName() + " n'est pas accepté pour entrer");
+            throw new InvalidWelcomeCharacterException(character.getName() + " n'est pas accepte pour entrer");
         }
         presentCharacters[currentCapacity] = character;
         currentCapacity++;
@@ -104,7 +104,7 @@ public abstract class SimulatorBuilding {
      * @return String
      */
     public String showActualCharactersInBuildingAndBuildingInfo() {
-        StringBuilder result = new StringBuilder("Caractéristique du bâtiment : " + area + " m², "
+        StringBuilder result = new StringBuilder("Caracteristique du batiment : " + area + " m², "
                 + currentCapacity + " personne(s) sur " + maxCapacity
                 + ", propreté : " + cleanliness + "\n");
         for (int i = 0; i < currentCapacity; i++) {
@@ -124,11 +124,10 @@ public abstract class SimulatorBuilding {
 
     public void cleanUp() {
         if (!canBeCleanUp()) {
-            System.out.println("Impossible, le bâtiment est déjà propre.");
-            return;
+            throw new InvalidCleanException("Impossible, le batiment est deja propre.");
         }
-        cleanliness = Cleanliness.CORRECT;
-        System.out.println("Le bâtiment a été nettoyé.");
+        cleanliness = Cleanliness.BON;
+        System.out.println("Le bâtiment a ete nettoyé.");
     }
 
     /**

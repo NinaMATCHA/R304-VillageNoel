@@ -22,6 +22,7 @@ Characters\Creatures\Werewolves\Werewolf.class
 Building\Cabins\Cabin.class
 Building\SantaClausHouse.class
 Food\Food.class
+Building\InvalidCleanException.class
 Characters\Creatures\Werewolves\Werewolf$AgeCat.class
 Characters\Humanoids\Prank.class
 Building\Cleanliness.class
