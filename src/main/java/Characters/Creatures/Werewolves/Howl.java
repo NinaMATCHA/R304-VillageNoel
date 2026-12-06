@@ -1,6 +1,7 @@
 package Characters.Creatures.Werewolves;
 
 public class Howl {
+    // TODO : Integrer un systeme de Obsever pour que les hurlements soient entendus
     Werewolf howler;
     enum HowlType {
         LONELY,

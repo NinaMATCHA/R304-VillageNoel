@@ -1,8 +1,8 @@
 package Characters.Creatures.Werewolves;
 
-import java.util.Random;
 import java.util.ArrayList;
 import Characters.SimulatorCharacter.Gender;
+import static Utils.Generate.rd;
 
 public class Pack {
     private AlphaCouple couple;
@@ -21,22 +21,21 @@ public class Pack {
 
     public void reproduce(Werewolf male, Werewolf female) {
         System.out.println("Le couple alpha se reproduit !");
-        Random random = new Random();
-        int nbBaby = random.nextInt(7);
+        int nbBaby = rd(7);
         System.out.println("Le couple alpha a eu " + nbBaby + " bébés !");
         for (int i = 0; i < nbBaby; i++) {
             Werewolf baby = new Werewolf(
                     "Louveteau " + (i + 1),
-                    random.nextBoolean() ? Gender.M : Gender.F,
+                    rd(2) == 0 ? Gender.M : Gender.F,
                     0,
                     0,
                     false,
                     0,
                     Werewolf.AgeCat.YOUNG,
-                    random.nextInt(5) + 1,
+                    rd(5) + 1,
                     0,
                     Werewolf.Rank.OMEGA,
-                    random.nextInt(3) + 1,
+                    rd(3) + 1,
                     this
             );
             members.add(baby);
@@ -68,6 +67,7 @@ public class Pack {
     }
 
     public void newHierarchy(AlphaCouple newAlpha) {
+        // TODO : Ameliorer
         this.members.add(couple.getMale());
         this.members.add(couple.getFemale());
         this.couple = newAlpha;

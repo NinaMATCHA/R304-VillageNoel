@@ -1,14 +1,16 @@
 package Characters.Creatures.Werewolves;
 
-import java.util.Random;
 import Characters.SimulatorCharacter;
+import static Utils.Generate.rd;
+import static Utils.Generate.tryChance;
+import static Utils.Generate.choose;
 import java.util.ArrayList;
 
-public class SimulatorColony {
+public class Colony {
     private String name;
     private ArrayList<Pack> packs;
 
-    public SimulatorColony(String name, ArrayList<Pack> packs) {
+    public Colony(String name, ArrayList<Pack> packs) {
         this.name = name;
         this.packs = packs;
     }
@@ -42,7 +44,11 @@ public class SimulatorColony {
         this.packs.remove(pack);
     }
 
+    /**
+     * Simule la saison de l'amour pour chaque meute
+     */
     public void loveSeason() {
+        // TODO : Integrer generate
         for (Pack pack : packs) {
             Werewolf male = pack.getCouple().getMale();
             Werewolf female = pack.getCouple().getFemale();
@@ -50,7 +56,11 @@ public class SimulatorColony {
         }
     }
 
+    /**
+     * Simule l'évolution des meutes
+     */
     public void evolvePacks() {
+        // TODO : Integrer generate
         for (Pack pack : packs) {
             Werewolf male = pack.getCouple().getMale();
             Werewolf female = pack.getCouple().getFemale();
@@ -62,22 +72,31 @@ public class SimulatorColony {
         }
     }
 
+    /**
+     * Rend plus agé les membres de chaque meute et adapte leur catégorie d'age
+     */
     public void ageWerewolves() {
-        // Rend plus agé les membres de chaque meute
         for (Pack pack : packs) {
             for (Werewolf member : pack.getMembers()) {
                 member.setAge(member.getAge() + 1);
+                if (member.getAge() > 10 && member.getAgeCat() == Werewolf.AgeCat.YOUNG) {
+                    member.setAgeCat(Werewolf.AgeCat.ADULT);
+                } else if (member.getAge() > 20 && member.getAgeCat() == Werewolf.AgeCat.ADULT) {
+                    member.setAgeCat(Werewolf.AgeCat.OLD);
+                }
             }
         }
     }
 
+    /**
+     * Genere hurlements pour chaque meute
+     */
     public void generateHowls() {
-        // genere hurlements pour chaque meute
-        Random random = new Random();
+        int i = 0;
+        Howl.HowlType type;
         for (Pack pack : packs) {
-            for (Werewolf member : pack.getMembers()  ) {
-                Howl.HowlType type;
-                int rand = random.nextInt(3);
+            while (tryChance(75, 15, i)) {    
+                int rand = rd(3);
                 if (rand == 0) {
                     type = Howl.HowlType.LONELY;
                 } else if (rand == 1) {
@@ -85,18 +104,23 @@ public class SimulatorColony {
                 } else {
                     type = Howl.HowlType.ALPHA;
                 }
+                Werewolf member = choose(pack.getMembers());
                 member.howl(new Howl(member, type));
+            i++;
             }
         }
     }
 
+    /**
+     * Transforme quelques loups-garous de chaque meute
+     */
     public void transformWerewolves() {
-        // transforme les humains en loup-garou
         for (Pack pack : packs) {
-            for (Werewolf member : pack.getMembers()) {
-                if (member.getAge() >= 18 && member.getAge() <= 30) {
-                    member.transform();
-                }
+            int i = 0;
+            while (tryChance(50, 10, i)) {
+                Werewolf member = choose(pack.getMembers());
+                member.transform();
+                i++;
             }
         }
     }

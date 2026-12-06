@@ -1,4 +1,5 @@
 import Building.SimulatorBuilding;
+import Building.Cleanliness;
 import Characters.SimulatorCharacter;
 
 import java.util.Scanner;
@@ -8,18 +9,17 @@ import java.util.InputMismatchException;
 public class SantaClaus {
 
     public void examineBat(SimulatorBuilding Building) {
-        // TODO : Examine un bâtiment et affiche ses caractéristiques de celui-ci avec les personnages
         System.out.println(Building.showActualCharactersInBuildingAndBuildingInfo());
     }
 
     public void askCleanService(SimulatorBuilding building) {
-        // TODO : Demande l'entretient d'un bâtiment
-        building.cleanUp();
+        if (building.getCleanliness() == Cleanliness.MAUVAIS) {
+            System.out.println("Il faut nettoyer le bâtiment " + building.getClass().getSimpleName() + " !");
+            return;
+        }
     }
 
     public void moveCharacter(SimulatorCharacter character, SimulatorBuilding startBuilding, SimulatorBuilding destination) throws InvalidActionException {
-        // TODO : Peut faire déplacer un personnage d'un bâtiment à un autre
-
         if (startBuilding == null || destination == null) {
             throw new InvalidActionException("Le personnage n'est pas dans le bâtiment, ne peux être déplacé.");
         }

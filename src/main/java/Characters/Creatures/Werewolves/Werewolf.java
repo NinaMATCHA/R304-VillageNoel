@@ -34,6 +34,7 @@ public class Werewolf extends Creature {
 
     /**
      * Constructeur de la classe Werewolf
+     * 
      * @param name
      * @param gender
      * @param race
@@ -94,6 +95,15 @@ public class Werewolf extends Creature {
         this.pack = pack;
     }
 
+    public void setStrength(int strength) {
+        this.strength = strength;
+        calculateLevel();
+    }
+
+    public void setAgeCat(AgeCat ageCat) {
+        this.ageCat = ageCat;
+    }
+
     @Override
     public String toString() {
         return "Werewolf{"
@@ -113,6 +123,11 @@ public class Werewolf extends Creature {
         System.out.println("J'entends un hurlement au loin... *img depressive de loup random*");
     }
 
+    /**
+     * Tente de dominer un autre loup-garou
+     * @param other L'autre loup-garou
+     * @return true si la domination est réussie, false sinon
+     */
     public boolean domination(Werewolf other) {
         if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {
             System.out.println("Impossible : c'est la femelle alpha !");
@@ -138,7 +153,13 @@ public class Werewolf extends Creature {
     }
 
     public void transform() {
-        System.out.println("Je me transforme en loup !");
+        // TODO : Transformer reellement le loup-garou en humain et vice versa
+        if (this.getRace().equals("Werewolf")) {
+            this.setRace("Human");
+        } else {
+            this.setRace("Werewolf");
+        }
+        System.out.println(this.getName() + " se transforme en " + this.getRace() + "!");
 
     }
 }

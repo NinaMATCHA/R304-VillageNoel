@@ -1,16 +1,20 @@
 import Building.SimulatorBuilding;
+import Characters.Creatures.Werewolves.Colony;
+import java.util.ArrayList;
 
 public class SantaClaussVillage {
     private SantaClaus santa;
     private double maxArea;
     private int maxCapacity;
     private SimulatorBuilding[] currentBuildings;
+    private ArrayList<Colony> colonies;
 
-    public SantaClaussVillage(SantaClaus santa, double maxArea, int maxCapacity, SimulatorBuilding[] currentBuildings) {
+    public SantaClaussVillage(SantaClaus santa, double maxArea, int maxCapacity, SimulatorBuilding[] currentBuildings, ArrayList<Colony> colonies) {
         this.santa = santa;
         this.maxArea = maxArea;
         this.maxCapacity = maxCapacity;
         this.currentBuildings = currentBuildings;
+        this.colonies = colonies;
     }
 
     public SantaClaus getSanta() {
@@ -43,6 +47,14 @@ public class SantaClaussVillage {
 
     public void setCurrentBuildings(SimulatorBuilding[] currentBuildings) {
         this.currentBuildings = currentBuildings;
+    }
+
+    public ArrayList<Colony> getColonies() {
+        return colonies;
+    }
+
+    public void setColonies(ArrayList<Colony> colonies) {
+        this.colonies = colonies;
     }
 
     /**

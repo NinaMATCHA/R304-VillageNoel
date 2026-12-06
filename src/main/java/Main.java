@@ -1,3 +1,4 @@
+import Utils.Generate;
 import Building.BellTower;
 import Building.Cleanliness;
 import Building.Confectionery;
@@ -11,13 +12,19 @@ import Building.StockRoom;
 import Building.Workshop;
 import Characters.Creatures.Reindeer;
 import Characters.Creatures.Snowman;
+import Characters.Creatures.Werewolves.Colony;
+import Characters.Creatures.Werewolves.Pack;
 import Characters.Creatures.Werewolves.Werewolf;
+import Characters.Creatures.Werewolves.AlphaCouple;
 import Characters.Humanoids.ChildVisitor;
 import Characters.Humanoids.Elf;
 import Characters.Humanoids.Lutin;
+import Characters.SimulatorCharacter;
 import Characters.SimulatorCharacter.Gender;
 
 import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Programme de démonstration et de test manuel du village du Père Noël.
@@ -29,9 +36,29 @@ public class Main {
     /** Magie totale du village à atteindre pour gagner / en dessous de laquelle on perd. */
     private static final int WIN_MAGIC = 1000;
     private static final int LOSE_MAGIC = 0;
+    private static List<Snowman> snowmen = null;
 
     private static void title(String text) {
         System.out.println("\n==================== " + text + " ====================");
+    }
+
+    private static void perTurn(SantaClaussVillage village) {
+        // Verifie si les bonhommes de neige fondent
+        if (snowmen != null) {
+            for (SimulatorBuilding building : village.getCurrentBuildings()) { 
+                for (SimulatorCharacter c : building.getPresentCharacters()) {
+                    if (c instanceof Snowman snowman) {
+                        snowman.killSnowman(building);
+                    }
+                }
+            }
+        }
+
+        // == GESTION DES COLONIES DE LOUPS-GAROUS ====
+        for (Colony colony : village.getColonies()) {
+            // TODO : methodes a appeler par tour
+        }
+
     }
 
     public static void main(String[] args) {
@@ -44,8 +71,23 @@ public class Main {
         Reindeer reindeer = new Reindeer("Rudolph", Gender.M, 6, 0, false, 60);
         Reindeer reindeer2 = new Reindeer("Comet", Gender.F, 5, 0, false, 55);
         Snowman snowman = new Snowman("Olaf", Gender.M, 2, 0, false, 35, 0, true);
-        Werewolf wolf = new Werewolf("Fenrir", Gender.M, 7, 0, false, 45,
-                Werewolf.AgeCat.ADULT, 10, 0, Werewolf.Rank.BETA, 1, null);
+
+        // === CREATION D'UNE COLONIE DE LOUPS-GAROUS ====
+        Colony colony = new Colony("Colonie de la forêt", new ArrayList<>(List.of(
+                new Pack(
+                        new AlphaCouple(
+                                new Werewolf("Alpha Male", Gender.M, 5, 0, false, 50,
+                                        Werewolf.AgeCat.ADULT, 10, 0, Werewolf.Rank.ALPHA, 1, null),
+                                new Werewolf("Alpha Female", Gender.F, 4, 0, false, 45,
+                                        Werewolf.AgeCat.ADULT, 9, 0, Werewolf.Rank.ALPHA, 1, null)
+                ),
+                new ArrayList<>(List.of(
+                        new Werewolf("Beta Male", Gender.M, 3, 0, false, 40,
+                                Werewolf.AgeCat.ADULT, 8, 0, Werewolf.Rank.BETA, 1, null),
+                        new Werewolf("Omega Female", Gender.F, 2, 0, false, 35,
+                                Werewolf.AgeCat.YOUNG, 7, 0, Werewolf.Rank.OMEGA, 1, null)
+                ))
+        ))));
 
         // ==== CREATION DES BATIMENTS ====
         SantaClausHouse house = new SantaClausHouse(80, 0, Cleanliness.BON);
@@ -69,7 +111,7 @@ public class Main {
         SantaClaus santa = new SantaClaus();
 
         // ==== UN SEUL VILLAGE DU PERE NOEL ====
-        SantaClaussVillage village = new SantaClaussVillage(santa, 1000, 50, buildings);
+        SantaClaussVillage village = new SantaClaussVillage(santa, 1000, 50, buildings, new ArrayList<>(List.of(colony)));
 
         title("JEU (menu du Père Noël)");
         System.out.println("Voulez-vous jouer un tour ? (o/n)");
@@ -79,6 +121,7 @@ public class Main {
             boolean playing = true;
             while (playing && turn <= 3) {
                 System.out.println("\n*** TOUR " + turn + " ***");
+                perTurn(village);
                 tower.updateTime(60);
                 workshop.work();
                 int magic = tower.countMagicLevel(buildings);

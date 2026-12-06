@@ -19,7 +19,7 @@ public class Snowman extends Creature {
     }
 
     /**
-     * À appeler à chaque tour. Compte le temps passé en intérieur,
+     * Compte le temps passé en intérieur,
      * et fait fondre le bonhomme de neige s'il y reste trop longtemps.
      * @param building le bâtiment où se trouve le bonhomme de neige
      * @return true si le bonhomme de neige vient de fondre
