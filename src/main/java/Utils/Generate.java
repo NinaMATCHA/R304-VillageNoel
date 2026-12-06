@@ -14,7 +14,7 @@ public final class Generate {
      *
      * @param liste liste source
      * @param <T> type d'el de la liste
-     * @return un el choisi au hasard ou null si vide
+     * @return un element choisi au hasard ou null si vide
      */
     public static <T> T choose(List<T> liste) {
         if (liste == null || liste.isEmpty()) {

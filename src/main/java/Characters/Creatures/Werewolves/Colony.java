@@ -9,6 +9,8 @@ public class Colony {
     private String name;
     private ArrayList<Pack> packs;
 
+    public static final int TURN_BEFORE_LOVING_SEASON = 4;
+
     public Colony(String name, ArrayList<Pack> packs) {
         this.name = name;
         this.packs = packs;
@@ -46,12 +48,17 @@ public class Colony {
     /**
      * Simule la saison de l'amour pour chaque meute
      */
-    public void loveSeason() {
+    public void loveSeason(int turn) {
         // TODO : Integrer generate
         for (Pack pack : packs) {
-            Werewolf male = pack.getCouple().getMale();
-            Werewolf female = pack.getCouple().getFemale();
-            pack.reproduce(male, female);
+            if (turn % TURN_BEFORE_LOVING_SEASON != 0) {
+                return;
+            } else {
+                System.out.println("La saison des amoureux commence !");
+                Werewolf male = pack.getCouple().getMale();
+                Werewolf female = pack.getCouple().getFemale();
+                pack.reproduce(male, female);
+            }
         }
     }
 

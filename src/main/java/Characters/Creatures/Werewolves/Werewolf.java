@@ -37,7 +37,6 @@ public class Werewolf extends Creature {
      * 
      * @param name
      * @param gender
-     * @param race
      * @param age
      * @param hungerMeter
      * @param tirednessMeter

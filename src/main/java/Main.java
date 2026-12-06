@@ -42,7 +42,7 @@ public class Main {
         System.out.println("\n==================== " + text + " ====================");
     }
 
-    private static void perTurn(SantaClaussVillage village) {
+    private static void perTurn(SantaClaussVillage village, int turn) {
         // Verifie si les bonhommes de neige fondent
         if (snowmen != null) {
             for (SimulatorBuilding building : village.getCurrentBuildings()) { 
@@ -56,7 +56,7 @@ public class Main {
 
         // == GESTION DES COLONIES DE LOUPS-GAROUS ====
         for (Colony colony : village.getColonies()) {
-            colony.loveSeason();
+            colony.loveSeason(turn);
             colony.evolvePacks();
             colony.ageWerewolves();
             colony.generateHowls();
@@ -122,9 +122,9 @@ public class Main {
         if (scanner.hasNext() && scanner.next().equalsIgnoreCase("o")) {
             int turn = 1;
             boolean playing = true;
-            while (playing && turn <= 3) {
+            while (playing && turn <= 50) {
                 System.out.println("\n*** TOUR " + turn + " ***");
-                perTurn(village);
+                perTurn(village, turn);
                 tower.updateTime(60);
                 workshop.work();
                 int magic = tower.countMagicLevel(buildings);
