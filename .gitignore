@@ -6,7 +6,7 @@ out/
 .idea
 TD3 - Village Noel.iml
 /src/TD3.iml
-/target/
+target/
 
 ### Eclipse ###
 .apt_generated
