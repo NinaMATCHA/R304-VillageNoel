@@ -1,7 +1,6 @@
 package Characters.Creatures.Werewolves;
 
 import Characters.SimulatorCharacter;
-import static Utils.Generate.rd;
 import static Utils.Generate.tryChance;
 import static Utils.Generate.choose;
 import java.util.ArrayList;
@@ -92,18 +91,12 @@ public class Colony {
      * Genere hurlements pour chaque meute
      */
     public void generateHowls() {
+        // TODO : Integrer generate et gerer mieux les hurlements
         int i = 0;
         Howl.HowlType type;
         for (Pack pack : packs) {
             while (tryChance(75, 15, i)) {    
-                int rand = rd(3);
-                if (rand == 0) {
-                    type = Howl.HowlType.LONELY;
-                } else if (rand == 1) {
-                    type = Howl.HowlType.PACK;
-                } else {
-                    type = Howl.HowlType.ALPHA;
-                }
+                type = Howl.HowlType.PACK;
                 Werewolf member = choose(pack.getMembers());
                 member.howl(new Howl(member, type));
             i++;

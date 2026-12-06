@@ -84,4 +84,6 @@ public class SantaClaussVillage {
             System.out.println(building.showActualCharactersInBuildingAndBuildingInfo());
         }
     }
+
+    //TODO : Genere des evenements dans le village (affamer fatiguer batiment a salir etc...)
 }

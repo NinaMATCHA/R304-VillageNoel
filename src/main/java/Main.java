@@ -56,7 +56,10 @@ public class Main {
 
         // == GESTION DES COLONIES DE LOUPS-GAROUS ====
         for (Colony colony : village.getColonies()) {
-            // TODO : methodes a appeler par tour
+            colony.loveSeason();
+            colony.evolvePacks();
+            colony.ageWerewolves();
+            colony.generateHowls();
         }
 
     }
