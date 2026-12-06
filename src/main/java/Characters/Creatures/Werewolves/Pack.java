@@ -22,23 +22,27 @@ public class Pack {
     public void reproduce(Werewolf male, Werewolf female) {
         System.out.println("Le couple alpha se reproduit !");
         int nbBaby = rd(7);
-        System.out.println("Le couple alpha a eu " + nbBaby + " bébés !");
-        for (int i = 0; i < nbBaby; i++) {
-            Werewolf baby = new Werewolf(
-                    "Louveteau " + (i + 1),
-                    rd(2) == 0 ? Gender.M : Gender.F,
-                    0,
-                    0,
-                    false,
-                    0,
-                    Werewolf.AgeCat.YOUNG,
-                    rd(5) + 1,
-                    0,
-                    Werewolf.Rank.OMEGA,
-                    rd(3) + 1,
-                    this
-            );
-            members.add(baby);
+        if (nbBaby != 0) {
+            System.out.println("Le couple alpha a eu " + nbBaby + " bebes !");
+            for (int i = 0; i < nbBaby; i++) {
+                Werewolf baby = new Werewolf(
+                        "Louveteau " + (i + 1),
+                        rd(2) == 0 ? Gender.M : Gender.F,
+                        0,
+                        0,
+                        false,
+                        0,
+                        Werewolf.AgeCat.YOUNG,
+                        rd(5) + 1,
+                        0,
+                        Werewolf.Rank.OMEGA,
+                        rd(3) + 1,
+                        this
+                );
+                members.add(baby);
+            }
+        } else {
+            System.out.println("Le couple n'a pas eu de bebe :c");
         }
     }
 

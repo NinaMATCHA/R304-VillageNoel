@@ -53,7 +53,7 @@ public class WerewolfTest {
 
         int babies = pack.getMembers().size() - sizeBefore;
 
-        assertTrue(babies >= 1 && babies <= 7, "Il ne peut y'avoir que entre 1 et 7 enfants, obtenu : " + babies);
+        assertTrue(babies >= 0 && babies <= 7, "Il ne peut y'avoir que entre 0 et 7 enfants, obtenu : " + babies);
     }
 
     @Test

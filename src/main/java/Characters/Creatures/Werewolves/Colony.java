@@ -50,7 +50,6 @@ public class Colony {
      */
     public void loveSeason(int turn) {
         // TODO : Integrer generate
-        // TODO : GERER LE CAS SI IL Y A 0 BEBE
         for (Pack pack : packs) {
             if (turn % TURN_BEFORE_LOVING_SEASON != 0) {
                 return;
