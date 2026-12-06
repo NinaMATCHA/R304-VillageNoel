@@ -71,10 +71,10 @@ public abstract class SimulatorBuilding {
      */
     public boolean welcomeCharacter(SimulatorCharacter character) {
         if (currentCapacity >= maxCapacity) {
-            throw new InvalidWelcomeCharacterException("Le bâtiment est plein.");
+            throw new InvalidWelcomeCharacterException("Le batiment est plein.");
         }
         if (!canAccept(character)) {
-            throw new InvalidWelcomeCharacterException(character.getName() + " n'est pas accepté pour entrer");
+            throw new InvalidWelcomeCharacterException(character.getName() + " n'est pas accepte pour entrer");
         }
         presentCharacters[currentCapacity] = character;
         currentCapacity++;
@@ -86,16 +86,21 @@ public abstract class SimulatorBuilding {
      * @param character
      */
     public void removeCharacter(SimulatorCharacter character) {
-        for (int i = 0; i < currentCapacity; i++) {
-            if (presentCharacters[i] == character) {
-                // On décale les suivants d'une case vers la gauche
-                for (int j = i; j < currentCapacity - 1; j++) {
-                    presentCharacters[j] = presentCharacters[j + 1];
+        if (this.getCurrentCapacity() != 0) {
+            for (int i = 0; i < currentCapacity; i++) {
+                if (presentCharacters[i] == character) {
+                    // On décale les suivants d'une case vers la gauche
+                    for (int j = i; j < currentCapacity - 1; j++) {
+                        presentCharacters[j] = presentCharacters[j + 1];
+                    }
+                    presentCharacters[currentCapacity - 1] = null;
+                    currentCapacity--;
+                    return;
                 }
-                presentCharacters[currentCapacity - 1] = null;
-                currentCapacity--;
-                return;
+                throw new InvalidRemoveCharacterException("Le personnage n'est pas dans le batiment ou a deja ete retire.");
             }
+        } else {
+            throw new InvalidRemoveCharacterException("Le batiment ne comprend aucun personnage.");
         }
     }
 
@@ -104,7 +109,7 @@ public abstract class SimulatorBuilding {
      * @return String
      */
     public String showActualCharactersInBuildingAndBuildingInfo() {
-        StringBuilder result = new StringBuilder("Caractéristique du bâtiment : " + area + " m², "
+        StringBuilder result = new StringBuilder("Caracteristique du batiment : " + area + " m², "
                 + currentCapacity + " personne(s) sur " + maxCapacity
                 + ", propreté : " + cleanliness + "\n");
         for (int i = 0; i < currentCapacity; i++) {
@@ -124,11 +129,10 @@ public abstract class SimulatorBuilding {
 
     public void cleanUp() {
         if (!canBeCleanUp()) {
-            System.out.println("Impossible, le bâtiment doit être nettoyer");
-            return;
+            throw new InvalidCleanException("Impossible, le batiment est deja propre.");
         }
         cleanliness = Cleanliness.BON;
-        System.out.println("Le bâtiment a été nettoyé");
+        System.out.println("Le bâtiment a ete nettoyé.");
     }
 
     /**

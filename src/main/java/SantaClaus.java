@@ -21,20 +21,20 @@ public class SantaClaus {
 
     public void moveCharacter(SimulatorCharacter character, SimulatorBuilding startBuilding, SimulatorBuilding destination) throws InvalidActionException {
         if (startBuilding == null || destination == null) {
-            throw new InvalidActionException("Le personnage n'est pas dans le bâtiment, ne peux être déplacé.");
+            throw new InvalidActionException("Le personnage n'est pas dans le batiment, ne peux etre deplace.");
         }
         if (startBuilding == destination) {
-            throw new InvalidActionException("Le personnage est déjà dans ce bâtiment.");
+            throw new InvalidActionException("Le personnage est deja dans ce batiment.");
         }
         if (!startBuilding.contains(character)) {
-            throw new InvalidActionException(character.getName() + " n'est pas dans le bâtiment de départ.");
+            throw new InvalidActionException(character.getName() + " n'est pas dans le batiment de depart.");
         }
 
         if (!destination.welcomeCharacter(character)) {
-            throw new InvalidActionException("Le bâtiment ne peut pas accueillir " + character.getName());
+            throw new InvalidActionException("Le batiment ne peut pas accueillir " + character.getName());
         }
         startBuilding.removeCharacter(character);
-        System.out.println(character.getName() + " a été déplacé");
+        System.out.println(character.getName() + " a ete deplace");
     }
 
     private SimulatorBuilding chooseBuilding(SimulatorBuilding[] buildings, Scanner scanner) throws InvalidActionException {
@@ -44,7 +44,7 @@ public class SantaClaus {
         int index = scanner.nextInt();
 
         if (index < 0 || index >= buildings.length) {
-            throw new InvalidActionException("Bâtiment invalide.");
+            throw new InvalidActionException("Batiment invalide.");
         }
 
         return buildings[index];
@@ -70,25 +70,22 @@ public class SantaClaus {
 
                 switch (choice) {
                     case 1: {
-                        // TODO : Choisit un bat puis l'examine avec examineBat()
                         SimulatorBuilding b = chooseBuilding(buildings, scanner);
                         examineBat(b);
                         nbAction--;
                         break;
                     }
                     case 2: {
-                        // TODO : Choisit un bat puis demande à le nettoyer avec askCleanService()
                         SimulatorBuilding b = chooseBuilding(buildings, scanner);
                         askCleanService(b);
                         nbAction--;
                         break;
                     }
                     case 3: {
-                        // TODO : deplacer le character, choisit deux bat avec move()
                         // Batiment de depart
                         SimulatorBuilding start = chooseBuilding(buildings, scanner);
                         if (start.getCurrentCapacity() == 0) {
-                            throw new InvalidActionException("Ce bâtiment est vide, personne à deplacer.");
+                            throw new InvalidActionException("Ce batiment est vide, personne a deplacer.");
                         }
 
                         // on choisit le perso
@@ -110,7 +107,6 @@ public class SantaClaus {
                         break;
                     }
                     case 0:
-                        // TODO : Termine le tour du père noel
                         nbAction = 0;
                         break;
                     default:
