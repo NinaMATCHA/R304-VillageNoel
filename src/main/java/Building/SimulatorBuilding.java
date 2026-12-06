@@ -97,8 +97,8 @@ public abstract class SimulatorBuilding {
                     currentCapacity--;
                     return;
                 }
-                throw new InvalidRemoveCharacterException("Le personnage n'est pas dans le batiment ou a deja ete retire.");
             }
+            throw new InvalidRemoveCharacterException("Le personnage n'est pas dans le batiment ou a deja ete retire.");
         } else {
             throw new InvalidRemoveCharacterException("Le batiment ne comprend aucun personnage.");
         }
