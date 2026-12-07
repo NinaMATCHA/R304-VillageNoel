@@ -71,13 +71,15 @@ public abstract class SimulatorBuilding {
      */
     public boolean welcomeCharacter(SimulatorCharacter character) {
         if (currentCapacity >= maxCapacity) {
-            throw new InvalidWelcomeCharacterException("Le batiment est plein.");
+            System.out.println("Le batiment est plein ! " + character.getName() + " ne peut pas entrer");
+            return false;
         }
         if (!canAccept(character)) {
             throw new InvalidWelcomeCharacterException(character.getName() + " n'est pas accepte pour entrer");
         }
         presentCharacters[currentCapacity] = character;
         currentCapacity++;
+        character.setCurrentBuilding(this);
         return true;
     }
 
@@ -95,6 +97,9 @@ public abstract class SimulatorBuilding {
                     }
                     presentCharacters[currentCapacity - 1] = null;
                     currentCapacity--;
+                    if (character.getCurrentBuilding() == this) {
+                        character.setCurrentBuilding(null);
+                    }
                     return;
                 }
             }

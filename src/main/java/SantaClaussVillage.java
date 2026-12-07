@@ -1,6 +1,12 @@
 import Building.SimulatorBuilding;
 import Characters.Creatures.Werewolves.Colony;
+import Characters.SimulatorCharacter;
+import Utils.Generate;
+
 import java.util.ArrayList;
+import java.util.List;
+
+import static Utils.Generate.rd;
 
 public class SantaClaussVillage {
     private SantaClaus santa;
@@ -8,6 +14,9 @@ public class SantaClaussVillage {
     private int maxCapacity;
     private SimulatorBuilding[] currentBuildings;
     private ArrayList<Colony> colonies;
+
+    // TODO : Peut etre mettre un aleatoire pour faire des déplacements aleatoire
+    private static final int TURN_BEFORE_CHARACTER_MOVE = 2;
 
     public SantaClaussVillage(SantaClaus santa, double maxArea, int maxCapacity, SimulatorBuilding[] currentBuildings, ArrayList<Colony> colonies) {
         this.santa = santa;
@@ -85,5 +94,32 @@ public class SantaClaussVillage {
         }
     }
 
-    //TODO : Genere des evenements dans le village (affamer fatiguer batiment a salir etc...)
+    // TODO peut etre implementer ici ou dans le main le fait que les buildings se salissent à chaque tours et que les personnages perdent de la nourriture et se fatigue
+
+    /**
+     * Méthode qui fait déplacer les characters dans différents batiments
+     * @param turn
+     */
+    public void moveCharacterInDifferentBuilding(int turn) {
+        if (turn % TURN_BEFORE_CHARACTER_MOVE != 0) {
+            return;
+        }
+
+        List<SimulatorCharacter> everyone = new ArrayList<>();
+
+        for (SimulatorBuilding building : getCurrentBuildings()) {
+            SimulatorCharacter[] characterPresent = building.getPresentCharacters();
+
+            for (int i = 0 ; i < building.getCurrentCapacity(); i++) {
+                everyone.add(characterPresent[i]);
+            }
+        }
+
+        for (SimulatorCharacter character : everyone) {
+            SimulatorBuilding destination = currentBuildings[rd(currentBuildings.length)];
+            if (destination.canAccept(character)) {
+                character.move(destination);
+            }
+        }
+    }
 }

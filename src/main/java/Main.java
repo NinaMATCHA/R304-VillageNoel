@@ -1,4 +1,3 @@
-import Utils.Generate;
 import Building.BellTower;
 import Building.Cleanliness;
 import Building.Confectionery;
@@ -61,19 +60,29 @@ public class Main {
             colony.ageWerewolves();
             colony.generateHowls();
         }
-
     }
 
-    public static void main(String[] args) {
+    private static void placeCharacter(SimulatorBuilding building, SimulatorCharacter character) {
+        if (!building.welcomeCharacter(character)) {
+            System.out.println(" /!\\ " + character.getName() + " N'a pas pus rentrer dans " + building.getClass().getName());
+        }
+    }
 
-        // ==== CREATION DES PERSONNAGES ====
-        Lutin lutin = new Lutin("Pipo", Gender.M, 120, 0, false, 50, 0);
-        Lutin lunti2 = new Lutin("Lou", Gender.F, 88, 0, false, 10, 0);
-        Elf elf = new Elf("Elvina", Gender.F, 200, 0, false, 40);
-        ChildVisitor child = new ChildVisitor("Lea", Gender.F, 8, 0, false, 20);
+    public static void main(String[] args) throws InvalidActionException {
+
+        // ==== CREATION DES PERSONNAGES (placé dans une liste pour mieux gérer l'aléatoire) ====
+        Lutin lutin = new Lutin("Pipo", Gender.M, 120, 0, false, 10, 0);
+        Lutin lutin2 = new Lutin("Lou", Gender.F, 88, 0, false, 10, 0);
+        Lutin lutin3 = new Lutin("Alice", Gender.F, 59, 0, false, 10, 0);
+        Elf elf = new Elf("Elvina", Gender.F, 200, 0, false, 20);
+        Elf elf2 = new Elf("Ylis", Gender.F, 144, 0, false, 20);
+        Elf elf3 = new Elf("Marx", Gender.M, 187, 0, false, 20);
+        ChildVisitor child = new ChildVisitor("Lea", Gender.F, 8, 0, false, 40);
+        ChildVisitor child2 = new ChildVisitor("Leo", Gender.M, 7, 0, false, 40);
         Reindeer reindeer = new Reindeer("Rudolph", Gender.M, 6, 0, false, 60);
         Reindeer reindeer2 = new Reindeer("Comet", Gender.F, 5, 0, false, 55);
         Snowman snowman = new Snowman("Olaf", Gender.M, 2, 0, false, 35, 0, true);
+        Snowman snowman1 = new Snowman("Lope", Gender.M, 1, 0, false, 35, 0, true);
 
         // === CREATION D'UNE COLONIE DE LOUPS-GAROUS ====
         Colony colony = new Colony("Colonie de la forêt", new ArrayList<>(List.of(
@@ -95,13 +104,27 @@ public class Main {
         // ==== CREATION DES BATIMENTS ====
         SantaClausHouse house = new SantaClausHouse(80, 0, Cleanliness.BON);
         BellTower tower = new BellTower(30, Cleanliness.BON);
-        MaleCabin maleCabin = new MaleCabin(40, 3, Cleanliness.CORRECT);
-        FemaleCabin femaleCabin = new FemaleCabin(40, 3, Cleanliness.CORRECT);
+        MaleCabin maleCabin = new MaleCabin(40, 5, Cleanliness.CORRECT);
+        FemaleCabin femaleCabin = new FemaleCabin(40, 5, Cleanliness.CORRECT);
         Enclosure enclosure = new Enclosure(60, 3, Cleanliness.MAUVAIS, false);
         Confectionery confectionery = new Confectionery(50, 5, Cleanliness.BON);
         Workshop workshop = new Workshop(100, 4, Cleanliness.CORRECT);
         Office office = new Office(35, 2, Cleanliness.BON);
         StockRoom stock = new StockRoom(25, 0, Cleanliness.BON);
+
+        // === PLACE LES PERSONNAGES DANS DES BATIMENTS DE DEPART ===
+        placeCharacter(maleCabin, lutin);
+        placeCharacter(maleCabin, elf3);
+        placeCharacter(maleCabin, child2);
+
+        placeCharacter(femaleCabin, lutin2);
+        placeCharacter(femaleCabin, lutin3);
+        placeCharacter(femaleCabin, elf);
+        placeCharacter(femaleCabin, elf2);
+        placeCharacter(femaleCabin, child);
+
+        placeCharacter(enclosure, reindeer);
+        placeCharacter(enclosure, reindeer2);
 
         SimulatorBuilding[] buildings = {house, tower, maleCabin, femaleCabin, enclosure,
                 confectionery, workshop, office, stock};
@@ -125,6 +148,7 @@ public class Main {
             while (playing && turn <= 50) {
                 System.out.println("\n*** TOUR " + turn + " ***");
                 perTurn(village, turn);
+                village.moveCharacterInDifferentBuilding(turn);
                 tower.updateTime(60);
                 workshop.work();
                 int magic = tower.countMagicLevel(buildings);

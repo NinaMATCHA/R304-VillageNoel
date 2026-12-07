@@ -1,5 +1,6 @@
 package Characters;
 
+import Building.SimulatorBuilding;
 import Food.Food;
 import Food.FoodType;
 
@@ -26,6 +27,8 @@ public abstract class SimulatorCharacter {
     private int hungerMeter;
     private boolean tirednessMeter;
     private int magic;
+
+    private SimulatorBuilding currentBuilding;
 
     // --- CONSTRUCTEURS ---
     public SimulatorCharacter() {
@@ -105,6 +108,14 @@ public abstract class SimulatorCharacter {
         this.magic = magic;
     }
 
+    public SimulatorBuilding getCurrentBuilding() {
+        return currentBuilding;
+    }
+
+    public void setCurrentBuilding(SimulatorBuilding currentBuilding) {
+        this.currentBuilding = currentBuilding;
+    }
+
     // --- METHODES ---
 
     /**
@@ -175,5 +186,31 @@ public abstract class SimulatorCharacter {
             magic -= 10;
         }
         return magic;
+    }
+
+    /**
+     * Méthode qui permet de faire déplacer un personnage
+     * @param destination le batiment ou partir
+     */
+    public void move(SimulatorBuilding destination) {
+        if (currentBuilding == null) {
+            return;
+        }
+
+        if (destination == null || destination == currentBuilding) {
+            return;
+        }
+
+        if (isTirednessMeter()) {
+            return;
+        }
+
+        SimulatorBuilding startingBuilding = getCurrentBuilding();
+        if (!destination.welcomeCharacter(this)) {
+            return;
+        }
+
+        System.out.println(getName() + " s'est deplace dans : " + destination.getClass().getName());
+        startingBuilding.removeCharacter(this);
     }
 }
