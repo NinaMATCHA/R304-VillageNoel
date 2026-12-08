@@ -159,6 +159,5 @@ public class Werewolf extends Creature {
             this.setRace("Werewolf");
         }
         System.out.println(this.getName() + " se transforme en " + this.getRace() + "!");
-
     }
 }

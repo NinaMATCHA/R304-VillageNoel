@@ -162,4 +162,19 @@ public abstract class SimulatorBuilding {
         }
         return false;
     }
+
+    /**
+     * Méthode qui fait rentrer de force les lycanthropes
+     * @param character
+     * @return
+     */
+    public boolean forceEnter(SimulatorCharacter character) {
+        if (character == null || currentCapacity >= maxCapacity) {
+            return false;
+        }
+        presentCharacters[currentCapacity] = character;
+        currentCapacity++;
+        character.setCurrentBuilding(this);
+        return true;
+    }
 }
