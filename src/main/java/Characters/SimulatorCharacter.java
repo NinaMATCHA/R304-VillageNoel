@@ -134,14 +134,23 @@ public abstract class SimulatorCharacter {
      * @return true ou false selon les cas
      */
     public boolean eat(Food food) {
-        if (!sleep()) {
-            System.out.println(getName() + " mange...");
-            return true;
-        }
-        else {
-            System.out.println(getName() + " est entrain de dormir, il ne peut manger.");
+        if (sleep()) {
+            System.out.println(getName() + " est entrain de dormir...");
             return false;
         }
+        if (!(getCurrentBuilding() instanceof Confectionery)) {
+            System.out.println(getName() + " n'est pas dans le magasin de bonbon pour s'alimenter.");
+            return false;
+        }
+        if (food == null) {
+            System.out.println(getName() + " n'a rien à manger.");
+            return false;
+        }
+
+        int hungerGain = food.getValue();
+        setHungerMeter(Math.min(100, getHungerMeter() + hungerGain));
+        System.out.println(getName() + " mange " + food + " (faim : " + getHungerMeter() + ").");
+        return true;
     }
 
     /**
@@ -163,7 +172,7 @@ public abstract class SimulatorCharacter {
      * @return false ou true selon les cas
      */
     public boolean doActivity() {
-        if (!sleep() || !eat(new Food(FoodType.BISCUIT))) {
+        if (!sleep() && !eat(new Food(FoodType.BISCUIT))) {
             System.out.println(getName() + " pars faire son activité...");
             return true;
         }

@@ -4,6 +4,8 @@ import Building.Cabins.MaleCabin;
 import Building.SimulatorBuilding;
 import Characters.Humanoids.Lutin;
 import Characters.SimulatorCharacter.Gender;
+import Food.Food;
+import Food.FoodType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,8 +14,8 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests unitaires pour la gestion de la faim (losingFoodEveryTwoTurn)
- * et le déplacement automatique vers la Confectionery.
+ * Tests unitaires pour la gestion de la faim (losingFoodEveryTwoTurn),
+ * le déplacement automatique vers la Confectionery et la méthode eat().
  */
 public class HungerAndConfectioneryTest {
 
@@ -38,7 +40,6 @@ public class HungerAndConfectioneryTest {
 
     @Test
     void TestCharacterPerdPasNourritureSurTourImpair() {
-        // Tour impair (tour 1) : ne doit pas perdre de faim
         lutin.losingFoodEveryTwoTurn(1, confectionery);
 
         assertEquals(100, lutin.getHungerMeter(), "La faim ne doit pas baisser sur un tour impair.");
@@ -47,7 +48,6 @@ public class HungerAndConfectioneryTest {
 
     @Test
     void testCharacterPerdDeLaNourritureChaqueDeuxTours() {
-        // Tour pair (tour 2) : perd 8 points de faim (100 -> 92), reste > 10 donc ne bouge pas
         lutin.losingFoodEveryTwoTurn(2, confectionery);
 
         assertEquals(92, lutin.getHungerMeter(), "La faim doit diminuer de 8 points sur un tour pair.");
@@ -56,7 +56,6 @@ public class HungerAndConfectioneryTest {
 
     @Test
     void testCharacterMovesToConfectioneryWhenStarving() {
-        // On place sa faim à 18 : après -8 au tour 2, elle passe à 10 (<= 10)
         lutin.setHungerMeter(18);
 
         lutin.losingFoodEveryTwoTurn(2, confectionery);
@@ -68,8 +67,7 @@ public class HungerAndConfectioneryTest {
     }
 
     @Test
-    void testCharacterNeSeDeplacePasSiConfectionnaryEstNul() {
-        // On remplit la Confectionery (capacité max = 5)
+    void testCharacterNeSeDeplacePasSiConfectioneryPleine() {
         Confectionery smallConfectionery = new Confectionery(20, 1, Cleanliness.BON);
         Lutin blocker = new Lutin("Lou", Gender.F, 88, 100, false, 10, 0);
         smallConfectionery.welcomeCharacter(blocker);
@@ -84,12 +82,75 @@ public class HungerAndConfectioneryTest {
     @Test
     void testVillageUpdateCharacterHungerMeter() {
         lutin.setHungerMeter(16);
-        System.out.println("Avant -> faim=" + lutin.getHungerMeter() + ", building=" + lutin.getCurrentBuilding());
 
         village.updateCharacterHungerMeter(2);
 
-        System.out.println("Après -> faim=" + lutin.getHungerMeter() + ", building=" + lutin.getCurrentBuilding());
         assertEquals(8, lutin.getHungerMeter());
         assertEquals(confectionery, lutin.getCurrentBuilding(), "Le village doit déclencher le déplacement vers la Confectionery.");
+    }
+
+    @Test
+    void testEatRefuseHorsConfectionery() {
+        lutin.setHungerMeter(50);
+
+        boolean ate = lutin.eat(new Food(FoodType.BISCUIT));
+
+        assertFalse(ate, "Le personnage ne doit pas pouvoir manger en dehors de la Confectionery.");
+        assertEquals(50, lutin.getHungerMeter(), "La faim ne doit pas changer si le repas est refusé.");
+    }
+
+    @Test
+    void testEatRefuseQuandEndormiDansConfectionery() {
+        lutin.move(confectionery);
+        lutin.setHungerMeter(40);
+        lutin.setTirednessMeter(true);
+
+        boolean ate = lutin.eat(new Food(FoodType.BISCUIT));
+
+        assertFalse(ate, "Un personnage endormi ne doit pas pouvoir manger même dans la Confectionery.");
+        assertEquals(40, lutin.getHungerMeter(), "La faim ne doit pas augmenter si le personnage dort.");
+    }
+
+    @Test
+    void testEatRefuseSiFoodNull() {
+        lutin.move(confectionery);
+        lutin.setHungerMeter(40);
+
+        boolean ate = lutin.eat(null);
+
+        assertFalse(ate, "eat(null) doit renvoyer false.");
+        assertEquals(40, lutin.getHungerMeter(), "La faim ne doit pas changer si la nourriture est null.");
+    }
+
+    @Test
+    void testEatAugmenteFaimEtPlafonneA100() {
+        lutin.move(confectionery);
+        lutin.setHungerMeter(90);
+
+        boolean ate = lutin.eat(new Food(FoodType.BISCUIT));
+
+        assertTrue(ate, "Le personnage doit pouvoir manger dans la Confectionery.");
+        assertEquals(100, lutin.getHungerMeter(), "La faim doit augmenter et être plafonnée à 100.");
+    }
+
+    @Test
+    void testFeedLePersonnageApresQuilSoitPartis() {
+        // 1. Le lutin devient affamé au tour 2 (18 - 8 = 10) et va à la Confectionery
+        lutin.setHungerMeter(18);
+        lutin.losingFoodEveryTwoTurn(2, confectionery);
+        assertEquals(confectionery, lutin.getCurrentBuilding());
+
+        // 2. Dans la Confectionery, il mange un BISCUIT (+10) : 10 + 10 = 20
+        boolean ateInside = lutin.eat(new Food(FoodType.BISCUIT));
+        assertTrue(ateInside, "Le lutin doit pouvoir manger une fois dans la Confectionery.");
+        assertEquals(20, lutin.getHungerMeter(), "La jauge de faim doit remonter de 10 après un biscuit.");
+
+        // 3. Une fois reparti de la Confectionery, il ne peut plus manger
+        lutin.move(maleCabin);
+        assertEquals(maleCabin, lutin.getCurrentBuilding());
+
+        boolean ateOutside = lutin.eat(new Food(FoodType.BISCUIT));
+        assertFalse(ateOutside, "Une fois sorti de la Confectionery, le lutin ne doit plus pouvoir manger.");
+        assertEquals(20, lutin.getHungerMeter(), "La faim ne doit plus bouger hors de la Confectionery.");
     }
 }

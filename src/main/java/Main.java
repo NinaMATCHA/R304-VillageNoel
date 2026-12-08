@@ -33,7 +33,7 @@ import java.util.List;
 public class Main {
 
     /** Magie totale du village à atteindre pour gagner / en dessous de laquelle on perd. */
-    private static final int WIN_MAGIC = 1000;
+    private static final int WIN_MAGIC = 700;
     private static final int LOSE_MAGIC = 0;
     private static List<Snowman> snowmen = null;
 
