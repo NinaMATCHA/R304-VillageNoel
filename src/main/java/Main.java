@@ -9,6 +9,7 @@ import Building.SantaClausHouse;
 import Building.SimulatorBuilding;
 import Building.StockRoom;
 import Building.Workshop;
+import Characters.Creatures.Creature;
 import Characters.Creatures.Reindeer;
 import Characters.Creatures.Snowman;
 import Characters.Creatures.Werewolves.Colony;
@@ -37,7 +38,7 @@ import java.util.List;
 public class Main {
 
     /** Magie totale du village à atteindre pour gagner / en dessous de laquelle on perd. */
-    private static final int WIN_MAGIC = 1000;
+    private static final int WIN_MAGIC = 700;
     private static final int LOSE_MAGIC = 0;
     private static List<Snowman> snowmen = null;
 
@@ -143,10 +144,6 @@ public class Main {
         buildings.add(house);buildings.add(tower);buildings.add(maleCabin);
         buildings.add(femaleCabin);buildings.add(enclosure);buildings.add(confectionery);
         buildings.add(workshop);buildings.add(office);buildings.add(stock);
-        for (SimulatorBuilding b : buildings) {
-            System.out.print("  " + b.getClass().getSimpleName() + " -> ");
-            System.out.print(b.showActualCharactersInBuildingAndBuildingInfo());
-        }
 
         // ==== UN SEUL PERE NOEL ====
         SantaClaus santa = new SantaClaus();
@@ -163,6 +160,7 @@ public class Main {
             while (playing && turn <= 50) {
                 System.out.println("\n*** TOUR " + turn + " ***");
                 perTurn(village, turn);
+                village.funeralEncounterAllBuildings(turn);
                 village.moveCharacterInDifferentBuilding(turn);
                 tower.updateTime(60);
                 workshop.work();

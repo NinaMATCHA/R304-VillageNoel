@@ -2,6 +2,7 @@ package Characters;
 
 import Building.Confectionery;
 import Building.SimulatorBuilding;
+import Building.StockRoom;
 import Food.Food;
 import Food.FoodType;
 
@@ -134,14 +135,41 @@ public abstract class SimulatorCharacter {
      * @return true ou false selon les cas
      */
     public boolean eat(Food food) {
-        if (!sleep()) {
-            System.out.println(getName() + " mange...");
-            return true;
-        }
-        else {
-            System.out.println(getName() + " est entrain de dormir, il ne peut manger.");
+        if (sleep()) {
+            System.out.println(getName() + " est entrain de dormir...");
             return false;
         }
+        if (!(getCurrentBuilding() instanceof Confectionery)) {
+            System.out.println(getName() + " n'est pas dans le magasin de bonbon pour s'alimenter.");
+            return false;
+        }
+        if (food == null) {
+            System.out.println(getName() + " n'a rien à manger.");
+            return false;
+        }
+
+        int hungerGain = food.getValue();
+        setHungerMeter(Math.min(100, getHungerMeter() + hungerGain));
+        System.out.println(getName() + " mange " + food + " (faim : " + getHungerMeter() + ").");
+        return true;
+    }
+
+    public boolean eat(Food food, int quantity) {
+        if (quantity <= 0) {
+            return false;
+        }
+
+        int eatenCount = 0;
+        for (int i = 0; i < quantity; i++) {
+            if (getHungerMeter() >= 100) {
+                break; // Déjà rassasié
+            }
+            if (!eat(food)) {
+                break; // S'arrête si endormi, hors Confectionery ou food == null
+            }
+            eatenCount++;
+        }
+        return eatenCount > 0;
     }
 
     /**
@@ -163,7 +191,7 @@ public abstract class SimulatorCharacter {
      * @return false ou true selon les cas
      */
     public boolean doActivity() {
-        if (!sleep() || !eat(new Food(FoodType.BISCUIT))) {
+        if (!sleep() && !eat(new Food(FoodType.BISCUIT))) {
             System.out.println(getName() + " pars faire son activité...");
             return true;
         }
@@ -231,5 +259,37 @@ public abstract class SimulatorCharacter {
                 }
             }
         }
+    }
+
+    /**
+     * Méthode qui fait manger le personnage au travers de stockRoom
+     * @param stockRoom
+     * @param type
+     * @param quantity
+     * @return
+     */
+    public boolean eatFromStock(StockRoom stockRoom, FoodType type, int quantity) {
+        if (stockRoom == null || type == null || quantity <= 0) {
+            return false;
+        }
+
+        int eatenCount = 0;
+        for (int i = 0; i < quantity; i++) {
+            if (getHungerMeter() >= 100) {
+                break;
+            }
+            Food taken = stockRoom.takeFood(type);
+            if (taken == null) {
+                System.out.println("Plus de " + type.getName() + " en stock !");
+                break;
+            }
+            if (!eat(taken)) {
+                // Si le personnage ne peut finalement pas manger (ex: endormi ou hors Confectionery), on remet en stock
+                stockRoom.addFood(taken);
+                break;
+            }
+            eatenCount++;
+        }
+        return eatenCount > 0;
     }
 }

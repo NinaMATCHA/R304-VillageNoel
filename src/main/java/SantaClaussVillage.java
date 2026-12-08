@@ -1,11 +1,15 @@
 import Building.SimulatorBuilding;
 import Characters.Creatures.Werewolves.Colony;
+import Characters.Creatures.Werewolves.Pack;
+import Characters.Creatures.Werewolves.Werewolf;
+import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 import Building.Confectionery;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static Utils.Generate.choose;
 import static Utils.Generate.rd;
 
 public class SantaClaussVillage {
@@ -15,8 +19,8 @@ public class SantaClaussVillage {
     private ArrayList<SimulatorBuilding> currentBuildings;
     private Colony colony;
 
-    // TODO : Peut etre mettre un aleatoire pour faire des déplacements aleatoire
     private static final int TURN_BEFORE_CHARACTER_MOVE = 2;
+    private static final int TURN_BEFORE_FUNERAL_ENCOUNTER = 8;
 
     public SantaClaussVillage(SantaClaus santa, double maxArea, int maxCapacity, ArrayList<SimulatorBuilding> currentBuildings, Colony colony) {
         this.santa = santa;
@@ -94,7 +98,7 @@ public class SantaClaussVillage {
         }
     }
 
-    // les personnages perdent de la nourriture et se fatigue
+    // TODO les personnages perdent de la nourriture et se fatigue
 
     /**
      * Méthode qui fait déplacer les characters dans différents batiments
@@ -143,5 +147,61 @@ public class SantaClaussVillage {
         for (SimulatorCharacter character : everyone) {
             character.losingFoodEveryTwoTurn(turn, confectionery);
         }
+    }
+
+    /**
+     * Méthode qui s'occupe d'enclencher les rencontres funèbre
+     * @param turn
+     */
+    public void funeralEncounterAllBuildings(int turn) {
+        if (turn % TURN_BEFORE_FUNERAL_ENCOUNTER != 0 || currentBuildings == null) {
+            return;
+        }
+        for (SimulatorBuilding building : currentBuildings) {
+            if (building != null) {
+                funeralEncounter(turn);
+            }
+        }
+    }
+
+    /**
+     * Méthode qui s'occupe d'enclencher les rencontres funèbres dans un bâtiment.
+     */
+    public void funeralEncounter(int turn) {
+        if (turn % TURN_BEFORE_FUNERAL_ENCOUNTER != 0) {
+            return;
+        }
+
+        SimulatorBuilding chosenBuilding = choose(currentBuildings);
+        SimulatorCharacter[] presents = chosenBuilding.getPresentCharacters();
+
+        // TODO faire au propre
+        for (Pack pack : colony.getPacks()) {
+            for (Werewolf werewolf : pack.getMembers()) {
+                if (werewolf.getCurrentBuilding() == chosenBuilding) {
+                    System.out.println("Rencontre funèbre déclenchée dans le bâtiment : " + chosenBuilding.getClass().getSimpleName());
+                    System.out.println("Le loup-garou " + werewolf.getName() + " est présent dans le bâtiment.");
+                }
+            }
+
+        }
+
+        // Choisir une victime au hasard parmi les humanoïdes
+        int target;
+        do {
+            target = rd(presents.length);
+        } while (!(presents[target] instanceof Humanoid));
+
+        /*
+        // Les témoins humanoïdes perdent beaucoup de magie
+        System.out.println(.getName() + " dévore " + presents[target].getName() + " !");
+        building.removeCharacter(presents[target]);
+        for (int i = 0; i < count; i++) {
+            if (presents[i] instanceof Humanoid && !(presents[i] instanceof Werewolf) && presents[i] != victim) {
+                presents[i].setMagic(Math.max(0, presents[i].getMagic() - 30));
+            }
+        }
+        */
+
     }
 }
