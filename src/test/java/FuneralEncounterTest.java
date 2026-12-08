@@ -21,7 +21,6 @@ public class FuneralEncounterTest {
 
     private SantaClaussVillage village;
     private MaleCabin cabin;
-    private Colony colony;
     private Werewolf wolf1;
     private Werewolf wolf2;
     private Lutin lutin1;
@@ -35,7 +34,7 @@ public class FuneralEncounterTest {
                 500.0,
                 50,
                 new ArrayList<SimulatorBuilding>() {{ add(cabin); }},
-                colony = new Colony("Colonie de la forêt", new ArrayList<>())
+                new Colony("Colonie de la forêt", new ArrayList<>())
         );
 
         wolf1 = new Werewolf("Fenrir", Gender.M, 200, 100, false, 50,
