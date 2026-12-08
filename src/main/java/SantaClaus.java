@@ -3,7 +3,7 @@ import Building.Cleanliness;
 import Characters.SimulatorCharacter;
 
 import java.util.Scanner;
-
+import java.util.ArrayList;
 import java.util.InputMismatchException;
 
 public class SantaClaus {
@@ -37,17 +37,17 @@ public class SantaClaus {
         System.out.println(character.getName() + " a ete deplace");
     }
 
-    private SimulatorBuilding chooseBuilding(SimulatorBuilding[] buildings, Scanner scanner) throws InvalidActionException {
-        for (int i = 0; i < buildings.length; i++) {
-            System.out.println(i + ". " + buildings[i].getClass().getSimpleName());
+    private SimulatorBuilding chooseBuilding(ArrayList<SimulatorBuilding> buildings, Scanner scanner) throws InvalidActionException {
+        for (int i = 0; i < buildings.size(); i++) {
+            System.out.println(i + ". " + buildings.get(i).getClass().getSimpleName());
         }
         int index = scanner.nextInt();
 
-        if (index < 0 || index >= buildings.length) {
+        if (index < 0 || index >= buildings.size()) {
             throw new InvalidActionException("Batiment invalide.");
         }
 
-        return buildings[index];
+        return buildings.get(index);
     }
 
     /**
@@ -55,7 +55,7 @@ public class SantaClaus {
      * @param buildings
      * @param scanner
      */
-    public void play(SimulatorBuilding[] buildings, Scanner scanner) {
+    public void play(ArrayList<SimulatorBuilding> buildings, Scanner scanner) {
         int nbAction = 3;
 
         while (nbAction > 0) {

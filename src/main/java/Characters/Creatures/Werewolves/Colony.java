@@ -2,6 +2,8 @@ package Characters.Creatures.Werewolves;
 
 import static Utils.Generate.tryChance;
 import static Utils.Generate.choose;
+import static Utils.Generate.rd;
+
 import java.util.ArrayList;
 
 public class Colony {
@@ -87,7 +89,6 @@ public class Colony {
      * Simule l'évolution des meutes
      */
     public void evolvePacks() {
-        // TODO : Integrer generate
         for (Pack pack : packs) {
             pack.updateHierarchy();
         }
@@ -109,6 +110,7 @@ public class Colony {
         }
     }
 
+
     /**
      * Genere hurlements pour chaque meute
      */
@@ -117,11 +119,14 @@ public class Colony {
         int i = 0;
         Howl.HowlType type;
         for (Pack pack : packs) {
-            while (tryChance(75, 15, i)) {    
-                type = Howl.HowlType.PACK;
+            while (tryChance(60, 30, i)) {    
                 Werewolf member = choose(pack.getMembers());
-                member.howl(new Howl(member, type));
-            i++;
+                type = Howl.HowlType.PACK;
+                if (rd(2) == 0) {
+                    type = Howl.HowlType.DOMINANT;
+                }
+                member.howl(type);
+                i++;
             }
         }
     }
@@ -136,6 +141,14 @@ public class Colony {
                 Werewolf member = choose(pack.getMembers());
                 member.transform();
                 i++;
+            }
+        }
+    }
+
+    public void broadcastHowl(Howl howl) {
+        for (Pack pack : packs) {
+            for (Werewolf member : pack.getMembers()) {
+                member.hearHowl(howl);
             }
         }
     }

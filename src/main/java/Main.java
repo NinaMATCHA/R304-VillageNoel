@@ -23,6 +23,8 @@ import Characters.Humanoids.Lutin;
 import Characters.SimulatorCharacter;
 import Characters.SimulatorCharacter.Gender;
 
+import static Utils.Generate.tryChance;
+import static Utils.Generate.choose;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,15 +58,21 @@ public class Main {
         }
 
         // == GESTION DES COLONIES DE LOUPS-GAROUS ====
-        for (Colony colony : village.getColonies()) {
-            colony.loveSeason(turn);
-            colony.evolvePacks();
-            colony.ageWerewolves();
-            colony.generateHowls();
-        }
+        village.getColony().ageWerewolves();
+        village.getColony().loveSeason(turn);
+        village.getColony().evolvePacks();
+        village.getColony().ageWerewolves();
 
         // == GESTION DE LA PERTE DE NOURRITURE DES PERSONNAGES ==
         village.updateCharacterHungerMeter(turn);
+
+        // == GESTION DE LA PROPRETE DES BATIMENTS ==
+        int i = 0;
+        while (tryChance(100,20,i)) {
+            SimulatorBuilding building = choose(village.getCurrentBuildings());
+            building.decreaseCleanliness();
+            i++;
+        }
     }
 
     private static void placeCharacter(SimulatorBuilding building, SimulatorCharacter character) {
@@ -131,8 +139,10 @@ public class Main {
         placeCharacter(enclosure, reindeer);
         placeCharacter(enclosure, reindeer2);
 
-        SimulatorBuilding[] buildings = {house, tower, maleCabin, femaleCabin, enclosure,
-                confectionery, workshop, office, stock};
+        ArrayList<SimulatorBuilding> buildings = new ArrayList<>();
+        buildings.add(house);buildings.add(tower);buildings.add(maleCabin);
+        buildings.add(femaleCabin);buildings.add(enclosure);buildings.add(confectionery);
+        buildings.add(workshop);buildings.add(office);buildings.add(stock);
         for (SimulatorBuilding b : buildings) {
             System.out.print("  " + b.getClass().getSimpleName() + " -> ");
             System.out.print(b.showActualCharactersInBuildingAndBuildingInfo());
@@ -142,7 +152,7 @@ public class Main {
         SantaClaus santa = new SantaClaus();
 
         // ==== UN SEUL VILLAGE DU PERE NOEL ====
-        SantaClaussVillage village = new SantaClaussVillage(santa, 1000, 50, buildings, new ArrayList<>(List.of(colony)));
+        SantaClaussVillage village = new SantaClaussVillage(santa, 1000, 50, buildings, colony);
 
         title("JEU (menu du Père Noël)");
         System.out.println("Voulez-vous jouer un tour ? (o/n)");

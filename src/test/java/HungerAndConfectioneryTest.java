@@ -4,6 +4,7 @@ import Building.Cabins.MaleCabin;
 import Building.SimulatorBuilding;
 import Characters.Humanoids.Lutin;
 import Characters.SimulatorCharacter.Gender;
+import Characters.Creatures.Werewolves.Colony;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,6 +21,7 @@ public class HungerAndConfectioneryTest {
     private MaleCabin maleCabin;
     private Confectionery confectionery;
     private Lutin lutin;
+    private Colony colony;
     private SantaClaussVillage village;
 
     @BeforeEach
@@ -30,10 +32,12 @@ public class HungerAndConfectioneryTest {
         // Création d'un lutin avec 100 de faim au départ
         lutin = new Lutin("Pipo", Gender.M, 120, 100, false, 10, 0);
         maleCabin.welcomeCharacter(lutin);
-
-        SimulatorBuilding[] buildings = {maleCabin, confectionery};
+        colony = new Colony("Colonie de la forêt", new ArrayList<>());
+        ArrayList<SimulatorBuilding> buildings = new ArrayList<>();
+        buildings.add(maleCabin);
+        buildings.add(confectionery);
         SantaClaus santa = new SantaClaus();
-        village = new SantaClaussVillage(santa, 500, 20, buildings, new ArrayList<>());
+        village = new SantaClaussVillage(santa, 500, 20, buildings, colony);
     }
 
     @Test

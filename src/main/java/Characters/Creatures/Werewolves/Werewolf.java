@@ -104,12 +104,20 @@ public class Werewolf extends Creature {
                 + '}';
     }
 
-    public void howl(Howl howl) {
-        System.out.println("AAAAAAAAAAOU");
+    public void howl(Howl.HowlType type) {
+        Howl howl = new Howl(this, type);
+        System.out.println(this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
+
+        if (this.pack != null) {
+            this.pack.broadcastHowl(howl);
+        }
     }
 
-    public void listenHowling(Howl howl) {
-        System.out.println("J'entends un hurlement au loin... *img depressive de loup random*");
+    public void hearHowl(Howl howl) {
+        if (howl == null || howl.getHowler() == this) {
+            return;
+        }
+
     }
 
     /**

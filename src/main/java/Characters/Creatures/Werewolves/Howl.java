@@ -17,6 +17,10 @@ public class Howl {
         this.type = type;
     }
 
+    public Werewolf getHowler() {
+        return howler;
+    }
+
     public String toString() {
         return "Hurlement de " + howler.getName() + " de type " + type;
     }

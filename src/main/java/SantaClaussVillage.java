@@ -12,18 +12,18 @@ public class SantaClaussVillage {
     private SantaClaus santa;
     private double maxArea;
     private int maxCapacity;
-    private SimulatorBuilding[] currentBuildings;
-    private ArrayList<Colony> colonies;
+    private ArrayList<SimulatorBuilding> currentBuildings;
+    private Colony colony;
 
     // TODO : Peut etre mettre un aleatoire pour faire des déplacements aleatoire
     private static final int TURN_BEFORE_CHARACTER_MOVE = 2;
 
-    public SantaClaussVillage(SantaClaus santa, double maxArea, int maxCapacity, SimulatorBuilding[] currentBuildings, ArrayList<Colony> colonies) {
+    public SantaClaussVillage(SantaClaus santa, double maxArea, int maxCapacity, ArrayList<SimulatorBuilding> currentBuildings, Colony colony) {
         this.santa = santa;
         this.maxArea = maxArea;
         this.maxCapacity = maxCapacity;
         this.currentBuildings = currentBuildings;
-        this.colonies = colonies;
+        this.colony = colony;
     }
 
     public SantaClaus getSanta() {
@@ -50,20 +50,20 @@ public class SantaClaussVillage {
         this.maxCapacity = maxCapacity;
     }
 
-    public SimulatorBuilding[] getCurrentBuildings() {
+    public ArrayList<SimulatorBuilding> getCurrentBuildings() {
         return currentBuildings;
     }
 
-    public void setCurrentBuildings(SimulatorBuilding[] currentBuildings) {
+    public void setCurrentBuildings(ArrayList<SimulatorBuilding> currentBuildings) {
         this.currentBuildings = currentBuildings;
     }
 
-    public ArrayList<Colony> getColonies() {
-        return colonies;
+    public Colony getColony() {
+        return colony;
     }
 
-    public void setColonies(ArrayList<Colony> colonies) {
-        this.colonies = colonies;
+    public void setColony(Colony colony) {
+        this.colony = colony;
     }
 
     /**
@@ -94,7 +94,7 @@ public class SantaClaussVillage {
         }
     }
 
-    // TODO peut etre implementer ici ou dans le main le fait que les buildings se salissent à chaque tours et que les personnages perdent de la nourriture et se fatigue
+    // les personnages perdent de la nourriture et se fatigue
 
     /**
      * Méthode qui fait déplacer les characters dans différents batiments
@@ -116,7 +116,7 @@ public class SantaClaussVillage {
         }
 
         for (SimulatorCharacter character : everyone) {
-            SimulatorBuilding destination = currentBuildings[rd(currentBuildings.length)];
+            SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
             if (destination.canAccept(character)) {
                 character.move(destination);
             }

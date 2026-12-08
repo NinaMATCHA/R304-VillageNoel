@@ -127,6 +127,10 @@ public class Pack {
         }
     }
 
+    public void broadcastHowl(Howl howl) {
+        this.colony.broadcastHowl(howl);
+    }
+
     public AlphaCouple getCouple() {
         return couple;
     }

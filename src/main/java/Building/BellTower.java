@@ -1,6 +1,7 @@
 package Building;
 
 import Characters.SimulatorCharacter;
+import java.util.ArrayList;
 
 public class BellTower extends SimulatorBuilding {
 
@@ -26,7 +27,7 @@ public class BellTower extends SimulatorBuilding {
      * @param buildings
      * @return int
      */
-    public int countMagicLevel(SimulatorBuilding[] buildings) {
+    public int countMagicLevel(ArrayList<SimulatorBuilding> buildings) {
         int total = 0;
         for (SimulatorBuilding building : buildings) {
             SimulatorCharacter[] characterPresent = building.getPresentCharacters();

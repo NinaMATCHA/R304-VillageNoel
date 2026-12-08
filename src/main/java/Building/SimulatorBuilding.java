@@ -162,4 +162,15 @@ public abstract class SimulatorBuilding {
         }
         return false;
     }
+
+    /**
+     * Méthode qui fait diminuer la propreté du bâtiment
+     */
+    public void decreaseCleanliness() {
+        if (cleanliness == Cleanliness.BON) {
+            cleanliness = Cleanliness.CORRECT;
+        } else if (cleanliness == Cleanliness.CORRECT) {
+            cleanliness = Cleanliness.MAUVAIS;
+        }
+    }
 }
