@@ -9,6 +9,7 @@ import Building.SantaClausHouse;
 import Building.SimulatorBuilding;
 import Building.StockRoom;
 import Building.Workshop;
+import Characters.Creatures.Creature;
 import Characters.Creatures.Reindeer;
 import Characters.Creatures.Snowman;
 import Characters.Creatures.Werewolves.Colony;
@@ -151,6 +152,7 @@ public class Main {
             while (playing && turn <= 50) {
                 System.out.println("\n*** TOUR " + turn + " ***");
                 perTurn(village, turn);
+                village.funeralEncounterAllBuildings(turn);
                 village.moveCharacterInDifferentBuilding(turn);
                 tower.updateTime(60);
                 workshop.work();

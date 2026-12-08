@@ -2,6 +2,7 @@ package Characters;
 
 import Building.Confectionery;
 import Building.SimulatorBuilding;
+import Building.StockRoom;
 import Food.Food;
 import Food.FoodType;
 
@@ -153,6 +154,24 @@ public abstract class SimulatorCharacter {
         return true;
     }
 
+    public boolean eat(Food food, int quantity) {
+        if (quantity <= 0) {
+            return false;
+        }
+
+        int eatenCount = 0;
+        for (int i = 0; i < quantity; i++) {
+            if (getHungerMeter() >= 100) {
+                break; // Déjà rassasié
+            }
+            if (!eat(food)) {
+                break; // S'arrête si endormi, hors Confectionery ou food == null
+            }
+            eatenCount++;
+        }
+        return eatenCount > 0;
+    }
+
     /**
      * Méthode qui fait faire dormir les personnages
      * @return false ou true selon les cas
@@ -240,5 +259,37 @@ public abstract class SimulatorCharacter {
                 }
             }
         }
+    }
+
+    /**
+     * Méthode qui fait manger le personnage au travers de stockRoom
+     * @param stockRoom
+     * @param type
+     * @param quantity
+     * @return
+     */
+    public boolean eatFromStock(StockRoom stockRoom, FoodType type, int quantity) {
+        if (stockRoom == null || type == null || quantity <= 0) {
+            return false;
+        }
+
+        int eatenCount = 0;
+        for (int i = 0; i < quantity; i++) {
+            if (getHungerMeter() >= 100) {
+                break;
+            }
+            Food taken = stockRoom.takeFood(type);
+            if (taken == null) {
+                System.out.println("Plus de " + type.getName() + " en stock !");
+                break;
+            }
+            if (!eat(taken)) {
+                // Si le personnage ne peut finalement pas manger (ex: endormi ou hors Confectionery), on remet en stock
+                stockRoom.addFood(taken);
+                break;
+            }
+            eatenCount++;
+        }
+        return eatenCount > 0;
     }
 }

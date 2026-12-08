@@ -2,7 +2,7 @@ package Building;
 
 import Characters.SimulatorCharacter;
 import Food.Food;
-
+import Food.FoodType;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,7 +33,23 @@ public class StockRoom extends SimulatorBuilding {
      * @param food
      */
     public void addFood(Food food) {
-        stock.add(food);
+        if (food != null) {
+            stock.add(food);
+        }
+    }
+
+    /**
+     * Méthode qui ajout la nourriture selon la quantité
+     * @param type
+     * @param quantity
+     */
+    public void addFood(FoodType type, int quantity) {
+        if (type == null || quantity <= 0) {
+            return;
+        }
+        for (int i = 0; i < quantity; i++) {
+            stock.add(new Food(type));
+        }
     }
 
     /**
@@ -42,6 +58,61 @@ public class StockRoom extends SimulatorBuilding {
      */
     public void removeFood(Food food) {
         stock.remove(food);
+    }
+
+    public int countFood(FoodType type) {
+        if (type == null) {
+            return 0;
+        }
+        int count = 0;
+        for (Food f : stock) {
+            if (f != null && type.getName().equals(f.getName())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public boolean hasFood(FoodType type) {
+        return countFood(type) > 0;
+    }
+
+    /**
+     * Retire et retourne une portion correspondant au FoodType demandé,
+     * ou null si le stock n'en contient pas.
+     */
+    public Food takeFood(FoodType type) {
+        if (type == null) {
+            return null;
+        }
+        for (int i = 0; i < stock.size(); i++) {
+            Food f = stock.get(i);
+            if (f != null && type.getName().equals(f.getName())) {
+                return stock.remove(i);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Méthode qui fait retirer la nourriture par rapport a la quantité
+     * @param type
+     * @param quantity
+     * @return taken
+     */
+    public List<Food> takeFood(FoodType type, int quantity) {
+        List<Food> taken = new ArrayList<>();
+        if (type == null || quantity <= 0) {
+            return taken;
+        }
+        for (int i = 0; i < quantity; i++) {
+            Food food = takeFood(type);
+            if (food == null) {
+                break; // Plus assez de stock
+            }
+            taken.add(food);
+        }
+        return taken;
     }
 
     /**
