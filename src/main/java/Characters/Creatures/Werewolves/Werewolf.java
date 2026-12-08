@@ -3,33 +3,13 @@ import Characters.Creatures.Creature;
 
 public class Werewolf extends Creature {
 
-    // ENUMS
-    public enum Rank {
-        ALPHA(1),
-        BETA(2),
-        GAMMA(3),
-        OMEGA(4);
-
-        Rank(int i) {
-        }
-    }
-
-    public enum AgeCat {
-        YOUNG(1.0),
-        ADULT(2.0),
-        OLD(0.5);
-
-        AgeCat(double i) {
-        }
-    }
-
     // ATTRIBUTS
     private Rank rank;
     private AgeCat ageCat;
     private int strength;
     private int dominationFactor;
     private int level;
-    private int impetuosityFactor;
+    private double impetuosityFactor;
     private Pack pack;
 
     /**
@@ -49,7 +29,7 @@ public class Werewolf extends Creature {
      * @param pack
      */
     public Werewolf(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter,
-        int magic, AgeCat ageCat, int strength, int dominationFactor, Rank rank, int impetuosityFactor, Pack pack) {
+        int magic, AgeCat ageCat, int strength, int dominationFactor, Rank rank, double impetuosityFactor, Pack pack) {
         super(name, gender, age, hungerMeter, tirednessMeter, magic);
         super.setRace("Werewolf");
         this.ageCat = ageCat;
@@ -62,7 +42,8 @@ public class Werewolf extends Creature {
     }
 
     private void calculateLevel() {
-        this.level = this.strength + this.dominationFactor + this.rank.ordinal();
+        int rankValue = (this.rank != null) ? this.rank.getValue() : 0;
+        this.level = this.strength + this.dominationFactor + rankValue;
     }
 
     public AgeCat getAgeCat() {
@@ -101,6 +82,15 @@ public class Werewolf extends Creature {
 
     public void setAgeCat(AgeCat ageCat) {
         this.ageCat = ageCat;
+    }
+
+    public void setDominationFactor(int dominationFactor) {
+        this.dominationFactor = dominationFactor;
+        calculateLevel();
+    }
+
+    public int getDominationFactor() {
+        return this.dominationFactor;
     }
 
     @Override
@@ -150,6 +140,15 @@ public class Werewolf extends Creature {
         }
         return false;
     }
+
+    public void loneWolf() {
+        this.pack.removeMember(this);
+        this.pack.getColony().addLoneWerewolf(this);
+        this.pack = null;
+        this.rank = null;
+        System.out.println(this.getName() + " est maintenant un loup-garou solitaire.");
+    }
+
 
     public void transform() {
         // TODO : Transformer reellement le loup-garou en humain et vice versa

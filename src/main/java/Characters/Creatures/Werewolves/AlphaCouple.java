@@ -20,4 +20,8 @@ public class AlphaCouple{
     public void setMale(Werewolf male){
         this.male = male;
     }
+
+    public void setFemale(Werewolf female){
+        this.female = female;
+    }
 }

@@ -9,6 +9,13 @@ public enum Rank {
     GAMMA(3),
     OMEGA(4);
 
+    private final int value;
+
     Rank(int i) {
+        this.value = i;
+    }
+
+    public int getValue() {
+        return this.value;
     }
 }

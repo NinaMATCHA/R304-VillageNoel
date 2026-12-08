@@ -7,16 +7,26 @@ import static Utils.Generate.rd;
 public class Pack {
     private AlphaCouple couple;
     private ArrayList<Werewolf> members;
-
-    public enum Race {
-        GREY_WOLF,
-        BLACK_WOLF,
-        WHITE_WOLF
-    }
+    private Colony colony;
 
     public Pack(AlphaCouple couple, ArrayList<Werewolf> members) {
         this.couple = couple;
         this.members = members;
+        this.colony = null;
+    }
+
+    public Pack(AlphaCouple couple, ArrayList<Werewolf> members, Colony colony) {
+        this.couple = couple;
+        this.members = members;
+        this.colony = colony;
+    }
+
+    public void setColony(Colony colony) {
+        this.colony = colony;
+    }
+
+    public Colony getColony() {
+        return colony;
     }
 
     public void reproduce(Werewolf male, Werewolf female) {
@@ -32,10 +42,10 @@ public class Pack {
                         0,
                         false,
                         0,
-                        Werewolf.AgeCat.YOUNG,
+                        AgeCat.YOUNG,
                         rd(5) + 1,
-                        0,
-                        Werewolf.Rank.OMEGA,
+                        3,
+                        Rank.GAMMA,
                         rd(3) + 1,
                         this
                 );
@@ -62,21 +72,59 @@ public class Pack {
         return string.toString();
     }
 
+    public void addMember(Werewolf member) {
+        this.members.add(member);
+    }
+
+    public void removeMember(Werewolf member) {
+        this.members.remove(member);
+    }
+
     public void setAlphaCouple(AlphaCouple couple) {
         this.couple = couple;
     }
 
     public void setAlpha(Werewolf male) {
+        Werewolf alphaDechu = this.couple.getMale();
+        if(rd(10) < 5) {
+            System.out.println(alphaDechu.getName() + " a décidé de quitter la meute !");
+            alphaDechu.loneWolf();
+        } else {
+            addMember(alphaDechu);
+        }
         this.couple.setMale(male);
+        removeMember(male);
+        male.setRank(Rank.ALPHA);
+        Werewolf strongestFemale = this.couple.getFemale();
+        for (Werewolf member : members) {
+            if (member.getGender() == Gender.F && member.getLevel() > strongestFemale.getLevel()) {
+                strongestFemale = member;
+            }
+        }
+        strongestFemale.setRank(Rank.ALPHA);
+        this.couple.setFemale(strongestFemale);
+        removeMember(strongestFemale);
     }
 
-    public void newHierarchy(AlphaCouple newAlpha) {
-        // TODO : Ameliorer
-        this.members.add(couple.getMale());
-        this.members.add(couple.getFemale());
-        this.couple = newAlpha;
-        this.members.remove(newAlpha.getMale());
-        this.members.remove(newAlpha.getFemale());
+    public void updateHierarchy() {
+        for (Werewolf member : members) {
+            if (member.getDominationFactor() <  1) {
+                boolean memeSexe = false;
+                for (Werewolf other : members) {
+                    if (member.getGender() == other.getGender()) {
+                        memeSexe = true;
+                    }
+                }
+                if (!memeSexe) {
+                    member.setRank(Rank.OMEGA);
+                }
+            } else if(member.getDominationFactor() > 3 && member.getRank() == Rank.GAMMA) {
+                member.setRank(Rank.BETA);
+            } else if(member.getStrength() > 10 && member.getRank() == Rank.OMEGA) {
+                member.setRank(Rank.GAMMA);
+                member.setDominationFactor(1);
+            }
+        }
     }
 
     public AlphaCouple getCouple() {

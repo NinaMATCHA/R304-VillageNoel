@@ -1,6 +1,5 @@
 package Characters.Creatures.Werewolves;
 
-import Characters.SimulatorCharacter;
 import static Utils.Generate.tryChance;
 import static Utils.Generate.choose;
 import java.util.ArrayList;
@@ -8,12 +7,20 @@ import java.util.ArrayList;
 public class Colony {
     private String name;
     private ArrayList<Pack> packs;
+    private ArrayList<Werewolf> loneWerewolves;
 
     public static final int TURN_BEFORE_LOVING_SEASON = 4;
+
+    public Colony(String name, ArrayList<Pack> packs, ArrayList<Werewolf> loneWerewolves) {
+        this.name = name;
+        this.packs = packs;
+        this.loneWerewolves = loneWerewolves;
+    }
 
     public Colony(String name, ArrayList<Pack> packs) {
         this.name = name;
         this.packs = packs;
+        this.loneWerewolves = new ArrayList<>();
     }
 
     public String getName() {
@@ -22,6 +29,10 @@ public class Colony {
 
     public ArrayList<Pack> getPacks() {
         return packs;
+    }
+
+    public ArrayList<Werewolf> getLoneWerewolves() {
+        return loneWerewolves;
     }
 
     @Override
@@ -39,22 +50,32 @@ public class Colony {
 
     public void newPack(Pack newPack) {
         this.packs.add(newPack);
+        newPack.setColony(this);
     }
 
     public void removePack(Pack pack) {
         this.packs.remove(pack);
+        pack.setColony(null);
+    }
+
+    public void addLoneWerewolf(Werewolf werewolf) {
+        this.loneWerewolves.add(werewolf);
+    }
+
+    public void removeLoneWerewolf(Werewolf werewolf) {
+        this.loneWerewolves.remove(werewolf);
     }
 
     /**
      * Simule la saison de l'amour pour chaque meute
      */
     public void loveSeason(int turn) {
-        // TODO : Integrer generate
-        for (Pack pack : packs) {
-            if (turn % TURN_BEFORE_LOVING_SEASON != 0) {
+        if (turn % TURN_BEFORE_LOVING_SEASON != 0) {
                 return;
-            } else {
-                System.out.println("La saison des amoureux commence !");
+        } else {
+            System.out.println("La saison des amoureux commence chez les lycanthropes !");
+            while (tryChance(50, 10, turn)) {
+                Pack pack = choose(packs);
                 Werewolf male = pack.getCouple().getMale();
                 Werewolf female = pack.getCouple().getFemale();
                 pack.reproduce(male, female);
@@ -68,13 +89,7 @@ public class Colony {
     public void evolvePacks() {
         // TODO : Integrer generate
         for (Pack pack : packs) {
-            Werewolf male = pack.getCouple().getMale();
-            Werewolf female = pack.getCouple().getFemale();
-            for ( Werewolf member : pack.getMembers()) {
-                if (member.domination(male) && member.getGender().equals(SimulatorCharacter.Gender.M)) {
-                    pack.newHierarchy(new AlphaCouple(member, female));
-                }
-            }
+            pack.updateHierarchy();
         }
     }
 
@@ -85,10 +100,10 @@ public class Colony {
         for (Pack pack : packs) {
             for (Werewolf member : pack.getMembers()) {
                 member.setAge(member.getAge() + 1);
-                if (member.getAge() > 10 && member.getAgeCat() == Werewolf.AgeCat.YOUNG) {
-                    member.setAgeCat(Werewolf.AgeCat.ADULT);
-                } else if (member.getAge() > 20 && member.getAgeCat() == Werewolf.AgeCat.ADULT) {
-                    member.setAgeCat(Werewolf.AgeCat.OLD);
+                if (member.getAge() > 10 && member.getAgeCat() == AgeCat.YOUNG) {
+                    member.setAgeCat(AgeCat.ADULT);
+                } else if (member.getAge() > 20 && member.getAgeCat() == AgeCat.ADULT) {
+                    member.setAgeCat(AgeCat.OLD);
                 }
             }
         }

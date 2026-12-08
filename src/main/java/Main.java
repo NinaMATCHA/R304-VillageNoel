@@ -15,6 +15,8 @@ import Characters.Creatures.Werewolves.Colony;
 import Characters.Creatures.Werewolves.Pack;
 import Characters.Creatures.Werewolves.Werewolf;
 import Characters.Creatures.Werewolves.AlphaCouple;
+import Characters.Creatures.Werewolves.AgeCat;
+import Characters.Creatures.Werewolves.Rank;
 import Characters.Humanoids.ChildVisitor;
 import Characters.Humanoids.Elf;
 import Characters.Humanoids.Lutin;
@@ -92,15 +94,15 @@ public class Main {
                 new Pack(
                         new AlphaCouple(
                                 new Werewolf("Alpha Male", Gender.M, 5, 0, false, 50,
-                                        Werewolf.AgeCat.ADULT, 10, 0, Werewolf.Rank.ALPHA, 1, null),
+                                        AgeCat.ADULT, 10, 0, Rank.ALPHA, 1, null),
                                 new Werewolf("Alpha Female", Gender.F, 4, 0, false, 45,
-                                        Werewolf.AgeCat.ADULT, 9, 0, Werewolf.Rank.ALPHA, 1, null)
+                                        AgeCat.ADULT, 9, 0, Rank.ALPHA, 1, null)
                 ),
                 new ArrayList<>(List.of(
                         new Werewolf("Beta Male", Gender.M, 3, 0, false, 40,
-                                Werewolf.AgeCat.ADULT, 8, 0, Werewolf.Rank.BETA, 1, null),
+                                AgeCat.ADULT, 8, 0, Rank.BETA, 1, null),
                         new Werewolf("Omega Female", Gender.F, 2, 0, false, 35,
-                                Werewolf.AgeCat.YOUNG, 7, 0, Werewolf.Rank.OMEGA, 1, null)
+                                AgeCat.YOUNG, 7, 0, Rank.OMEGA, 1, null)
                 ))
         ))));
 

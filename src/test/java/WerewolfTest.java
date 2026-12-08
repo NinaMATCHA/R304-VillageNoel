@@ -2,6 +2,8 @@ import Characters.Creatures.Werewolves.AlphaCouple;
 import Characters.Creatures.Werewolves.Colony;
 import Characters.Creatures.Werewolves.Pack;
 import Characters.Creatures.Werewolves.Werewolf;
+import Characters.Creatures.Werewolves.AgeCat;
+import Characters.Creatures.Werewolves.Rank;
 import Characters.SimulatorCharacter.Gender;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,17 +21,17 @@ public class WerewolfTest {
     private Werewolf alphaFemale;
 
     private static Werewolf createWerewolf(String name, Gender gender,
-                                           Werewolf.AgeCat ageCat, Werewolf.Rank rank) {
+                                           AgeCat ageCat, Rank rank) {
         return new Werewolf(name, gender, 5, 0, false, 50, ageCat, 10, 0, rank, 1, null);
     }
 
     @BeforeEach
     void setUp() {
-        alphaMale = createWerewolf("Alpha Male", Gender.M, Werewolf.AgeCat.ADULT, Werewolf.Rank.ALPHA);
-        alphaFemale = createWerewolf("Alpha Female", Gender.F, Werewolf.AgeCat.ADULT, Werewolf.Rank.ALPHA);
+        alphaMale = createWerewolf("Alpha Male", Gender.M, AgeCat.ADULT, Rank.ALPHA);
+        alphaFemale = createWerewolf("Alpha Female", Gender.F, AgeCat.ADULT, Rank.ALPHA);
         List<Werewolf> members = new ArrayList<>(List.of(
-                createWerewolf("Beta Male", Gender.M, Werewolf.AgeCat.ADULT, Werewolf.Rank.BETA),
-                createWerewolf("Omega Female", Gender.F, Werewolf.AgeCat.YOUNG, Werewolf.Rank.OMEGA)));
+                createWerewolf("Beta Male", Gender.M, AgeCat.ADULT, Rank.BETA),
+                createWerewolf("Omega Female", Gender.F, AgeCat.YOUNG, Rank.OMEGA)));
         pack = new Pack(new AlphaCouple(alphaMale, alphaFemale), (ArrayList<Werewolf>) members);
         colony = new Colony("Colonie de la forêt", new ArrayList<>(List.of(pack)));
     }
