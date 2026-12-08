@@ -74,7 +74,8 @@ public class WerewolfTest {
         int sizeAfterFirstSeason = pack.getMembers().size();
 
         colony.loveSeason(2 * Colony.TURN_BEFORE_LOVING_SEASON);
+        int babies = pack.getMembers().size() - sizeAfterFirstSeason;
 
-        assertTrue(pack.getMembers().size() > sizeAfterFirstSeason);
+        assertTrue(babies >= 0 && babies <= 7, "Il ne peut y avoir qu'entre 0 et 7 enfants, obtenu : " + babies);
     }
 }

@@ -1,5 +1,6 @@
 package Characters;
 
+import Building.Confectionery;
 import Building.SimulatorBuilding;
 import Food.Food;
 import Food.FoodType;
@@ -24,11 +25,13 @@ public abstract class SimulatorCharacter {
     private Gender gender;
     private String race;
     private int age;
-    private int hungerMeter;
+    private int hungerMeter = 100;
     private boolean tirednessMeter;
     private int magic;
 
     private SimulatorBuilding currentBuilding;
+
+    private static final int TURN_BEFORE_LOSING_FOOD = 2;
 
     // --- CONSTRUCTEURS ---
     public SimulatorCharacter() {
@@ -36,7 +39,6 @@ public abstract class SimulatorCharacter {
         this.gender = null;
         this.race = "";
         this.age = 0;
-        this.hungerMeter = 0;
         this.tirednessMeter = false;
         this.magic = 0;
     }
@@ -212,5 +214,22 @@ public abstract class SimulatorCharacter {
 
         System.out.println(getName() + " s'est deplace dans : " + destination.getClass().getName());
         startingBuilding.removeCharacter(this);
+    }
+
+    /**
+     * Méthode qui fait perdre de la nourriture tout les deux tours
+     */
+    public void losingFoodEveryTwoTurn(int turn, Confectionery confectionery) {
+        if (turn % TURN_BEFORE_LOSING_FOOD != 0) {
+            return;
+        } else {
+            setHungerMeter(Math.max(0, getHungerMeter() - 8));
+            if (getHungerMeter() <= 10) {
+                System.out.println(getName() + " est affamé, il court vers la nourriture !");
+                if (confectionery != null && getCurrentBuilding() != confectionery && confectionery.canAccept(this)) {
+                    this.move(confectionery);
+                }
+            }
+        }
     }
 }

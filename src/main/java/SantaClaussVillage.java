@@ -1,7 +1,7 @@
 import Building.SimulatorBuilding;
 import Characters.Creatures.Werewolves.Colony;
 import Characters.SimulatorCharacter;
-import Utils.Generate;
+import Building.Confectionery;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -120,6 +120,28 @@ public class SantaClaussVillage {
             if (destination.canAccept(character)) {
                 character.move(destination);
             }
+        }
+    }
+
+    public void updateCharacterHungerMeter(int turn) {
+        Confectionery confectionery = null;
+        for (SimulatorBuilding building : currentBuildings) {
+            if (building instanceof Confectionery c) {
+                confectionery = c;
+                break;
+            }
+        }
+
+        List<SimulatorCharacter> everyone = new ArrayList<>();
+        for (SimulatorBuilding building : getCurrentBuildings()) {
+            SimulatorCharacter[] charactersPresent = building.getPresentCharacters();
+            for (int i = 0; i < building.getCurrentCapacity(); i++) {
+                everyone.add(charactersPresent[i]);
+            }
+        }
+
+        for (SimulatorCharacter character : everyone) {
+            character.losingFoodEveryTwoTurn(turn, confectionery);
         }
     }
 }

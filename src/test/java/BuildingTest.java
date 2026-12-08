@@ -27,9 +27,7 @@ public class BuildingTest {
         );
 
         // L'elf ne peut pas rentrer dans la maison du Père Noël
-        InvalidWelcomeCharacterException invalidWelcomeCharacterException = assertThrows(
-          InvalidWelcomeCharacterException.class, () -> santaClausHouse.welcomeCharacter(nina)
-        );
+        assertFalse(santaClausHouse.welcomeCharacter(nina));
 
         assertEquals(0, santaClausHouse.getCurrentCapacity());
     }
@@ -52,9 +50,7 @@ public class BuildingTest {
                 0
         );
 
-        InvalidWelcomeCharacterException invalidWelcomeCharacterException = assertThrows(
-          InvalidWelcomeCharacterException.class, () -> bellTower.welcomeCharacter(adam)
-        );
+        assertFalse(bellTower.welcomeCharacter(adam));
 
         assertEquals(0, bellTower.getCurrentCapacity());
     }

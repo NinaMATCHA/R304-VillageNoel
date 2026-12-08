@@ -119,7 +119,16 @@ public abstract class SimulatorBuilding {
                 + ", propreté : " + cleanliness + "\n");
         for (int i = 0; i < currentCapacity; i++) {
             SimulatorCharacter c = presentCharacters[i];
-            result.append(" - ").append(c.getName()).append(" (").append(c.getRace()).append("), magie : ").append(c.getMagic()).append("\n");
+            result.append(" - ")
+                    .append(c.getName())
+                    .append(" (").append(c.getRace())
+                    .append("), magie : ")
+                    .append(c.getMagic())
+                    .append(" | faim : ")
+                    .append(c.getHungerMeter())
+                    .append(" | Fatigué : ")
+                    .append(c.isTirednessMeter() ? "Oui" : "Non")
+                    .append("\n");
         }
         return result.toString();
     }

@@ -60,6 +60,9 @@ public class Main {
             colony.ageWerewolves();
             colony.generateHowls();
         }
+
+        // == GESTION DE LA PERTE DE NOURRITURE DES PERSONNAGES ==
+        village.updateCharacterHungerMeter(turn);
     }
 
     private static void placeCharacter(SimulatorBuilding building, SimulatorCharacter character) {
@@ -71,18 +74,18 @@ public class Main {
     public static void main(String[] args) throws InvalidActionException {
 
         // ==== CREATION DES PERSONNAGES (placé dans une liste pour mieux gérer l'aléatoire) ====
-        Lutin lutin = new Lutin("Pipo", Gender.M, 120, 0, false, 10, 0);
-        Lutin lutin2 = new Lutin("Lou", Gender.F, 88, 0, false, 10, 0);
-        Lutin lutin3 = new Lutin("Alice", Gender.F, 59, 0, false, 10, 0);
-        Elf elf = new Elf("Elvina", Gender.F, 200, 0, false, 20);
-        Elf elf2 = new Elf("Ylis", Gender.F, 144, 0, false, 20);
-        Elf elf3 = new Elf("Marx", Gender.M, 187, 0, false, 20);
-        ChildVisitor child = new ChildVisitor("Lea", Gender.F, 8, 0, false, 40);
-        ChildVisitor child2 = new ChildVisitor("Leo", Gender.M, 7, 0, false, 40);
-        Reindeer reindeer = new Reindeer("Rudolph", Gender.M, 6, 0, false, 60);
-        Reindeer reindeer2 = new Reindeer("Comet", Gender.F, 5, 0, false, 55);
-        Snowman snowman = new Snowman("Olaf", Gender.M, 2, 0, false, 35, 0, true);
-        Snowman snowman1 = new Snowman("Lope", Gender.M, 1, 0, false, 35, 0, true);
+        Lutin lutin = new Lutin("Pipo", Gender.M, 120, 100, false, 10, 0);
+        Lutin lutin2 = new Lutin("Lou", Gender.F, 88, 100, false, 10, 0);
+        Lutin lutin3 = new Lutin("Alice", Gender.F, 59, 100, false, 10, 0);
+        Elf elf = new Elf("Elvina", Gender.F, 200, 100, false, 20);
+        Elf elf2 = new Elf("Ylis", Gender.F, 144, 100, false, 20);
+        Elf elf3 = new Elf("Marx", Gender.M, 187, 100, false, 20);
+        ChildVisitor child = new ChildVisitor("Lea", Gender.F, 8, 100, false, 40);
+        ChildVisitor child2 = new ChildVisitor("Leo", Gender.M, 7, 100, false, 40);
+        Reindeer reindeer = new Reindeer("Rudolph", Gender.M, 6, 100, false, 60);
+        Reindeer reindeer2 = new Reindeer("Comet", Gender.F, 5, 100, false, 55);
+        Snowman snowman = new Snowman("Olaf", Gender.M, 2, 100, false, 35, 0, true);
+        Snowman snowman1 = new Snowman("Lope", Gender.M, 1, 100, false, 35, 0, true);
 
         // === CREATION D'UNE COLONIE DE LOUPS-GAROUS ====
         Colony colony = new Colony("Colonie de la forêt", new ArrayList<>(List.of(
