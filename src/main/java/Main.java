@@ -132,10 +132,6 @@ public class Main {
 
         SimulatorBuilding[] buildings = {house, tower, maleCabin, femaleCabin, enclosure,
                 confectionery, workshop, office, stock};
-        for (SimulatorBuilding b : buildings) {
-            System.out.print("  " + b.getClass().getSimpleName() + " -> ");
-            System.out.print(b.showActualCharactersInBuildingAndBuildingInfo());
-        }
 
         // ==== UN SEUL PERE NOEL ====
         SantaClaus santa = new SantaClaus();

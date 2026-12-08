@@ -19,7 +19,6 @@ public class SantaClaussVillage {
     private SimulatorBuilding[] currentBuildings;
     private ArrayList<Colony> colonies;
 
-    // TODO : Peut etre mettre un aleatoire pour faire des déplacements aleatoire
     private static final int TURN_BEFORE_CHARACTER_MOVE = 2;
     private static final int TURN_BEFORE_FUNERAL_ENCOUNTER = 8;
 
@@ -98,8 +97,6 @@ public class SantaClaussVillage {
             System.out.println(building.showActualCharactersInBuildingAndBuildingInfo());
         }
     }
-
-    // TODO peut etre implementer ici ou dans le main le fait que les buildings se salissent à chaque tours et que les personnages perdent de la nourriture et se fatigue
 
     /**
      * Méthode qui fait déplacer les characters dans différents batiments
@@ -186,6 +183,7 @@ public class SantaClaussVillage {
             target = rd(presents.length);
         } while (!(presents[target] instanceof Humanoid));
 
+        /*
         // Les témoins humanoïdes perdent beaucoup de magie
         System.out.println(.getName() + " dévore " + presents[target].getName() + " !");
         building.removeCharacter(presents[target]);
@@ -194,5 +192,7 @@ public class SantaClaussVillage {
                 presents[i].setMagic(Math.max(0, presents[i].getMagic() - 30));
             }
         }
+        */
+
     }
 }
