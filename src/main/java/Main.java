@@ -54,8 +54,9 @@ public class Main {
         village.getColony().ageWerewolves();
         village.getColony().loveSeason(turn);
         village.getColony().evolvePacks();
-        village.getColony().ageWerewolves();
         village.getColony().checkForNewPack();
+        village.getColony().generateHowls();
+        village.getColony().transformWerewolves();
 
         // == GESTION DES PERSONNAGES ==
         village.checkForMeltingSnowmen();

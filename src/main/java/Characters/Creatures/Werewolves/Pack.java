@@ -25,6 +25,13 @@ public class Pack {
         this.couple = couple;
         this.members = members;
         this.colony = null;
+        couple.getMale().setRank(Rank.ALPHA);
+        couple.getMale().setPack(this);
+        couple.getFemale().setRank(Rank.ALPHA);
+        couple.getFemale().setPack(this);
+        for (Werewolf member : members) {
+            member.setPack(this);
+        }
     }
 
     /**
@@ -55,30 +62,43 @@ public class Pack {
     * @param female Le lycanthrope femelle du couple alpha
     */
     public void reproduce(Werewolf male, Werewolf female) {
+
         SimulationLog.event("Le couple alpha se reproduit !");
-        int nbBaby = rd(7);
-        if (nbBaby != 0) {
-            SimulationLog.event("Le couple alpha a eu " + nbBaby + " bébés !");
-            for (int i = 0; i < nbBaby; i++) {
-                Werewolf baby = new Werewolf(
-                        "Louveteau " + (i + 1),
-                        rd(2) == 0 ? Gender.M : Gender.F,
-                        0,
-                        50,
-                        100,
-                        0,
-                        AgeCat.YOUNG,
-                        rd(5) + 1,
-                        3,
-                        Rank.GAMMA,
-                        rd(3) + 1,
-                        this
-                );
-                members.add(baby);
-            }
-        } else {
-            SimulationLog.detail("Le couple n'a pas eu de bébé.");
+        int nbBaby = rd(7) + 1;
+        Rank litterRank = hasGamma() ? Rank.GAMMA : Rank.BETA;
+
+        SimulationLog.event("Le couple alpha a eu " + nbBaby + " bebes !");
+        for (int i = 0; i < nbBaby; i++) {
+            Werewolf baby = new Werewolf(
+                    "Louveteau " + (i + 1),
+                    rd(2) == 0 ? Gender.M : Gender.F,
+                    0,
+                    50,
+                    100,
+                    0,
+                    AgeCat.YOUNG,
+                    rd(5) + 1,
+                    3,
+                    litterRank,
+                    rd(3) + 1,
+                    this
+            );
+            members.add(baby);
         }
+    }
+
+    private boolean hasGamma() {
+        if (couple.getMale().getRank() == Rank.GAMMA
+                || couple.getFemale().getRank() == Rank.GAMMA) {
+            return true;
+        }
+
+        for (Werewolf member : members) {
+            if (member.getRank() == Rank.GAMMA) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -99,6 +119,10 @@ public class Pack {
 
     public void addMember(Werewolf member) {
         this.members.add(member);
+        member.setPack(this);
+        if (colony != null) {
+            member.setColony(colony);
+        }
     }
 
     public void removeMember(Werewolf member) {
@@ -133,18 +157,23 @@ public class Pack {
      */
     public void setAlpha(Werewolf male) {
         Werewolf alphaDechu = this.couple.getMale();
-        if(rd(10) < 5) {
-            SimulationLog.event(alphaDechu.getName() + " a décidé de quitter la meute !");
-            alphaDechu.loneWolf();
-        } else {
-            addMember(alphaDechu);
+        if (alphaDechu != male) {
+            if (rd(10) < 5) {
+                SimulationLog.event(alphaDechu.getName() + " a decide de quitter la meute !");
+                alphaDechu.loneWolf();
+            } else {
+                addMember(alphaDechu);
+                alphaDechu.setRank(Rank.BETA);
+            }
         }
         this.couple.setMale(male);
         removeMember(male);
         male.setRank(Rank.ALPHA);
         Werewolf strongestFemale = this.couple.getFemale();
         for (Werewolf member : members) {
-            if (member.getGender() == Gender.F && member.getLevel() > strongestFemale.getLevel()) {
+            if (member.getGender() == Gender.F
+                    && member.getAgeCat() == AgeCat.ADULT
+                    && member.getLevel() > strongestFemale.getLevel()) {
                 strongestFemale = member;
             }
         }
@@ -158,6 +187,10 @@ public class Pack {
      */
     public void updateHierarchy() {
         for (Werewolf member : members) {
+            if (member.getAgeCat() == AgeCat.ADULT && member.getDominationFactor() < 1) {
+                member.setRank(Rank.OMEGA);
+                continue;
+            }
             if (member.getDominationFactor() <  1) {
                 boolean memeSexe = false;
                 for (Werewolf other : members) {

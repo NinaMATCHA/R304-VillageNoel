@@ -29,6 +29,7 @@ public class Colony {
         this.name = name;
         this.packs = packs;
         this.loneWerewolves = loneWerewolves;
+        linkWerewolves();
     }
 
     /**
@@ -41,6 +42,24 @@ public class Colony {
         this.name = name;
         this.packs = packs;
         this.loneWerewolves = new ArrayList<>();
+        linkWerewolves();
+    }
+
+    private void linkWerewolves() {
+        for (Pack pack : packs) {
+            pack.setColony(this);
+            pack.getCouple().getMale().setColony(this);
+            pack.getCouple().getMale().setPack(pack);
+            pack.getCouple().getFemale().setColony(this);
+            pack.getCouple().getFemale().setPack(pack);
+            for (Werewolf member : pack.getMembers()) {
+                member.setColony(this);
+                member.setPack(pack);
+            }
+        }
+        for (Werewolf loneWerewolf : loneWerewolves) {
+            loneWerewolf.setColony(this);
+        }
     }
 
     public String getName() {
@@ -82,6 +101,14 @@ public class Colony {
     public void newPack(Pack newPack) {
         this.packs.add(newPack);
         newPack.setColony(this);
+        newPack.getCouple().getMale().setColony(this);
+        newPack.getCouple().getMale().setPack(newPack);
+        newPack.getCouple().getFemale().setColony(this);
+        newPack.getCouple().getFemale().setPack(newPack);
+        for (Werewolf member : newPack.getMembers()) {
+            member.setColony(this);
+            member.setPack(newPack);
+        }
     }
 
     public void removePack(Pack pack) {
@@ -97,8 +124,17 @@ public class Colony {
         this.loneWerewolves.remove(werewolf);
     }
 
+    public void removeWerewolf(Werewolf werewolf) {
+        removeLoneWerewolf(werewolf);
+        for (Pack pack : new ArrayList<>(packs)) {
+            if (pack.getMembers().contains(werewolf)) {
+                pack.removeMember(werewolf);
+            }
+        }
+    }
+
     /**
-    * Simule la saison de l'amour pour chaque meuteµ
+    * Simule la saison de l'amour pour chaque meute
     * 
     * @param turn Le numéro du tour actuel
     */
@@ -107,12 +143,10 @@ public class Colony {
                 return;
         } else {
             SimulationLog.event("La saison des amoureux commence chez les lycanthropes !");
-            while (tryChance(50, 10, turn)) {
-                Pack pack = choose(packs);
-                Werewolf male = pack.getCouple().getMale();
-                Werewolf female = pack.getCouple().getFemale();
-                pack.reproduce(male, female);
-            }
+            Pack pack = choose(packs);
+            Werewolf male = pack.getCouple().getMale();
+            Werewolf female = pack.getCouple().getFemale();
+            pack.reproduce(male, female);
         }
     }
 
@@ -123,6 +157,7 @@ public class Colony {
         for (Pack pack : packs) {
             pack.updateHierarchy();
         }
+        checkForNewPack();
     }
 
     /**
@@ -162,7 +197,7 @@ public class Colony {
     }
 
     /**
-     * Transforme quelques loups-garous de chaque meute
+     * Transforme quelques lycanthropes de chaque meute
      */
     public void transformWerewolves() {
         int i = 0;
@@ -179,10 +214,8 @@ public class Colony {
      * @param howl Le hurlement à diffuser
      */
     public void broadcastHowl(Howl howl) {
-        for (Pack pack : packs) {
-            for (Werewolf member : pack.getMembers()) {
-                member.hearHowl(howl);
-            }
+        for (Werewolf member : getAllWerewolves()) {
+            member.hearHowl(howl);
         }
     }
 
