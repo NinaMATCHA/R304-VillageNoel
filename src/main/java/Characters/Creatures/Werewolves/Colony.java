@@ -6,6 +6,10 @@ import static Utils.Generate.rd;
 
 import java.util.ArrayList;
 
+
+/**
+ * Représente une colonie de loups-garous.
+ */
 public class Colony {
     private String name;
     private ArrayList<Pack> packs;
@@ -13,12 +17,25 @@ public class Colony {
 
     public static final int TURN_BEFORE_LOVING_SEASON = 4;
 
+    /**
+     * Constructeur de la classe Colony
+     * 
+     * @param name
+     * @param packs
+     * @param loneWerewolves
+     */
     public Colony(String name, ArrayList<Pack> packs, ArrayList<Werewolf> loneWerewolves) {
         this.name = name;
         this.packs = packs;
         this.loneWerewolves = loneWerewolves;
     }
 
+    /**
+     * Constructeur de la classe Colony sans loups-garous solitaires
+     * 
+     * @param name
+     * @param packs
+     */
     public Colony(String name, ArrayList<Pack> packs) {
         this.name = name;
         this.packs = packs;
@@ -80,8 +97,10 @@ public class Colony {
     }
 
     /**
-     * Simule la saison de l'amour pour chaque meute
-     */
+    * Simule la saison de l'amour pour chaque meuteµ
+    * 
+    * @param turn Le numéro du tour actuel
+    */
     public void loveSeason(int turn) {
         if (turn % TURN_BEFORE_LOVING_SEASON != 0) {
                 return;
@@ -126,19 +145,18 @@ public class Colony {
      * Genere hurlements pour chaque meute
      */
     public void generateHowls() {
-        // TODO : Integrer generate et gerer mieux les hurlements
         int i = 0;
         Howl.HowlType type;
-        for (Pack pack : packs) {
-            while (tryChance(60, 30, i)) {    
-                Werewolf member = choose(pack.getMembers());
-                type = Howl.HowlType.PACK;
-                if (rd(2) == 0) {
-                    type = Howl.HowlType.DOMINANT;
-                }
-                member.howl(type);
-                i++;
+        while (tryChance(80, 10, i)) {    
+            Werewolf member = choose(getAllWerewolves());
+            switch (rd(4)) {
+                case 0 -> type = Howl.HowlType.PACK;
+                case 1 -> type = Howl.HowlType.AGGRESSIVE;
+                case 2 -> type = Howl.HowlType.SUBMISSIVE;
+                case 3 -> type = Howl.HowlType.DOMINANT;
             }
+            member.howl(type);
+            i++;
         }
     }
 
@@ -146,16 +164,19 @@ public class Colony {
      * Transforme quelques loups-garous de chaque meute
      */
     public void transformWerewolves() {
-        for (Pack pack : packs) {
-            int i = 0;
-            while (tryChance(50, 10, i)) {
-                Werewolf member = choose(pack.getMembers());
-                member.transform();
-                i++;
-            }
+        int i = 0;
+        while (tryChance(50, 10, i)) {
+            Werewolf member = choose(getAllWerewolves());
+            member.transform();
+            i++;
         }
     }
 
+    /**
+     * Diffuse un hurlement à tous les membres de la colonie
+     * 
+     * @param howl Le hurlement à diffuser
+     */
     public void broadcastHowl(Howl howl) {
         for (Pack pack : packs) {
             for (Werewolf member : pack.getMembers()) {

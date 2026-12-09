@@ -1,9 +1,14 @@
 package Characters.Creatures.Werewolves;
 import Characters.Creatures.Creature;
 
+/**
+ * Représente un lycanthrope.
+ *
+ * @author MATIC CHARBIT Nina
+ *
+ * @version 1.0
+ */
 public class Werewolf extends Creature {
-
-    // ATTRIBUTS
     private Rank rank;
     private AgeCat ageCat;
     private int strength;
@@ -41,6 +46,9 @@ public class Werewolf extends Creature {
         this.calculateLevel();
     }
 
+    /**
+     * Calcule le niveau du lycanthrope en fonction de sa force, de son facteur de domination et de son rang
+     */
     private void calculateLevel() {
         int rankValue = (this.rank != null) ? this.rank.getValue() : 0;
         this.level = this.strength + this.dominationFactor + rankValue;
@@ -104,6 +112,10 @@ public class Werewolf extends Creature {
                 + '}';
     }
 
+    /**
+     * Hurle du lycanthrope, ce qui peut affecter les autres lycanthropes dans la meute ou la colonie
+     * @param type Le type de hurlement
+     */
     public void howl(Howl.HowlType type) {
         Howl howl = new Howl(this, type);
         System.out.println(this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
@@ -113,16 +125,20 @@ public class Werewolf extends Creature {
         }
     }
 
+    /**
+     * Réagit à un hurlement d'un autre lycanthrope
+     * @param howl Le hurlement reçu
+     */
     public void hearHowl(Howl howl) {
+    // TODO : Implémenter la réaction à un hurlement reçu
         if (howl == null || howl.getHowler() == this) {
             return;
         }
-
     }
 
     /**
-     * Tente de dominer un autre loup-garou
-     * @param other L'autre loup-garou
+     * Tente de dominer un autre lycanthrope
+     * @param other L'autre lycanthrope
      * @return true si la domination est réussie, false sinon
      */
     public boolean domination(Werewolf other) {
@@ -149,17 +165,22 @@ public class Werewolf extends Creature {
         return false;
     }
 
+    /**
+     * Rend un lycanthrope solitaire
+     */
     public void loneWolf() {
         this.pack.removeMember(this);
         this.pack.getColony().addLoneWerewolf(this);
         this.pack = null;
         this.rank = null;
-        System.out.println(this.getName() + " est maintenant un loup-garou solitaire.");
+        System.out.println(this.getName() + " est maintenant un lycanthrope solitaire.");
     }
 
-
+    /**
+     * Transforme le lycanthrope en humain ou vice versa
+     */
     public void transform() {
-        // TODO : Transformer reellement le loup-garou en humain et vice versa
+        // TODO : Transformer reellement le lycanthrope en humain et vice versa
         if (this.getRace().equals("Werewolf")) {
             this.setRace("Human");
         } else {

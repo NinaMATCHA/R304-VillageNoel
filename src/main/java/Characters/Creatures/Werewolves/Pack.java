@@ -4,17 +4,33 @@ import java.util.ArrayList;
 import Characters.SimulatorCharacter.Gender;
 import static Utils.Generate.rd;
 
+/**
+* Représente une meute de loups-garous.
+*/
 public class Pack {
     private AlphaCouple couple;
     private ArrayList<Werewolf> members;
     private Colony colony;
 
+    /**
+     * Constructeur de la classe Pack
+     * 
+     * @param couple  Le couple alpha de la meute
+     * @param members Les membres de la meute
+     */
     public Pack(AlphaCouple couple, ArrayList<Werewolf> members) {
         this.couple = couple;
         this.members = members;
         this.colony = null;
     }
 
+    /**
+     * Constructeur de la classe Pack avec une colonie
+     * 
+     * @param couple  Le couple alpha de la meute
+     * @param members Les membres de la meute
+     * @param colony  La colonie à laquelle appartient la meute
+     */
     public Pack(AlphaCouple couple, ArrayList<Werewolf> members, Colony colony) {
         this.couple = couple;
         this.members = members;
@@ -29,6 +45,12 @@ public class Pack {
         return colony;
     }
 
+    /**
+    * Simule la reproduction du couple alpha de la meute
+    *
+    * @param male   Le lycanthrope mâle du couple alpha
+    * @param female Le lycanthrope femelle du couple alpha
+    */
     public void reproduce(Werewolf male, Werewolf female) {
         System.out.println("Le couple alpha se reproduit !");
         int nbBaby = rd(7);
@@ -84,6 +106,12 @@ public class Pack {
         this.couple = couple;
     }
 
+    /**
+     * Met à jour le couple alpha de la meute et dechronne l'ancien couple alpha
+     * 
+     * @param male   Le lycanthrope mâle du couple alpha
+     * @param female Le lycanthrope femelle du couple alpha
+     */
     public void setAlpha(Werewolf male) {
         Werewolf alphaDechu = this.couple.getMale();
         if(rd(10) < 5) {
@@ -106,6 +134,9 @@ public class Pack {
         removeMember(strongestFemale);
     }
 
+    /**
+     * Met à jour la hiérarchie de la meute en fonction des facteurs de domination et de force des membres
+     */
     public void updateHierarchy() {
         for (Werewolf member : members) {
             if (member.getDominationFactor() <  1) {

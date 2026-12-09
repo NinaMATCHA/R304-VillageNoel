@@ -1,9 +1,18 @@
 package Characters.Creatures.Werewolves;
 
+/**
+ * Représente un couple alpha de loups-garous.
+ */
 public class AlphaCouple{
     private Werewolf male;
     private Werewolf female;
 
+    /**
+     * Constructeur de la classe AlphaCouple
+     * 
+     * @param male
+     * @param female
+     */
     public AlphaCouple(Werewolf male, Werewolf female){
         this.male = male;
         this.female = female;

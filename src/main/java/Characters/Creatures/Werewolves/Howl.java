@@ -1,8 +1,9 @@
 package Characters.Creatures.Werewolves;
 
+/**
+ * Représente un hurlement d'un lycanthrope.
+ */
 public class Howl {
-    // TODO : Integrer un systeme de Obsever pour que les hurlements soient entendus
-    // TODO : Integrer les reponses et les comportements que les hurlements peuvent engendrer
     Werewolf howler;
     enum HowlType {
         PACK,
@@ -12,6 +13,12 @@ public class Howl {
     }
     HowlType type;
 
+    /**
+     * Constructeur de la classe Howl
+     * 
+     * @param howler Le lycanthrope qui hurle
+     * @param type   Le type de hurlement
+     */
     public Howl(Werewolf howler, HowlType type) {
         this.howler = howler;
         this.type = type;
