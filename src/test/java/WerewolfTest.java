@@ -127,6 +127,7 @@ public class WerewolfTest {
 
     @Test
     void hurlementDominantProvoqueUneSoumissionOuUneAgressivite() {
+        // permet de verifier que les sorties soient celles attendues
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
         System.setOut(new PrintStream(output));
