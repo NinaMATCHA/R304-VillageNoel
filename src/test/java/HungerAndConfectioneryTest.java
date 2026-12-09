@@ -3,6 +3,7 @@ import Building.Confectionery;
 import Building.Cabins.MaleCabin;
 import Building.SimulatorBuilding;
 import Characters.Humanoids.Lutin;
+import Characters.SimulatorCharacter;
 import Characters.SimulatorCharacter.Gender;
 import Characters.Creatures.Werewolves.Colony;
 import Food.Food;
@@ -32,14 +33,17 @@ public class HungerAndConfectioneryTest {
         confectionery = new Confectionery(50, 5, Cleanliness.BON);
 
         // Création d'un lutin avec 100 de faim au départ
+        ArrayList<SimulatorCharacter> characters = new ArrayList<>();
         lutin = new Lutin("Pipo", Gender.M, 120, 100, false, 10, 0);
+        characters.add(lutin);
         maleCabin.welcomeCharacter(lutin);
+
         colony = new Colony("Colonie de la forêt", new ArrayList<>());
         ArrayList<SimulatorBuilding> buildings = new ArrayList<>();
         buildings.add(maleCabin);
         buildings.add(confectionery);
         SantaClaus santa = new SantaClaus();
-        village = new SantaClaussVillage(santa, 500, 20, buildings, colony);
+        village = new SantaClaussVillage(santa, characters, 500, 20, buildings, colony);
     }
 
     @Test

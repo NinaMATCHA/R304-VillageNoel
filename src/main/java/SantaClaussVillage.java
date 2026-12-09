@@ -10,10 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static Utils.Generate.choose;
+import static Utils.Generate.tryChance;
 import static Utils.Generate.rd;
 
 public class SantaClaussVillage {
     private SantaClaus santa;
+    private ArrayList<SimulatorCharacter> characters;
     private double maxArea;
     private int maxCapacity;
     private ArrayList<SimulatorBuilding> currentBuildings;
@@ -22,8 +24,9 @@ public class SantaClaussVillage {
     private static final int TURN_BEFORE_CHARACTER_MOVE = 2;
     private static final int TURN_BEFORE_FUNERAL_ENCOUNTER = 8;
 
-    public SantaClaussVillage(SantaClaus santa, double maxArea, int maxCapacity, ArrayList<SimulatorBuilding> currentBuildings, Colony colony) {
+    public SantaClaussVillage(SantaClaus santa, ArrayList<SimulatorCharacter> characters, double maxArea, int maxCapacity, ArrayList<SimulatorBuilding> currentBuildings, Colony colony) {
         this.santa = santa;
+        this.characters = characters;
         this.maxArea = maxArea;
         this.maxCapacity = maxCapacity;
         this.currentBuildings = currentBuildings;
@@ -62,12 +65,28 @@ public class SantaClaussVillage {
         this.currentBuildings = currentBuildings;
     }
 
-    public Colony getColony() {
-        return colony;
+    public ArrayList<SimulatorCharacter> getCharacters() {
+        return characters;
+    }
+
+    public void setCharacters(ArrayList<SimulatorCharacter> characters) {
+        this.characters = characters;
+    }
+
+    public void addCharacter(SimulatorCharacter character) {
+        this.characters.add(character);
+    }
+
+    public void removeCharacter(SimulatorCharacter character) {
+        this.characters.remove(character);
     }
 
     public void setColony(Colony colony) {
         this.colony = colony;
+    }
+
+    public Colony getColony() {
+        return colony;
     }
 
     /**
@@ -99,6 +118,15 @@ public class SantaClaussVillage {
     }
 
     // TODO les personnages perdent de la nourriture et se fatigue
+
+    public void buildingCleanlinessDecrease() {
+        int i = 0;
+        while (tryChance(100,20,i)) {
+            SimulatorBuilding building = choose(currentBuildings);
+            building.decreaseCleanliness();
+            i++;
+        }
+    }
 
     /**
      * Méthode qui fait déplacer les characters dans différents batiments
@@ -150,21 +178,6 @@ public class SantaClaussVillage {
     }
 
     /**
-     * Méthode qui s'occupe d'enclencher les rencontres funèbre
-     * @param turn
-     */
-    public void funeralEncounterAllBuildings(int turn) {
-        if (turn % TURN_BEFORE_FUNERAL_ENCOUNTER != 0 || currentBuildings == null) {
-            return;
-        }
-        for (SimulatorBuilding building : currentBuildings) {
-            if (building != null) {
-                funeralEncounter(turn);
-            }
-        }
-    }
-
-    /**
      * Méthode qui s'occupe d'enclencher les rencontres funèbres dans un bâtiment.
      */
     public void funeralEncounter(int turn) {
@@ -172,36 +185,32 @@ public class SantaClaussVillage {
             return;
         }
 
-        SimulatorBuilding chosenBuilding = choose(currentBuildings);
-        SimulatorCharacter[] presents = chosenBuilding.getPresentCharacters();
-
-        // TODO faire au propre
-        for (Pack pack : colony.getPacks()) {
-            for (Werewolf werewolf : pack.getMembers()) {
-                if (werewolf.getCurrentBuilding() == chosenBuilding) {
-                    System.out.println("Rencontre funèbre déclenchée dans le bâtiment : " + chosenBuilding.getClass().getSimpleName());
-                    System.out.println("Le loup-garou " + werewolf.getName() + " est présent dans le bâtiment.");
-                }
-            }
-
+        if (colony.getAllWerewolves().isEmpty()) {
+            return;
         }
+
+        SimulatorBuilding chosenBuilding = choose(currentBuildings);
+        ArrayList<SimulatorCharacter> humanoids = new ArrayList<>();
+        for (SimulatorCharacter character : chosenBuilding.getPresentCharacters()) {
+            if (character instanceof Humanoid) {
+                humanoids.add(character);
+            }
+        }
+        if (humanoids.isEmpty()) {
+            return;
+        }
+        Werewolf werewolf = choose(colony.getAllWerewolves());
 
         // Choisir une victime au hasard parmi les humanoïdes
-        int target;
-        do {
-            target = rd(presents.length);
-        } while (!(presents[target] instanceof Humanoid));
-
-        /*
+        int target = rd(humanoids.size());
         // Les témoins humanoïdes perdent beaucoup de magie
-        System.out.println(.getName() + " dévore " + presents[target].getName() + " !");
-        building.removeCharacter(presents[target]);
-        for (int i = 0; i < count; i++) {
-            if (presents[i] instanceof Humanoid && !(presents[i] instanceof Werewolf) && presents[i] != victim) {
-                presents[i].setMagic(Math.max(0, presents[i].getMagic() - 30));
+        System.out.println(werewolf.getName() + " dévore " + humanoids.get(target).getName() + " !");
+        this.removeCharacter(humanoids.get(target));
+        chosenBuilding.removeCharacter(humanoids.get(target));
+        for (SimulatorCharacter witness : humanoids) {
+            if (witness instanceof Humanoid) {
+                witness.setMagic(Math.max(0, witness.getMagic() - 30));
             }
         }
-        */
-
     }
 }

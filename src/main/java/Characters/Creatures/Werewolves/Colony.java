@@ -37,6 +37,17 @@ public class Colony {
         return loneWerewolves;
     }
 
+    public ArrayList<Werewolf> getAllWerewolves() {
+        ArrayList<Werewolf> allWerewolves = new ArrayList<>();
+        for (Pack pack : packs) {
+            allWerewolves.addAll(pack.getMembers());
+            allWerewolves.add(pack.getCouple().getMale());
+            allWerewolves.add(pack.getCouple().getFemale());
+        }
+        allWerewolves.addAll(loneWerewolves);
+        return allWerewolves;
+    }
+
     @Override
     public String toString() {
         StringBuilder string = new StringBuilder();

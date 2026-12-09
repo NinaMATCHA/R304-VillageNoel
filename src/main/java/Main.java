@@ -9,7 +9,7 @@ import Building.SantaClausHouse;
 import Building.SimulatorBuilding;
 import Building.StockRoom;
 import Building.Workshop;
-import Characters.Creatures.Creature;
+
 import Characters.Creatures.Reindeer;
 import Characters.Creatures.Snowman;
 import Characters.Creatures.Werewolves.Colony;
@@ -46,6 +46,11 @@ public class Main {
         System.out.println("\n==================== " + text + " ====================");
     }
 
+    /**
+     * Gestion d'une tournée dans le village.
+     * @param village Le village dans lequel on joue.
+     * @param turn Le numéro de la tournée.
+     */
     private static void perTurn(SantaClaussVillage village, int turn) {
         // Verifie si les bonhommes de neige fondent
         if (snowmen != null) {
@@ -64,16 +69,11 @@ public class Main {
         village.getColony().evolvePacks();
         village.getColony().ageWerewolves();
 
-        // == GESTION DE LA PERTE DE NOURRITURE DES PERSONNAGES ==
+        // == GESTION DES PERSONNAGES ==
         village.updateCharacterHungerMeter(turn);
-
-        // == GESTION DE LA PROPRETE DES BATIMENTS ==
-        int i = 0;
-        while (tryChance(100,20,i)) {
-            SimulatorBuilding building = choose(village.getCurrentBuildings());
-            building.decreaseCleanliness();
-            i++;
-        }
+        village.funeralEncounter(turn);
+        village.buildingCleanlinessDecrease();
+        
     }
 
     private static void placeCharacter(SimulatorBuilding building, SimulatorCharacter character) {
@@ -98,21 +98,18 @@ public class Main {
         Snowman snowman = new Snowman("Olaf", Gender.M, 2, 100, false, 35, 0, true);
         Snowman snowman1 = new Snowman("Lope", Gender.M, 1, 100, false, 35, 0, true);
 
+        ArrayList<SimulatorCharacter> characters = new ArrayList<SimulatorCharacter>(List.of(
+            lutin, lutin2, lutin3, elf, elf2, elf3, child, child2, reindeer, reindeer2, snowman, snowman1
+        ));
+
         // === CREATION D'UNE COLONIE DE LOUPS-GAROUS ====
         Colony colony = new Colony("Colonie de la forêt", new ArrayList<>(List.of(
-                new Pack(
-                        new AlphaCouple(
-                                new Werewolf("Alpha Male", Gender.M, 5, 0, false, 50,
-                                        AgeCat.ADULT, 10, 0, Rank.ALPHA, 1, null),
-                                new Werewolf("Alpha Female", Gender.F, 4, 0, false, 45,
-                                        AgeCat.ADULT, 9, 0, Rank.ALPHA, 1, null)
-                ),
+                new Pack(new AlphaCouple(
+                    new Werewolf("Alpha Male", Gender.M, 5, 0, false, 50, AgeCat.ADULT, 10, 0, Rank.ALPHA, 1, null),
+                    new Werewolf("Alpha Female", Gender.F, 4, 0, false, 45, AgeCat.ADULT, 9, 0, Rank.ALPHA, 1, null)),
                 new ArrayList<>(List.of(
-                        new Werewolf("Beta Male", Gender.M, 3, 0, false, 40,
-                                AgeCat.ADULT, 8, 0, Rank.BETA, 1, null),
-                        new Werewolf("Omega Female", Gender.F, 2, 0, false, 35,
-                                AgeCat.YOUNG, 7, 0, Rank.OMEGA, 1, null)
-                ))
+                    new Werewolf("Beta Male", Gender.M, 3, 0, false, 40, AgeCat.ADULT, 8, 0, Rank.BETA, 1, null),
+                    new Werewolf("Omega Female", Gender.F, 2, 0, false, 35, AgeCat.YOUNG, 7, 0, Rank.OMEGA, 1, null)))
         ))));
 
         // ==== CREATION DES BATIMENTS ====
@@ -125,6 +122,11 @@ public class Main {
         Workshop workshop = new Workshop(100, 4, Cleanliness.CORRECT);
         Office office = new Office(35, 2, Cleanliness.BON);
         StockRoom stock = new StockRoom(25, 0, Cleanliness.BON);
+
+        ArrayList<SimulatorBuilding> buildings = new ArrayList<>(List.of(
+            house, tower, maleCabin, femaleCabin, enclosure, confectionery, workshop, office, stock
+        ));
+
 
         // === PLACE LES PERSONNAGES DANS DES BATIMENTS DE DEPART ===
         placeCharacter(maleCabin, lutin);
@@ -140,16 +142,11 @@ public class Main {
         placeCharacter(enclosure, reindeer);
         placeCharacter(enclosure, reindeer2);
 
-        ArrayList<SimulatorBuilding> buildings = new ArrayList<>();
-        buildings.add(house);buildings.add(tower);buildings.add(maleCabin);
-        buildings.add(femaleCabin);buildings.add(enclosure);buildings.add(confectionery);
-        buildings.add(workshop);buildings.add(office);buildings.add(stock);
-
         // ==== UN SEUL PERE NOEL ====
         SantaClaus santa = new SantaClaus();
 
         // ==== UN SEUL VILLAGE DU PERE NOEL ====
-        SantaClaussVillage village = new SantaClaussVillage(santa, 1000, 50, buildings, colony);
+        SantaClaussVillage village = new SantaClaussVillage(santa, characters, 1000, 50, buildings, colony);
 
         title("JEU (menu du Père Noël)");
         System.out.println("Voulez-vous jouer un tour ? (o/n)");
@@ -160,7 +157,6 @@ public class Main {
             while (playing && turn <= 50) {
                 System.out.println("\n*** TOUR " + turn + " ***");
                 perTurn(village, turn);
-                village.funeralEncounterAllBuildings(turn);
                 village.moveCharacterInDifferentBuilding(turn);
                 tower.updateTime(60);
                 workshop.work();
