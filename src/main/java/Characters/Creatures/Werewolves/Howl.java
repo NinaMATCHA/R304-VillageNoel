@@ -4,8 +4,8 @@ package Characters.Creatures.Werewolves;
  * Représente un hurlement d'un lycanthrope.
  */
 public class Howl {
-    Werewolf howler;
-    enum HowlType {
+    private final Werewolf howler;
+    public enum HowlType {
         PACK,
         DOMINANT,
         SUBMISSIVE,

@@ -150,7 +150,7 @@ public abstract class SimulatorCharacter {
 
         int hungerGain = food.getValue();
         setHungerMeter(Math.min(100, getHungerMeter() + hungerGain));
-        System.out.println(getName() + " mange " + food + " (faim : " + getHungerMeter() + ").");
+        System.out.println(getName() + " mange " + food.getName() + " (faim : " + getHungerMeter() + ").");
         return true;
     }
 

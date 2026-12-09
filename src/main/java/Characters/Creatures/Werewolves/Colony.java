@@ -146,7 +146,7 @@ public class Colony {
      */
     public void generateHowls() {
         int i = 0;
-        Howl.HowlType type;
+        Howl.HowlType type = null;
         while (tryChance(80, 10, i)) {    
             Werewolf member = choose(getAllWerewolves());
             switch (rd(4)) {
