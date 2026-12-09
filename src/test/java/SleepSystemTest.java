@@ -30,7 +30,8 @@ class SleepSystemTest {
         assertEquals(20, lutin.getTirednessMeter());
 
         lutin.gettingTiredEveryTwoTurns(2, null, null);
-        assertEquals(14, lutin.getTirednessMeter());
+        assertTrue(lutin.getTirednessMeter() >= 1 && lutin.getTirednessMeter() <= 20,
+                "La fatigue doit diminuer d'une valeur aléatoire entre 0 et 19.");
     }
 
     @Test
@@ -39,8 +40,8 @@ class SleepSystemTest {
 
         lutin.gettingTiredEveryTwoTurns(2, null, null);
 
-        assertEquals(0, lutin.getTirednessMeter());
-        assertTrue(lutin.sleep());
+        assertTrue(lutin.getTirednessMeter() >= 0 && lutin.getTirednessMeter() <= 4,
+                "La fatigue ne doit pas devenir négative.");
     }
 
     @Test

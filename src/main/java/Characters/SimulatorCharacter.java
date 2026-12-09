@@ -8,6 +8,8 @@ import Characters.Creatures.Werewolves.Werewolf;
 import Food.Food;
 import Food.FoodType;
 
+import static Utils.Generate.rd;
+
 /**
  * Class mère SimulatorCharacter qui recupère toutes les informations des characters
  * et leur fait faire des actions différentes
@@ -273,7 +275,7 @@ public abstract class SimulatorCharacter {
         if (turn % TURN_BEFORE_LOSING_FOOD != 0) {
             return;
         } else {
-            setHungerMeter(Math.max(0, getHungerMeter() - 8));
+            setHungerMeter(Math.max(0, getHungerMeter() - rd(40)));
             if (getHungerMeter() <= 10) {
                 System.out.println(getName() + " est affamé, " + (getGender() == Gender.M ? "il" : "elle") + " court vers la nourriture !");
                 if (confectionery != null && getCurrentBuilding() != confectionery && confectionery.canAccept(this)) {
@@ -322,7 +324,7 @@ public abstract class SimulatorCharacter {
         if (turn % TURN_BEFORE_GETTING_TIRED != 0) {
             return;
         } else {
-            setTirednessMeter(Math.max(0, getTirednessMeter() - 6));
+            setTirednessMeter(Math.max(0, getTirednessMeter() - rd(20)));
 
             if (getTirednessMeter() == 0) {
                 System.out.println(getName() + " est epuise, " + (getGender() == Gender.M ? "il" : "elle") + " va dormir !");

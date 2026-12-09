@@ -113,7 +113,9 @@ public class SantaClaussVillage {
         }
     }
 
-    // TODO les personnages perdent de la nourriture et se fatigue
+    /**
+     * Méthode qui fait baisser la propreté des bâtiments
+     */
     public void buildingCleanlinessDecrease() {
         int i = 0;
         while (tryChance(100,20,i)) {
@@ -155,6 +157,10 @@ public class SantaClaussVillage {
         }
     }
 
+    /**
+     * Méthode qui met à jour la barre de faim des personnages
+     * @param turn
+     */
     public void updateCharacterHungerMeter(int turn) {
         Confectionery confectionery = null;
         for (SimulatorBuilding building : currentBuildings) {
@@ -163,13 +169,12 @@ public class SantaClaussVillage {
                 break;
             }
         }
-       
-        for (SimulatorCharacter character : characters) {
-            character.losingFoodEveryTwoTurn(turn, confectionery);
-        }
+        choose(characters).losingFoodEveryTwoTurn(turn, confectionery);
     }
 
-    /** Methode qui verifie si les bonhommes de neige fondent. */
+    /**
+     * Méthode qui verifie si les bonhommes de neige fondent.
+     */
     public void checkForMeltingSnowmen() {
         this.getCharacters().forEach(character -> {
             if (character instanceof Snowman snowman) {
