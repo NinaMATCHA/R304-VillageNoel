@@ -1,6 +1,7 @@
 package Building;
 
 import Characters.SimulatorCharacter;
+import java.util.ArrayList;
 
 public class School extends SimulatorBuilding{
 
@@ -23,10 +24,10 @@ public class School extends SimulatorBuilding{
      * Méthode qui fait faire l'activite du personnage en question qui est dedans
      */
     public void doWhatever() {
-        SimulatorCharacter[] charactersPresent = getPresentCharacters();
+        ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
-            charactersPresent[i].doActivity();
-            charactersPresent[i].setMagic(charactersPresent[i].getMagic() + 10);
+            charactersPresent.get(i).doActivity();
+            charactersPresent.get(i).setMagic(charactersPresent.get(i).getMagic() + 10);
         }
     }
 

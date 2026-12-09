@@ -42,7 +42,7 @@ public class HungerAndConfectioneryTest {
         ArrayList<SimulatorBuilding> buildings = new ArrayList<>();
         buildings.add(maleCabin);
         buildings.add(confectionery);
-        SantaClaus santa = new SantaClaus();
+        SantaClaus santa = SantaClaus.getInstance();
         village = new SantaClaussVillage(santa, characters, 500, 20, buildings, colony);
     }
 

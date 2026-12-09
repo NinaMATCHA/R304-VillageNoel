@@ -1,7 +1,6 @@
 import Building.SimulatorBuilding;
-import Characters.Creatures.Werewolves.Colony;
-import Characters.Creatures.Werewolves.Pack;
-import Characters.Creatures.Werewolves.Werewolf;
+import Characters.Creatures.*;
+import Characters.Creatures.Werewolves.*;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 import Building.Confectionery;
@@ -22,7 +21,6 @@ public class SantaClaussVillage {
     private Colony colony;
 
     private static final int TURN_BEFORE_CHARACTER_MOVE = 2;
-    private static final int TURN_BEFORE_FUNERAL_ENCOUNTER = 8;
 
     public SantaClaussVillage(SantaClaus santa, ArrayList<SimulatorCharacter> characters, double maxArea, int maxCapacity, ArrayList<SimulatorBuilding> currentBuildings, Colony colony) {
         this.santa = santa;
@@ -94,18 +92,16 @@ public class SantaClaussVillage {
      * @return int
      */
     public int countPeople() {
-        int total = 0;
-        for (SimulatorBuilding building : currentBuildings) {
-            total += building.getCurrentCapacity();
-        }
-        return total;
+        return characters.size();
     }
 
     /**
      * Méthode qui affiche tout les personnages présent au village
      */
     public void showEveryone() {
-        System.out.println("Personnages présent au village : " + countPeople());
+        for (SimulatorCharacter character : characters) {
+            character.characterInfo();
+        }
     }
 
     /**
@@ -113,12 +109,11 @@ public class SantaClaussVillage {
      */
     public void showEveryoneInAllBuildings() {
         for (SimulatorBuilding building : currentBuildings) {
-            System.out.println(building.showActualCharactersInBuildingAndBuildingInfo());
+            building.showActualCharactersInBuildingAndBuildingInfo();
         }
     }
 
     // TODO les personnages perdent de la nourriture et se fatigue
-
     public void buildingCleanlinessDecrease() {
         int i = 0;
         while (tryChance(100,20,i)) {
@@ -137,16 +132,6 @@ public class SantaClaussVillage {
             return;
         }
 
-        List<SimulatorCharacter> everyone = new ArrayList<>();
-
-        for (SimulatorBuilding building : getCurrentBuildings()) {
-            SimulatorCharacter[] characterPresent = building.getPresentCharacters();
-
-            for (int i = 0 ; i < building.getCurrentCapacity(); i++) {
-                everyone.add(characterPresent[i]);
-            }
-        }
-
         for (SimulatorCharacter character : everyone) {
             List<SimulatorBuilding> destinations = new ArrayList<>();
             for (SimulatorBuilding building : currentBuildings) {
@@ -160,6 +145,11 @@ public class SantaClaussVillage {
             if (!destinations.isEmpty()) {
                 SimulatorBuilding destination = destinations.get(rd(destinations.size()));
                 character.move(destination);
+        }
+        for (Pack pack : colony.getPacks()) {
+            SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
+            if (destination.canAccept(pack.getCouple().getMale())) {
+                pack.movePack(destination);
             }
         }
     }
@@ -172,20 +162,25 @@ public class SantaClaussVillage {
                 break;
             }
         }
-
+       
         for (SimulatorCharacter character : characters) {
             character.losingFoodEveryTwoTurn(turn, confectionery);
         }
     }
 
+    /** Methode qui verifie si les bonhommes de neige fondent. */
+    public void checkForMeltingSnowmen() {
+        this.getCharacters().forEach(character -> {
+            if (character instanceof Snowman snowman) {
+                snowman.killSnowman(snowman.getCurrentBuilding());
+            }
+        });
+    }
+
     /**
      * Méthode qui s'occupe d'enclencher les rencontres funèbres dans un bâtiment.
      */
-    public void funeralEncounter(int turn) {
-        if (turn % TURN_BEFORE_FUNERAL_ENCOUNTER != 0) {
-            return;
-        }
-
+    public void funeralEncounter() {
         if (colony.getAllWerewolves().isEmpty()) {
             return;
         }
@@ -204,6 +199,7 @@ public class SantaClaussVillage {
 
         // Choisir une victime au hasard parmi les humanoïdes
         int target = rd(humanoids.size());
+
         // Les témoins humanoïdes perdent beaucoup de magie
         System.out.println(werewolf.getName() + " dévore " + humanoids.get(target).getName() + " !");
         this.removeCharacter(humanoids.get(target));

@@ -1,20 +1,21 @@
 package Building;
 
 import Characters.SimulatorCharacter;
+import java.util.ArrayList;
 
 public abstract class SimulatorBuilding {
     private double area;
     private int maxCapacity;
     private Cleanliness cleanliness;
     private int currentCapacity;
-    private SimulatorCharacter[] presentCharacters;
+    private ArrayList<SimulatorCharacter> presentCharacters;
 
     public SimulatorBuilding(double area, int maxCapacity, Cleanliness cleanliness) {
         this.area = area;
         this.maxCapacity = maxCapacity;
         this.cleanliness = cleanliness;
         this.currentCapacity = 0;
-        this.presentCharacters = new SimulatorCharacter[maxCapacity];
+        this.presentCharacters = new ArrayList<>();
     }
 
     // --- GETTERS / SETTERS ---
@@ -43,7 +44,7 @@ public abstract class SimulatorBuilding {
         return currentCapacity;
     }
 
-    public SimulatorCharacter[] getPresentCharacters() {
+    public ArrayList<SimulatorCharacter>getPresentCharacters() {
         return presentCharacters;
     }
 
@@ -77,7 +78,7 @@ public abstract class SimulatorBuilding {
         if (!canAccept(character)) {
             throw new InvalidWelcomeCharacterException(character.getName() + " n'est pas accepte pour entrer");
         }
-        presentCharacters[currentCapacity] = character;
+        presentCharacters.add(character);
         currentCapacity++;
         character.setCurrentBuilding(this);
         return true;
@@ -90,12 +91,8 @@ public abstract class SimulatorBuilding {
     public void removeCharacter(SimulatorCharacter character) {
         if (this.getCurrentCapacity() != 0) {
             for (int i = 0; i < currentCapacity; i++) {
-                if (presentCharacters[i] == character) {
-                    // On décale les suivants d'une case vers la gauche
-                    for (int j = i; j < currentCapacity - 1; j++) {
-                        presentCharacters[j] = presentCharacters[j + 1];
-                    }
-                    presentCharacters[currentCapacity - 1] = null;
+                if (presentCharacters.get(i) == character) {
+                    presentCharacters.remove(i);
                     currentCapacity--;
                     if (character.getCurrentBuilding() == this) {
                         character.setCurrentBuilding(null);
@@ -113,24 +110,15 @@ public abstract class SimulatorBuilding {
      * Méthode qui affiche les personnages actuel dans le bâtiment avec leurs informations
      * @return String
      */
-    public String showActualCharactersInBuildingAndBuildingInfo() {
+    public void showActualCharactersInBuildingAndBuildingInfo() {
         StringBuilder result = new StringBuilder("Caracteristique du batiment : " + area + " m², "
                 + currentCapacity + " personne(s) sur " + maxCapacity
                 + ", propreté : " + cleanliness + "\n");
+        System.out.print(result.toString());
         for (int i = 0; i < currentCapacity; i++) {
-            SimulatorCharacter c = presentCharacters[i];
-            result.append(" - ")
-                    .append(c.getName())
-                    .append(" (").append(c.getRace())
-                    .append("), magie : ")
-                    .append(c.getMagic())
-                    .append(" | faim : ")
-                    .append(c.getHungerMeter())
-                    .append(" | Fatigué : ")
-                    .append(c.isTirednessMeter() == 0 ? "Oui" : "Non")
-                    .append("\n");
+            SimulatorCharacter c = presentCharacters.get(i);
+            c.characterInfo();
         }
-        return result.toString();
     }
 
     /**
@@ -156,7 +144,7 @@ public abstract class SimulatorBuilding {
      */
     public boolean contains(SimulatorCharacter character) {
         for (int i = 0; i < getCurrentCapacity(); i++) {
-            if (presentCharacters[i] == character) {
+            if (presentCharacters.get(i) == character) {
                 return true;
             }
         }

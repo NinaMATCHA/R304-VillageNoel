@@ -2,6 +2,7 @@ package Building;
 
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
+import java.util.ArrayList;
 
 public class Office extends SimulatorBuilding {
 
@@ -23,9 +24,9 @@ public class Office extends SimulatorBuilding {
      * Méthode qui fait faire travailler
      */
     public void workEveryone() {
-        SimulatorCharacter[] charactersPresent = getPresentCharacters();
+        ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
-            charactersPresent[i].doActivity();
+            charactersPresent.get(i).doActivity();
         }
     }
 }

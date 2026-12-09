@@ -4,6 +4,7 @@ import Building.Cabins.Cabin;
 import Building.Confectionery;
 import Building.SimulatorBuilding;
 import Building.StockRoom;
+import Characters.Creatures.Werewolves.Werewolf;
 import Food.Food;
 import Food.FoodType;
 
@@ -221,6 +222,21 @@ public abstract class SimulatorCharacter {
         return magic;
     }
 
+    public void characterInfo() {
+        StringBuilder result = new StringBuilder();
+        result.append(" - ")
+                    .append(this.getName())
+                    .append(" (").append(this.getRace())
+                    .append("), magie : ")
+                    .append(this.getMagic())
+                    .append(" | faim : ")
+                    .append(this.getHungerMeter())
+                    .append(" | Fatigué : ")
+                    .append(this.isTirednessMeter() ? "Oui" : "Non")
+                    .append("\n");
+        System.out.print(result.toString());
+    }
+
     /**
      * Méthode qui permet de faire déplacer un personnage
      * @param destination le batiment ou partir
@@ -244,7 +260,9 @@ public abstract class SimulatorCharacter {
         }
 
         String nom = destination.getClass().getSimpleName();
-        System.out.println(getName() + " s'est deplace dans : " + nom);
+        if (!(this instanceof Werewolf)) {
+            System.out.println(getName() + " s'est deplace dans : " + nom);
+        }
         startingBuilding.removeCharacter(this);
     }
 

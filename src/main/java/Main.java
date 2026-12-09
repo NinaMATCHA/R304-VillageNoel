@@ -42,7 +42,6 @@ public class Main {
     /** Magie totale du village à atteindre pour gagner / en dessous de laquelle on perd. */
     private static final int WIN_MAGIC = 700;
     private static final int LOSE_MAGIC = 0;
-    private static List<Snowman> snowmen = null;
 
     private static void title(String text) {
         System.out.println("\n==================== " + text + " ====================");
@@ -54,26 +53,21 @@ public class Main {
      * @param turn Le numéro de la tournée.
      */
     private static void perTurn(SantaClaussVillage village, int turn) {
-        // Verifie si les bonhommes de neige fondent
-        if (snowmen != null) {
-            for (SimulatorBuilding building : village.getCurrentBuildings()) { 
-                for (SimulatorCharacter c : building.getPresentCharacters()) {
-                    if (c instanceof Snowman snowman) {
-                        snowman.killSnowman(building);
-                    }
-                }
-            }
-        }
-
         // == GESTION DES COLONIES DE LOUPS-GAROUS ====
         village.getColony().ageWerewolves();
         village.getColony().loveSeason(turn);
         village.getColony().evolvePacks();
         village.getColony().ageWerewolves();
+        village.getColony().checkForNewPack();
 
         // == GESTION DES PERSONNAGES ==
+        village.checkForMeltingSnowmen();
         village.updateCharacterHungerMeter(turn);
-        village.funeralEncounter(turn);
+        int i = 0;
+        while (tryChance(30,15, i)) {
+            village.funeralEncounter();
+            i++;
+        }
         village.buildingCleanlinessDecrease();
         
     }
@@ -149,7 +143,7 @@ public class Main {
         placeCharacter(enclosure, reindeer2);
 
         // ==== UN SEUL PERE NOEL ====
-        SantaClaus santa = new SantaClaus();
+        SantaClaus santa = SantaClaus.getInstance();
 
         // ==== UN SEUL VILLAGE DU PERE NOEL ====
         SantaClaussVillage village = new SantaClaussVillage(santa, characters, 1000, 50, buildings, colony);

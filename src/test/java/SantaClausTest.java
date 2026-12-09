@@ -11,7 +11,7 @@ class SantaClausTest {
 
     @Test
     void moveCharacter_leveUneExceptionSiUnBatimentEstNull() {
-        SantaClaus santa = new SantaClaus();
+        SantaClaus santa = SantaClaus.getInstance();
 
         assertThrows(InvalidActionException.class,
                 () -> santa.moveCharacter(null, null, null));

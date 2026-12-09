@@ -5,6 +5,7 @@ package Building;
 import Characters.SimulatorCharacter;
 import Food.Food;
 import Food.FoodType;
+import java.util.ArrayList;
 
 public class Confectionery extends SimulatorBuilding {
 
@@ -26,10 +27,10 @@ public class Confectionery extends SimulatorBuilding {
      * Méthode qui fait manger tout le monde
      */
     public void feedEveryone() {
-        SimulatorCharacter[] present = getPresentCharacters();
+        ArrayList<SimulatorCharacter> present = getPresentCharacters();
 
         for (int i = 0; i < getCurrentCapacity(); i++) {
-            SimulatorCharacter c = present[i];
+            SimulatorCharacter c = present.get(i);
             if (c.getHungerMeter() > 0) {
                 c.eat(new Food(FoodType.BISCUIT));
             }
