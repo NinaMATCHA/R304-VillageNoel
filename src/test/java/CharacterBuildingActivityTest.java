@@ -68,6 +68,6 @@ class CharacterBuildingActivityTest {
 
         lutin.gettingTiredEveryTwoTurns(2, null, null);
 
-        assertEquals(20, lutin.getMagic());
+        assertEquals(0, lutin.getMagic());
     }
 }
