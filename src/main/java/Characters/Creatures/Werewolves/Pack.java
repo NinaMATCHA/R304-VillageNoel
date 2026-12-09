@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import Characters.SimulatorCharacter.Gender;
 import Characters.SimulatorCharacter;
 import Building.SimulatorBuilding;
+import Utils.SimulationLog;
 import static Utils.Generate.rd;
 
 /**
@@ -61,11 +62,12 @@ public class Pack {
     * @param female Le lycanthrope femelle du couple alpha
     */
     public void reproduce(Werewolf male, Werewolf female) {
-        System.out.println("Le couple alpha se reproduit !");
+
+        SimulationLog.event("Le couple alpha se reproduit !");
         int nbBaby = rd(7) + 1;
         Rank litterRank = hasGamma() ? Rank.GAMMA : Rank.BETA;
 
-        System.out.println("Le couple alpha a eu " + nbBaby + " bebes !");
+        SimulationLog.event("Le couple alpha a eu " + nbBaby + " bebes !");
         for (int i = 0; i < nbBaby; i++) {
             Werewolf baby = new Werewolf(
                     "Louveteau " + (i + 1),
@@ -133,18 +135,18 @@ public class Pack {
 
     public void movePack(SimulatorBuilding destination) {
         if (couple.getMale().getCurrentBuilding() == destination) {
-            System.out.println("Le couple alpha est deja dans ce batiment.");
+            SimulationLog.detail("Le couple alpha est déjà dans ce bâtiment.");
             return;
         }
         if (!destination.canAccept(couple.getMale())) {
-            System.out.println("Le batiment ne peut pas accueillir la meute.");
+            SimulationLog.detail("Le bâtiment ne peut pas accueillir la meute.");
             return;
         }
         couple.getMale().move(destination);
         couple.getFemale().move(destination);
         for (Werewolf member : members) {
             member.move(destination);
-            System.out.println(member.getName() + " s'est deplace dans : " + destination.getClass().getSimpleName());
+            SimulationLog.detail(member.getName() + " s'est déplacé dans : " + destination.getClass().getSimpleName());
         }
     }
 
@@ -157,7 +159,7 @@ public class Pack {
         Werewolf alphaDechu = this.couple.getMale();
         if (alphaDechu != male) {
             if (rd(10) < 5) {
-                System.out.println(alphaDechu.getName() + " a decide de quitter la meute !");
+                SimulationLog.event(alphaDechu.getName() + " a decide de quitter la meute !");
                 alphaDechu.loneWolf();
             } else {
                 addMember(alphaDechu);

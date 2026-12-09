@@ -2,6 +2,7 @@ package Characters.Creatures.Werewolves;
 
 import Characters.SimulatorCharacter;
 import Building.SimulatorBuilding;
+import Utils.SimulationLog;
 import static Utils.Generate.*;
 
 import java.util.ArrayList;
@@ -123,18 +124,26 @@ public class Colony {
         this.loneWerewolves.remove(werewolf);
     }
 
+    public void removeWerewolf(Werewolf werewolf) {
+        removeLoneWerewolf(werewolf);
+        for (Pack pack : new ArrayList<>(packs)) {
+            if (pack.getMembers().contains(werewolf)) {
+                pack.removeMember(werewolf);
+            }
+        }
+    }
+
     /**
-    * Simule la saison de l'amour pour chaque meuteµ
+    * Simule la saison de l'amour pour chaque meute
     * 
     * @param turn Le numéro du tour actuel
     */
     public void loveSeason(int turn) {
         if (turn % TURN_BEFORE_LOVING_SEASON != 0) {
-            return;
-        }
-
-        System.out.println("La saison des amoureux commence chez les lycanthropes !");
-        for (Pack pack : packs) {
+                return;
+        } else {
+            SimulationLog.event("La saison des amoureux commence chez les lycanthropes !");
+            Pack pack = choose(packs);
             Werewolf male = pack.getCouple().getMale();
             Werewolf female = pack.getCouple().getFemale();
             pack.reproduce(male, female);
@@ -148,6 +157,7 @@ public class Colony {
         for (Pack pack : packs) {
             pack.updateHierarchy();
         }
+        checkForNewPack();
     }
 
     /**
@@ -187,7 +197,7 @@ public class Colony {
     }
 
     /**
-     * Transforme quelques loups-garous de chaque meute
+     * Transforme quelques lycanthropes de chaque meute
      */
     public void transformWerewolves() {
         int i = 0;
@@ -239,7 +249,7 @@ public class Colony {
                     this.newPack(newPack);
                     this.removeLoneWerewolf(male);
                     this.removeLoneWerewolf(female);
-                    System.out.println("Un nouveau couple de loups-garous a été formé : " + male.getName() + " et " + female.getName());
+                    SimulationLog.event("Un nouveau couple de loups-garous a été formé : " + male.getName() + " et " + female.getName());
                     break;
                 }
             }

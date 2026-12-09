@@ -1,9 +1,7 @@
 package Characters;
 
+import Building.*;
 import Building.Cabins.Cabin;
-import Building.Confectionery;
-import Building.SimulatorBuilding;
-import Building.StockRoom;
 import Characters.Creatures.Werewolves.Werewolf;
 import Food.Food;
 import Food.FoodType;
@@ -13,6 +11,7 @@ import java.util.List;
 
 import static Utils.Generate.choose;
 import static Utils.Generate.rd;
+import Utils.SimulationLog;
 
 /**
  * Class mère SimulatorCharacter qui recupère toutes les informations des characters
@@ -156,21 +155,21 @@ public abstract class SimulatorCharacter {
      */
     public boolean eat(Food food) {
         if (sleep()) {
-            System.out.println(getName() + " est entrain de dormir...");
+            SimulationLog.detail(getName() + " est entrain de dormir...");
             return false;
         }
         if (!(getCurrentBuilding() instanceof Confectionery)) {
-            System.out.println(getName() + " ne peut pas manger car il n'est pas dans une confiserie.");
+            SimulationLog.detail(getName() + " ne peut pas manger car il n'est pas dans une confiserie.");
             return false;
         }
         if (food == null) {
-            System.out.println(getName() + " n'a rien à manger.");
+            SimulationLog.detail(getName() + " n'a rien à manger.");
             return false;
         }
 
         int hungerGain = food.getValue();
         setHungerMeter(Math.min(100, getHungerMeter() + hungerGain));
-        System.out.println(getName() + " mange " + food.getName() + " (faim : " + getHungerMeter() + ").");
+        SimulationLog.detail(getName() + " mange " + food.getName() + " (faim : " + getHungerMeter() + ").");
         return true;
     }
 
@@ -198,7 +197,7 @@ public abstract class SimulatorCharacter {
      */
     public boolean sleep() {
         if (getTirednessMeter() == 0 ) {
-            System.out.println(getName() + " s'endort...");
+            SimulationLog.detail(getName() + " s'endort...");
             return true;
         }
         else {
@@ -212,11 +211,11 @@ public abstract class SimulatorCharacter {
      */
     public boolean doActivity() {
         if (!sleep() && !eat(new Food(choose(foodTypes)))) {
-            System.out.println(getName() + " pars faire son activité...");
+            SimulationLog.detail(getName() + " pars faire son activité...");
             return true;
         }
         else {
-            System.out.println(getName() + " est en train de dormir ou de manger.");
+            SimulationLog.detail(getName() + " est en train de dormir ou de manger.");
             return false;
         }
     }
@@ -228,11 +227,11 @@ public abstract class SimulatorCharacter {
      */
     public int changeMagic(int magic) {
         if (doActivity()) {
-            System.out.println(getName() + " s'amuse et gagne de la magie de Noel");
+            SimulationLog.detail(getName() + " s'amuse et gagne de la magie de Noel");
             magic += 10;
         }
         else {
-            System.out.println(getName() + " ne fait rien, sa magie descend.");
+            SimulationLog.detail(getName() + " ne fait rien, sa magie descend.");
             magic -= 10;
         }
         return magic;
@@ -277,7 +276,22 @@ public abstract class SimulatorCharacter {
 
         String nom = destination.getClass().getSimpleName();
         if (!(this instanceof Werewolf)) {
-            System.out.println(getName() + " s'est deplace dans : " + nom);
+            SimulationLog.event(getName() + " s'est deplace dans : " + nom);
+
+            if (destination instanceof Playground) {
+                SimulationLog.detail(getName() + " va jouer dans le terrain de jeu !");
+                ((Playground) destination).doActivity();
+            } else if (destination instanceof Shop) {
+                SimulationLog.detail(getName() + " va faire du shopping !");
+                ((Shop) destination).doActivity();
+            } else if (destination instanceof School) {
+                SimulationLog.detail(getName() + " va a l'ecole !");
+                ((School) destination).doActivity();
+            } else if (destination instanceof Office) {
+                SimulationLog.detail(getName() + " va travailler !");
+                ((Office) destination).workEveryone();
+            }
+
         }
         startingBuilding.removeCharacter(this);
     }
@@ -291,7 +305,7 @@ public abstract class SimulatorCharacter {
         } else {
             setHungerMeter(Math.max(0, getHungerMeter() - rd(40)));
             if (getHungerMeter() <= 10) {
-                System.out.println(getName() + " est affamé, " + (getGender() == Gender.M ? "il" : "elle") + " court vers la nourriture !");
+                SimulationLog.event(getName() + " est affamé et cherche la confiserie.");
                 if (confectionery != null && getCurrentBuilding() != confectionery && confectionery.canAccept(this)) {
                     this.move(confectionery);
                 }
@@ -318,7 +332,7 @@ public abstract class SimulatorCharacter {
             }
             Food taken = stockRoom.takeFood(type);
             if (taken == null) {
-                System.out.println("Plus de " + type.getName() + " en stock !");
+                SimulationLog.detail("Plus de " + type.getName() + " en stock !");
                 break;
             }
             if (!eat(taken)) {
@@ -338,11 +352,10 @@ public abstract class SimulatorCharacter {
         if (turn % TURN_BEFORE_GETTING_TIRED != 0) {
             return;
         } else {
-            setTirednessMeter(Math.max(0, getTirednessMeter() - rd(20)));
-
+            setTirednessMeter(Math.max(0, getTirednessMeter() - rd(20)));;
             if (getTirednessMeter() == 0) {
-                System.out.println(getName() + " est epuise, " + (getGender() == Gender.M ? "il" : "elle") + " va dormir !");
-
+                SimulationLog.event(getName() + " est épuisé et va dormir.");
+                setMagic(Math.max(0, getMagic() - 20));
                 if (getGender() == Gender.M) {
                     this.move(maleCabin);
                 } else if (getGender() == Gender.F) {

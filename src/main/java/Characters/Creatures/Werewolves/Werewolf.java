@@ -1,5 +1,8 @@
 package Characters.Creatures.Werewolves;
 import Characters.Creatures.Creature;
+import Utils.SimulationLog;
+
+import static Utils.Generate.rd;
 
 /**
  * Représente un lycanthrope.
@@ -127,7 +130,7 @@ public class Werewolf extends Creature {
      */
     public void howl(Howl.HowlType type) {
         Howl howl = new Howl(this, type);
-        System.out.println(this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
+        SimulationLog.detail(this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
 
         if (this.colony != null) {
             this.colony.broadcastHowl(howl);
@@ -136,7 +139,7 @@ public class Werewolf extends Creature {
 
     private void respond(Howl.HowlType type) {
         Howl response = new Howl(this, type, true);
-        System.out.println(this.getName() + " répond : AOUUUUU ! (" + type + ") ");
+        SimulationLog.detail(this.getName() + " répond : AOUUUUU ! (" + type + ") ");
 
         if (this.colony != null) {
             this.colony.broadcastHowl(response);
@@ -189,22 +192,22 @@ public class Werewolf extends Creature {
 
         // Impossible de dominer la femelle alpha
         if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {
-            System.out.println("Impossible : c'est la femelle alpha !");
+            SimulationLog.detail("Impossible : c'est la femelle alpha !");
             return false;
-        
+
         // Impossible quand l'adversaire est trop fort
         } else if (other.getRank() != Rank.OMEGA && impetuosityFactor * strength <= other.getStrength()) {
-            System.out.println("Impossible : l'adversaire semble trop fort...");
+            SimulationLog.detail("Impossible : l'adversaire semble trop fort...");
             this.dominationFactor -= 1;
             if (this.pack != null) { // Lance aggression
                 Howl aggression = new Howl(other, Howl.HowlType.AGGRESSIVE);
-                System.out.println(other.getName() + " devient agressif envers " + this.getName());
+                SimulationLog.detail(other.getName() + " devient agressif envers " + this.getName());
             }
             return false;
 
         // Domination réussie
         } else if (other.getRank() == Rank.OMEGA || other.getLevel() < this.getLevel()) {
-            System.out.println("Domination");
+            SimulationLog.detail("Domination");
             this.dominationFactor++;
             other.dominationFactor--;
 
@@ -217,14 +220,13 @@ public class Werewolf extends Creature {
                 this.pack.setAlpha(this);
                 return true;
             }
-
             if (this.getRank().ordinal() > other.getRank().ordinal()) {
                 Rank tmp = this.getRank();
                 this.setRank(other.getRank());
                 other.setRank(tmp);
-                System.out.println("Rang echange : " + this.getRank());
+                SimulationLog.detail("Rang échangé : " + this.getRank());
                 calculateLevel();
-                System.out.println("level : " + this.getLevel());
+                SimulationLog.detail("Niveau : " + this.getLevel());
                 return true;
             }
         }
@@ -235,24 +237,114 @@ public class Werewolf extends Creature {
      * Rend un lycanthrope solitaire
      */
     public void loneWolf() {
-        this.pack.removeMember(this);
-        this.pack.getColony().addLoneWerewolf(this);
-        this.colony = this.pack.getColony();
+        if (this.pack != null) {
+            this.pack.removeMember(this);
+        }
+        if (this.pack != null && this.pack.getColony() != null) {
+            this.pack.getColony().addLoneWerewolf(this);
+            this.colony = this.pack.getColony();
+        }
         this.pack = null;
         this.rank = null;
-        System.out.println(this.getName() + " est maintenant un lycanthrope solitaire.");
+        SimulationLog.event(this.getName() + " est maintenant un lycanthrope solitaire.");
     }
 
     /**
      * Transforme le lycanthrope en humain ou vice versa
      */
-    public void transform() {
-        // TODO : Transformer reellement le lycanthrope en humain et vice versa
-        if (this.getRace().equals("Werewolf")) {
+    public boolean transform() {
+        boolean isWerewolf = this.getRace().equals("Werewolf");
+
+        if (isWerewolf) {
             this.setRace("Human");
-        } else {
+            int leaveChance = Math.max(10, Math.min(90, this.level * 5));
+
+            if (rd(100) < leaveChance) {
+                leavePackAndEnclosure();
+                SimulationLog.event(this.getName()
+                        + " quitte définitivement sa meute et son enclos.");
+                return true;
+            }
+        }
+
+        if (!isWerewolf) {
             this.setRace("Werewolf");
         }
-        System.out.println(this.getName() + " se transforme en " + this.getRace() + "!");
+
+        SimulationLog.event(this.getName() + " se transforme en " + this.getRace() + "!");
+        return false;
+    }
+
+    public boolean transform(boolean forceLeave) {
+        if (!this.getRace().equals("Werewolf")) {
+            this.setRace("Werewolf");
+            return false;
+        }
+
+        this.setRace("Human");
+        if (forceLeave) {
+            leavePackAndEnclosure();
+            SimulationLog.event(this.getName() + " quitte définitivement sa meute et son enclos.");
+            return true;
+        }
+        return false;
+    }
+
+    private void leavePackAndEnclosure() {
+        if (this.pack != null) {
+            if (this.pack.getCouple().getMale() == this) {
+                replaceDepartedAlphaMale();
+            } else if (this.pack.getCouple().getFemale() == this) {
+                replaceDepartedAlphaFemale();
+            } else {
+                this.pack.removeMember(this);
+            }
+        }
+
+        if (this.colony != null) {
+            this.colony.removeWerewolf(this);
+        }
+
+        if (this.getCurrentBuilding() != null) {
+            this.getCurrentBuilding().removeCharacter(this);
+        }
+
+        this.pack = null;
+        this.colony = null;
+        this.rank = null;
+    }
+
+    private void replaceDepartedAlphaMale() {
+        Werewolf replacement = null;
+        for (Werewolf member : this.pack.getMembers()) {
+            if (member != this && member.getGender() == Gender.M
+                    && member.getAgeCat() == AgeCat.ADULT && (replacement == null || member.getStrength() > replacement.getStrength())) {
+                replacement = member;
+            }
+        }
+
+        this.pack.removeMember(this);
+        if (replacement != null) {
+            this.pack.removeMember(replacement);
+            replacement.setRank(Rank.ALPHA);
+            this.pack.getCouple().setMale(replacement);
+        }
+    }
+
+    private void replaceDepartedAlphaFemale() {
+        Werewolf replacement = null;
+        for (Werewolf member : this.pack.getMembers()) {
+            if (member != this && member.getGender() == Gender.F
+                    && member.getAgeCat() == AgeCat.ADULT && (replacement == null || member.getLevel() > replacement.getLevel())) {
+                replacement = member;
+            }
+        }
+
+        this.pack.removeMember(this);
+        if (replacement != null) {
+            this.pack.removeMember(replacement);
+            replacement.setRank(Rank.ALPHA);
+            this.pack.getCouple().setFemale(replacement);
+        }
     }
 }

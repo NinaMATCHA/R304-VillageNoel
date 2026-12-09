@@ -204,4 +204,27 @@ public class WerewolfTest {
 
         assertEquals(Rank.OMEGA, weakAdult.getRank());
     }
+
+    @Test
+    void transformForceLeLycanthropeAQuitterMeuteEtEnclos() {
+        Werewolf member = pack.getMembers().get(0);
+
+        boolean left = member.transform(true);
+
+        assertTrue(left);
+        assertEquals("Human", member.getRace());
+        assertNull(member.getPack());
+        assertFalse(pack.getMembers().contains(member));
+    }
+
+    @Test
+    void transformSansDepartChangeSeulementLaRace() {
+        Werewolf member = pack.getMembers().get(0);
+
+        boolean left = member.transform(false);
+
+        assertFalse(left);
+        assertEquals("Human", member.getRace());
+        assertSame(pack, member.getPack());
+    }
 }
