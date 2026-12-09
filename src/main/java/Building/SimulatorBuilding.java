@@ -127,7 +127,7 @@ public abstract class SimulatorBuilding {
                     .append(" | faim : ")
                     .append(c.getHungerMeter())
                     .append(" | Fatigué : ")
-                    .append(c.isTirednessMeter() ? "Oui" : "Non")
+                    .append(c.isTirednessMeter() == 0 ? "Oui" : "Non")
                     .append("\n");
         }
         return result.toString();

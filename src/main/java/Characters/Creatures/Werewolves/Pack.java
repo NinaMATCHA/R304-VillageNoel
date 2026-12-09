@@ -61,8 +61,8 @@ public class Pack {
                         "Louveteau " + (i + 1),
                         rd(2) == 0 ? Gender.M : Gender.F,
                         0,
-                        0,
-                        false,
+                        50,
+                        100,
                         0,
                         AgeCat.YOUNG,
                         rd(5) + 1,
@@ -110,7 +110,6 @@ public class Pack {
      * Met à jour le couple alpha de la meute et dechronne l'ancien couple alpha
      * 
      * @param male   Le lycanthrope mâle du couple alpha
-     * @param female Le lycanthrope femelle du couple alpha
      */
     public void setAlpha(Werewolf male) {
         Werewolf alphaDechu = this.couple.getMale();

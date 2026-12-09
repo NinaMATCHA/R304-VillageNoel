@@ -22,7 +22,7 @@ public class WerewolfTest {
 
     private static Werewolf createWerewolf(String name, Gender gender,
                                            AgeCat ageCat, Rank rank) {
-        return new Werewolf(name, gender, 5, 0, false, 50, ageCat, 10, 0, rank, 1, null);
+        return new Werewolf(name, gender, 5, 0, 100, 50, ageCat, 10, 0, rank, 1, null);
     }
 
     @BeforeEach

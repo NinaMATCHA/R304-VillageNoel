@@ -13,10 +13,19 @@ public class SantaClaus {
     }
 
     public void askCleanService(SimulatorBuilding building) {
-        if (building.getCleanliness() == Cleanliness.MAUVAIS) {
-            System.out.println("Il faut nettoyer le bâtiment " + building.getClass().getSimpleName() + " !");
+        String buildingName = building.getClass().getSimpleName();
+        if (building.getCleanliness() != Cleanliness.MAUVAIS) {
+            System.out.println("L'entretien de " + buildingName + " n'est pas nécessaire : le bâtiment est "
+                    + building.getCleanliness().name().toLowerCase() + ".");
             return;
         }
+        if (!building.canBeCleanUp()) {
+            System.out.println("L'entretien de " + buildingName + " est impossible : le bâtiment doit être vide.");
+            return;
+        }
+
+        System.out.println("Le Père Noël demande à l'équipe d'entretien de nettoyer " + buildingName + ".");
+        building.cleanUp();
     }
 
     public void moveCharacter(SimulatorCharacter character, SimulatorBuilding startBuilding, SimulatorBuilding destination) throws InvalidActionException {

@@ -22,7 +22,7 @@ public class BuildingTest {
                 SimulatorCharacter.Gender.F,
                 21,
                 0,
-                false,
+                100,
                 9999
         );
 
@@ -46,7 +46,7 @@ public class BuildingTest {
                 SimulatorCharacter.Gender.M,
                 19,
                 0,
-                false,
+                100,
                 0
         );
 
@@ -110,7 +110,7 @@ public class BuildingTest {
                 SimulatorCharacter.Gender.M,
                 19,
                 0,
-                false,
+                100,
                 20
         );
 
@@ -139,7 +139,7 @@ public class BuildingTest {
                 SimulatorCharacter.Gender.M,
                 20,
                 0,
-                false,
+                100,
                 20
         );
 

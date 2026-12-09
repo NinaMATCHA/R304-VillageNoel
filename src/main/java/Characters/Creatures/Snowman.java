@@ -7,7 +7,7 @@ public class Snowman extends Creature {
     private int turnsIndoors;
     private boolean alive;
 
-    public Snowman(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter, int magic, int turnsIndoors, boolean alive) {
+    public Snowman(String name, Gender gender, int age, int hungerMeter, int tirednessMeter, int magic, int turnsIndoors, boolean alive) {
         super(name, gender, age, hungerMeter, tirednessMeter, magic);
         super.setRace("BonhommeDeNeige");
         this.turnsIndoors = 0;

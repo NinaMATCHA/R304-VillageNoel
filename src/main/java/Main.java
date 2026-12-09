@@ -5,7 +5,9 @@ import Building.Enclosure;
 import Building.Cabins.FemaleCabin;
 import Building.Cabins.MaleCabin;
 import Building.Office;
+import Building.Playground;
 import Building.SantaClausHouse;
+import Building.School;
 import Building.SimulatorBuilding;
 import Building.StockRoom;
 import Building.Workshop;
@@ -78,25 +80,26 @@ public class Main {
 
     private static void placeCharacter(SimulatorBuilding building, SimulatorCharacter character) {
         if (!building.welcomeCharacter(character)) {
-            System.out.println(" /!\\ " + character.getName() + " N'a pas pus rentrer dans " + building.getClass().getName());
+            String nom = building.getClass().getSimpleName();
+            System.out.println(" /!\\ " + character.getName() + " N'a pas pus rentrer dans " + nom);
         }
     }
 
     public static void main(String[] args) throws InvalidActionException {
 
         // ==== CREATION DES PERSONNAGES (placé dans une liste pour mieux gérer l'aléatoire) ====
-        Lutin lutin = new Lutin("Pipo", Gender.M, 120, 100, false, 10, 0);
-        Lutin lutin2 = new Lutin("Lou", Gender.F, 88, 100, false, 10, 0);
-        Lutin lutin3 = new Lutin("Alice", Gender.F, 59, 100, false, 10, 0);
-        Elf elf = new Elf("Elvina", Gender.F, 200, 100, false, 20);
-        Elf elf2 = new Elf("Ylis", Gender.F, 144, 100, false, 20);
-        Elf elf3 = new Elf("Marx", Gender.M, 187, 100, false, 20);
-        ChildVisitor child = new ChildVisitor("Lea", Gender.F, 8, 100, false, 40);
-        ChildVisitor child2 = new ChildVisitor("Leo", Gender.M, 7, 100, false, 40);
-        Reindeer reindeer = new Reindeer("Rudolph", Gender.M, 6, 100, false, 60);
-        Reindeer reindeer2 = new Reindeer("Comet", Gender.F, 5, 100, false, 55);
-        Snowman snowman = new Snowman("Olaf", Gender.M, 2, 100, false, 35, 0, true);
-        Snowman snowman1 = new Snowman("Lope", Gender.M, 1, 100, false, 35, 0, true);
+        Lutin lutin = new Lutin("Pipo", Gender.M, 120, 40, 74, 10, 0);
+        Lutin lutin2 = new Lutin("Lou", Gender.F, 88, 55, 60, 10, 0);
+        Lutin lutin3 = new Lutin("Alice", Gender.F, 59, 16, 45, 10, 0);
+        Elf elf = new Elf("Elvina", Gender.F, 200, 80, 80, 20);
+        Elf elf2 = new Elf("Ylis", Gender.F, 144, 70, 70, 20);
+        Elf elf3 = new Elf("Marx", Gender.M, 187, 85, 85, 20);
+        ChildVisitor child = new ChildVisitor("Lea", Gender.F, 8, 24, 55, 40);
+        ChildVisitor child2 = new ChildVisitor("Leo", Gender.M, 7, 19, 40, 40);
+        Reindeer reindeer = new Reindeer("Rudolph", Gender.M, 6, 100, 65, 60);
+        Reindeer reindeer2 = new Reindeer("Comet", Gender.F, 5, 100, 67, 55);
+        Snowman snowman = new Snowman("Olaf", Gender.M, 2, 70, 89, 35, 0, true);
+        Snowman snowman1 = new Snowman("Lope", Gender.M, 1, 55, 100, 35, 0, true);
 
         ArrayList<SimulatorCharacter> characters = new ArrayList<SimulatorCharacter>(List.of(
             lutin, lutin2, lutin3, elf, elf2, elf3, child, child2, reindeer, reindeer2, snowman, snowman1
@@ -105,11 +108,11 @@ public class Main {
         // === CREATION D'UNE COLONIE DE LOUPS-GAROUS ====
         Colony colony = new Colony("Colonie de la forêt", new ArrayList<>(List.of(
                 new Pack(new AlphaCouple(
-                    new Werewolf("Alpha Male", Gender.M, 5, 0, false, 50, AgeCat.ADULT, 10, 0, Rank.ALPHA, 1, null),
-                    new Werewolf("Alpha Female", Gender.F, 4, 0, false, 45, AgeCat.ADULT, 9, 0, Rank.ALPHA, 1, null)),
+                    new Werewolf("Alpha Male", Gender.M, 5, 95, 50, 50, AgeCat.ADULT, 10, 0, Rank.ALPHA, 1, null),
+                    new Werewolf("Alpha Female", Gender.F, 4, 80,30, 45, AgeCat.ADULT, 9, 0, Rank.ALPHA, 1, null)),
                 new ArrayList<>(List.of(
-                    new Werewolf("Beta Male", Gender.M, 3, 0, false, 40, AgeCat.ADULT, 8, 0, Rank.BETA, 1, null),
-                    new Werewolf("Omega Female", Gender.F, 2, 0, false, 35, AgeCat.YOUNG, 7, 0, Rank.OMEGA, 1, null)))
+                    new Werewolf("Beta Male", Gender.M, 3, 8, 60, 40, AgeCat.ADULT, 8, 0, Rank.BETA, 1, null),
+                    new Werewolf("Omega Female", Gender.F, 2, 25, 10, 35, AgeCat.YOUNG, 7, 0, Rank.OMEGA, 1, null)))
         ))));
 
         // ==== CREATION DES BATIMENTS ====
@@ -122,9 +125,12 @@ public class Main {
         Workshop workshop = new Workshop(100, 4, Cleanliness.CORRECT);
         Office office = new Office(35, 2, Cleanliness.BON);
         StockRoom stock = new StockRoom(25, 0, Cleanliness.BON);
+        School school = new School(60, 6, Cleanliness.CORRECT);
+        Playground playground = new Playground(80, 8, Cleanliness.CORRECT);
 
         ArrayList<SimulatorBuilding> buildings = new ArrayList<>(List.of(
-            house, tower, maleCabin, femaleCabin, enclosure, confectionery, workshop, office, stock
+            house, tower, maleCabin, femaleCabin, enclosure, confectionery, workshop, office, stock,
+            school, playground
         ));
 
 

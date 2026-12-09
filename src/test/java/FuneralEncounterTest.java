@@ -31,8 +31,8 @@ public class FuneralEncounterTest {
 
     @BeforeEach
     void setUp() {
-        lutin1 = new Lutin("Pipo", Gender.M, 120, 100, true, 80, 0);
-        lutin2 = new Lutin("Lulu", Gender.M, 110, 100, false, 50, 0);
+        lutin1 = new Lutin("Pipo", Gender.M, 120, 100, 100, 80, 0);
+        lutin2 = new Lutin("Lulu", Gender.M, 110, 100, 100, 50, 0);
         cabin = new MaleCabin(60.0, 6, Cleanliness.BON);
         village = new SantaClaussVillage(
                 null,
@@ -41,9 +41,9 @@ public class FuneralEncounterTest {
                 50,
                 new ArrayList<SimulatorBuilding>() {{ add(cabin); }},
                 new Colony("Colonie de la forêt", new ArrayList<Pack>() {{ add(new Pack( new AlphaCouple(
-                        new Werewolf("Fenrir", Gender.M, 200, 100, false, 50,
+                        new Werewolf("Fenrir", Gender.M, 200, 100, 100, 50,
                                 AgeCat.ADULT, 20, 5, Rank.BETA, 2, null),
-                        new Werewolf("Skoll", Gender.F, 180, 100, false, 50,
+                        new Werewolf("Skoll", Gender.F, 180, 100, 100, 50,
                                 AgeCat.YOUNG, 15, 2, Rank.GAMMA, 2, null)
                 ),new ArrayList<Werewolf>())); }}
         ));
@@ -55,9 +55,7 @@ public class FuneralEncounterTest {
         cabin.welcomeCharacter(lutin2);
         assertEquals(2, cabin.getCurrentCapacity(), "Les deux lutins sont entrés.");
 
-        for (int turn = 8; turn <= 800 && cabin.contains(lutin1); turn += 8) {
-            village.funeralEncounter(turn);
-        }
+        village.funeralEncounter(8);
 
         assertEquals(1, cabin.getCurrentCapacity(), "La victime doit être retirée du bâtiment.");
         assertEquals(1, village.countPeople(), "La victime doit être retirée du village.");
@@ -66,7 +64,7 @@ public class FuneralEncounterTest {
 
     @Test
     void testMagieTemoinPlafonneeAZero() {
-        Lutin fragileWitness = new Lutin("Tim", Gender.M, 90, 100, false, 15, 0);
+        Lutin fragileWitness = new Lutin("Tim", Gender.M, 90, 100, 100, 15, 0);
         cabin.welcomeCharacter(lutin1);
         cabin.welcomeCharacter(fragileWitness);
 

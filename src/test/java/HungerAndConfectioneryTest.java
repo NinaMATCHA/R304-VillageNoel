@@ -34,7 +34,7 @@ public class HungerAndConfectioneryTest {
 
         // Création d'un lutin avec 100 de faim au départ
         ArrayList<SimulatorCharacter> characters = new ArrayList<>();
-        lutin = new Lutin("Pipo", Gender.M, 120, 100, false, 10, 0);
+        lutin = new Lutin("Pipo", Gender.M, 120, 100, 100, 10, 0);
         characters.add(lutin);
         maleCabin.welcomeCharacter(lutin);
 
@@ -77,7 +77,7 @@ public class HungerAndConfectioneryTest {
     @Test
     void testCharacterNeSeDeplacePasSiConfectioneryPleine() {
         Confectionery smallConfectionery = new Confectionery(20, 1, Cleanliness.BON);
-        Lutin blocker = new Lutin("Lou", Gender.F, 88, 100, false, 10, 0);
+        Lutin blocker = new Lutin("Lou", Gender.F, 88, 100, 100, 10, 0);
         smallConfectionery.welcomeCharacter(blocker);
 
         lutin.setHungerMeter(15);
@@ -111,7 +111,7 @@ public class HungerAndConfectioneryTest {
     void testEatRefuseQuandEndormiDansConfectionery() {
         lutin.move(confectionery);
         lutin.setHungerMeter(40);
-        lutin.setTirednessMeter(true);
+        lutin.setTirednessMeter(0);
 
         boolean ate = lutin.eat(new Food(FoodType.BISCUIT));
 

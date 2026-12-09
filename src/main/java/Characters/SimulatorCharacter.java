@@ -1,5 +1,6 @@
 package Characters;
 
+import Building.Cabins.Cabin;
 import Building.Confectionery;
 import Building.SimulatorBuilding;
 import Building.StockRoom;
@@ -15,6 +16,8 @@ import Food.FoodType;
  */
 public abstract class SimulatorCharacter {
 
+    private static final int TURN_BEFORE_GETTING_TIRED = 2;
+
     // --- ENUM ---
     public enum Gender {
         M,
@@ -27,12 +30,13 @@ public abstract class SimulatorCharacter {
     private String race;
     private int age;
     private int hungerMeter = 100;
-    private boolean tirednessMeter;
+    private int tirednessMeter = 100;
     private int magic;
 
     private SimulatorBuilding currentBuilding;
 
     private static final int TURN_BEFORE_LOSING_FOOD = 2;
+    private static final int TURN_BEFORE_GAINING_TIREDNESS = 2;
 
     // --- CONSTRUCTEURS ---
     public SimulatorCharacter() {
@@ -40,11 +44,10 @@ public abstract class SimulatorCharacter {
         this.gender = null;
         this.race = "";
         this.age = 0;
-        this.tirednessMeter = false;
         this.magic = 0;
     }
 
-    public SimulatorCharacter(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+    public SimulatorCharacter(String name, Gender gender, int age, int hungerMeter, int tirednessMeter, int magic) {
         this.name = name;
         this.gender = gender;
         this.race = "";
@@ -95,11 +98,11 @@ public abstract class SimulatorCharacter {
         this.hungerMeter = hungerMeter;
     }
 
-    public boolean isTirednessMeter() {
+    public int isTirednessMeter() {
         return tirednessMeter;
     }
 
-    public void setTirednessMeter(boolean tirednessMeter) {
+    public void setTirednessMeter(int tirednessMeter) {
         this.tirednessMeter = tirednessMeter;
     }
 
@@ -140,7 +143,7 @@ public abstract class SimulatorCharacter {
             return false;
         }
         if (!(getCurrentBuilding() instanceof Confectionery)) {
-            System.out.println(getName() + " n'est pas dans le magasin de bonbon pour s'alimenter.");
+            System.out.println(getName() + " ne peut pas manger car il n'est pas dans une confiserie.");
             return false;
         }
         if (food == null) {
@@ -177,7 +180,7 @@ public abstract class SimulatorCharacter {
      * @return false ou true selon les cas
      */
     public boolean sleep() {
-        if (isTirednessMeter()) {
+        if (isTirednessMeter() == 0 ) {
             System.out.println(getName() + " s'endort...");
             return true;
         }
@@ -231,7 +234,7 @@ public abstract class SimulatorCharacter {
             return;
         }
 
-        if (isTirednessMeter()) {
+        if (isTirednessMeter() == 0) {
             return;
         }
 
@@ -240,7 +243,8 @@ public abstract class SimulatorCharacter {
             return;
         }
 
-        System.out.println(getName() + " s'est deplace dans : " + destination.getClass().getName());
+        String nom = destination.getClass().getSimpleName();
+        System.out.println(getName() + " s'est deplace dans : " + nom);
         startingBuilding.removeCharacter(this);
     }
 
@@ -253,7 +257,7 @@ public abstract class SimulatorCharacter {
         } else {
             setHungerMeter(Math.max(0, getHungerMeter() - 8));
             if (getHungerMeter() <= 10) {
-                System.out.println(getName() + " est affamé, il court vers la nourriture !");
+                System.out.println(getName() + " est affamé, " + (getGender() == Gender.M ? "il" : "elle") + " court vers la nourriture !");
                 if (confectionery != null && getCurrentBuilding() != confectionery && confectionery.canAccept(this)) {
                     this.move(confectionery);
                 }
@@ -292,4 +296,26 @@ public abstract class SimulatorCharacter {
         }
         return eatenCount > 0;
     }
+
+    /**
+     * Méthode qui fait augmenter le sommeil tout les deux tours
+     */
+    public void gettingTiredEveryTwoTurns(int turn, Cabin maleCabin, Cabin femaleCabin) {
+        if (turn % TURN_BEFORE_GETTING_TIRED != 0) {
+            return;
+        } else {
+            setTirednessMeter(Math.max(0, isTirednessMeter() - 6));
+
+            if (isTirednessMeter() == 0) {
+                System.out.println(getName() + " est epuise, " + (getGender() == Gender.M ? "il" : "elle") + " va dormir !");
+
+                if (getGender() == Gender.M) {
+                    this.move(maleCabin);
+                } else if (getGender() == Gender.F) {
+                    this.move(femaleCabin);
+                }
+            }
+        }
+    }
+
 }
