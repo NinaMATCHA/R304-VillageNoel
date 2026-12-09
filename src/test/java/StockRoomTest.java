@@ -31,7 +31,7 @@ public class StockRoomTest {
         confectionery = new Confectionery(50.0, 5, Cleanliness.BON);
         maleCabin = new MaleCabin(40.0, 5, Cleanliness.CORRECT);
 
-        lutin = new Lutin("Pipo", Gender.M, 120, 100, false, 10, 0);
+        lutin = new Lutin("Pipo", Gender.M, 120, 100, 100, 10, 0);
         maleCabin.welcomeCharacter(lutin);
     }
 

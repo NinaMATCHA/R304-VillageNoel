@@ -12,11 +12,11 @@ public class Playground extends SimulatorBuilding {
     /**
      * Méthode qui verifie si le personnage peut etre accepte dans le batiment
      * @param character
-     * @return false
+     * @return true
      */
     @Override
     public boolean canAccept(SimulatorCharacter character) {
-        return false;
+        return character != null;
     }
 
     @Override

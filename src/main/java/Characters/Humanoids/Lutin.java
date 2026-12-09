@@ -14,7 +14,7 @@ public class Lutin extends Humanoid implements Worker, Entertainable {
     private static final int TRANSFORMATION_CHANCE = 10;
     private static final int PRANK_DURATION = 3;
 
-    public Lutin(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter, int magic, int prankTurnsLeft) {
+    public Lutin(String name, Gender gender, int age, int hungerMeter, int tirednessMeter, int magic, int prankTurnsLeft) {
         super(name, gender, age, hungerMeter, tirednessMeter, magic);
         super.setRace("Lutin");
         this.prankTurnsLeft = 0;

@@ -15,7 +15,7 @@ public class SnowManTest {
                 SimulatorCharacter.Gender.M,
                 2,
                 0,
-                false,
+                100,
                 35,
                 0,
                 true

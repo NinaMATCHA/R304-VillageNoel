@@ -1,5 +1,8 @@
 import Building.Cleanliness;
+import Building.Confectionery;
 import Building.Enclosure;
+import Building.Playground;
+import Building.School;
 import Characters.Creatures.Reindeer;
 import Characters.Humanoids.Elf;
 import Characters.SimulatorCharacter;
@@ -16,7 +19,7 @@ public class EnclosureTest {
                 SimulatorCharacter.Gender.F,
                 8,
                 0,
-                false,
+                100,
                 40
         );
 
@@ -44,7 +47,7 @@ public class EnclosureTest {
                 SimulatorCharacter.Gender.M,
                 104,
                 0,
-                false,
+                100,
                 25
         );
 
@@ -60,5 +63,27 @@ public class EnclosureTest {
 
         // L'enclos a comme capacité 0
         assertEquals(0, enclosure.getCurrentCapacity());
+    }
+
+    @Test
+    void unRennePeutSeDeplacerVersEcoleConfiserieEtAireDeJeux() {
+        Reindeer renne = new Reindeer("Rudolf", SimulatorCharacter.Gender.M, 8, 100, 100, 40);
+        Enclosure enclosure = new Enclosure(25, 2, Cleanliness.CORRECT, true);
+        School school = new School(60, 4, Cleanliness.CORRECT);
+        Confectionery confectionery = new Confectionery(50, 4, Cleanliness.BON);
+        Playground playground = new Playground(80, 4, Cleanliness.CORRECT);
+        enclosure.welcomeCharacter(renne);
+
+        renne.move(school);
+        assertTrue(school.contains(renne));
+        assertFalse(enclosure.contains(renne));
+
+        renne.move(confectionery);
+        assertTrue(confectionery.contains(renne));
+        assertFalse(school.contains(renne));
+
+        renne.move(playground);
+        assertTrue(playground.contains(renne));
+        assertFalse(confectionery.contains(renne));
     }
 }

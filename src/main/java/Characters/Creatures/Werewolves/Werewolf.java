@@ -33,7 +33,7 @@ public class Werewolf extends Creature {
      * @param impetuosityFactor
      * @param pack
      */
-    public Werewolf(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter,
+    public Werewolf(String name, Gender gender, int age, int hungerMeter, int tirednessMeter,
         int magic, AgeCat ageCat, int strength, int dominationFactor, Rank rank, double impetuosityFactor, Pack pack) {
         super(name, gender, age, hungerMeter, tirednessMeter, magic);
         super.setRace("Werewolf");

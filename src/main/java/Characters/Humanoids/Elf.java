@@ -4,7 +4,7 @@ import Abilities.Worker;
 
 public class Elf extends Humanoid implements Worker {
 
-    public Elf(String name, Gender gender, int age, int hungerMeter, boolean tirednessMeter, int magic) {
+    public Elf(String name, Gender gender, int age, int hungerMeter, int tirednessMeter, int magic) {
         super(name, gender, age, hungerMeter, tirednessMeter, magic);
         super.setRace("Elf");
     }

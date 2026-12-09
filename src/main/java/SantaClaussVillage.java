@@ -132,13 +132,20 @@ public class SantaClaussVillage {
             return;
         }
 
-        for (SimulatorCharacter character : getCharacters()) {
-            SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
-            if (destination.canAccept(character)) {
-                character.move(destination);
+        for (SimulatorCharacter character : everyone) {
+            List<SimulatorBuilding> destinations = new ArrayList<>();
+            for (SimulatorBuilding building : currentBuildings) {
+                if (building != character.getCurrentBuilding()
+                        && building.getCurrentCapacity() < building.getMaxCapacity()
+                        && building.canAccept(character)) {
+                    destinations.add(building);
+                }
             }
-        }
 
+            if (!destinations.isEmpty()) {
+                SimulatorBuilding destination = destinations.get(rd(destinations.size()));
+                character.move(destination);
+        }
         for (Pack pack : colony.getPacks()) {
             SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
             if (destination.canAccept(pack.getCouple().getMale())) {
@@ -155,16 +162,8 @@ public class SantaClaussVillage {
                 break;
             }
         }
-
-        List<SimulatorCharacter> everyone = new ArrayList<>();
-        for (SimulatorBuilding building : getCurrentBuildings()) {
-            ArrayList<SimulatorCharacter>charactersPresent = building.getPresentCharacters();
-            for (int i = 0; i < building.getCurrentCapacity(); i++) {
-                everyone.add(charactersPresent.get(i));
-            }
-        }
-
-        for (SimulatorCharacter character : everyone) {
+       
+        for (SimulatorCharacter character : characters) {
             character.losingFoodEveryTwoTurn(turn, confectionery);
         }
     }
