@@ -66,7 +66,7 @@ public class Main {
             i++;
         }
         village.buildingCleanlinessDecrease();
-        
+        village.updatePranks();
     }
 
     private static void placeCharacter(SimulatorBuilding building, SimulatorCharacter character) {
