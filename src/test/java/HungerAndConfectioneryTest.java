@@ -165,6 +165,28 @@ public class HungerAndConfectioneryTest {
     }
 
     @Test
+    void testDoActivityMangeUnAlimentAleatoire() {
+        lutin.move(confectionery);
+        lutin.setHungerMeter(30);
+        int hungerBefore = lutin.getHungerMeter();
+
+        assertFalse(lutin.doActivity(), "Manger doit empêcher le personnage de faire une autre activité.");
+
+        assertRandomFoodWasEaten(hungerBefore, lutin.getHungerMeter());
+    }
+
+    @Test
+    void testFeedEveryoneFaitMangerUnAlimentAleatoire() {
+        lutin.move(confectionery);
+        lutin.setHungerMeter(30);
+        int hungerBefore = lutin.getHungerMeter();
+
+        confectionery.feedEveryone();
+
+        assertRandomFoodWasEaten(hungerBefore, lutin.getHungerMeter());
+    }
+
+    @Test
     void testFeedLePersonnageApresQuilSoitPartis() {
         // Une faible faim garantit le déplacement quelle que soit la perte aléatoire.
         lutin.setHungerMeter(1);
@@ -186,5 +208,14 @@ public class HungerAndConfectioneryTest {
         assertFalse(ateOutside, "Une fois sorti de la Confectionery, le lutin ne doit plus pouvoir manger.");
         assertEquals(hungerBeforeEating + 10, lutin.getHungerMeter(),
                 "La faim ne doit plus bouger hors de la Confectionery.");
+    }
+
+    private void assertRandomFoodWasEaten(int hungerBefore, int hungerAfter) {
+        int hungerGain = hungerAfter - hungerBefore;
+        assertTrue(
+                java.util.Arrays.stream(FoodType.values())
+                        .anyMatch(foodType -> foodType.getValue() == hungerGain),
+                "La faim doit augmenter selon la valeur d'un des aliments disponibles."
+        );
     }
 }

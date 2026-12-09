@@ -7,6 +7,9 @@ import Food.Food;
 import Food.FoodType;
 import java.util.ArrayList;
 
+import static Characters.SimulatorCharacter.foodTypes;
+import static Utils.Generate.choose;
+
 public class Confectionery extends SimulatorBuilding {
 
     public Confectionery(double area, int maxCapacity, Cleanliness cleanliness) {
@@ -32,7 +35,7 @@ public class Confectionery extends SimulatorBuilding {
         for (int i = 0; i < getCurrentCapacity(); i++) {
             SimulatorCharacter c = present.get(i);
             if (c.getHungerMeter() > 0) {
-                c.eat(new Food(FoodType.BISCUIT));
+                c.eat(new Food(choose(foodTypes)));
             }
         }
     }

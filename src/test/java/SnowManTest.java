@@ -9,6 +9,23 @@ import static org.junit.jupiter.api.Assertions.*;
 public class SnowManTest {
 
     @Test
+    void killSnowman_neFondPasQuandIlNestDansAucunBatiment() {
+        Snowman Olaf = new Snowman(
+                "Olaf",
+                SimulatorCharacter.Gender.M,
+                2,
+                0,
+                100,
+                35,
+                0,
+                true
+        );
+
+        assertFalse(Olaf.killSnowman(null));
+        assertTrue(Olaf.isAlive());
+    }
+
+    @Test
     void killSnowman_ApresTropDeTempsAInterieur() {
         Snowman Olaf = new Snowman(
                 "Olaf",

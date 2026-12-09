@@ -25,7 +25,7 @@ public class Snowman extends Creature {
      * @return true si le bonhomme de neige vient de fondre
      */
     public boolean killSnowman(SimulatorBuilding building) {
-        if (!alive) {
+        if (!alive || building == null) {
             return false;
         }
 

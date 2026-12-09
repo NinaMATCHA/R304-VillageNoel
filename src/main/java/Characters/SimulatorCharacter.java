@@ -8,6 +8,10 @@ import Characters.Creatures.Werewolves.Werewolf;
 import Food.Food;
 import Food.FoodType;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import static Utils.Generate.choose;
 import static Utils.Generate.rd;
 
 /**
@@ -37,6 +41,16 @@ public abstract class SimulatorCharacter {
     private int magic;
 
     private SimulatorBuilding currentBuilding;
+
+    public static final List<FoodType> foodTypes = new ArrayList<>(
+            List.of(
+                    FoodType.BISCUIT,
+                    FoodType.CHOCOLAT_CHAUD,
+                    FoodType.GUIMAUVE,
+                    FoodType.GRUAU_AVOINE,
+                    FoodType.FRIANDISE
+            )
+    );
 
     private static final int TURN_BEFORE_LOSING_FOOD = 2;
     private static final int TURN_BEFORE_GAINING_TIREDNESS = 2;
@@ -197,7 +211,7 @@ public abstract class SimulatorCharacter {
      * @return false ou true selon les cas
      */
     public boolean doActivity() {
-        if (!sleep() && !eat(new Food(FoodType.BISCUIT))) {
+        if (!sleep() && !eat(new Food(choose(foodTypes)))) {
             System.out.println(getName() + " pars faire son activité...");
             return true;
         }
