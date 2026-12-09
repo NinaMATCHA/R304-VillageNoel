@@ -1,6 +1,7 @@
 import Building.SimulatorBuilding;
 import Characters.Creatures.*;
 import Characters.Creatures.Werewolves.*;
+import Characters.Humanoids.ChildVisitor;
 import Characters.Humanoids.Elf;
 import Characters.Humanoids.Humanoid;
 import Characters.Humanoids.Lutin;
@@ -220,11 +221,22 @@ public class SantaClaussVillage {
         }
     }
 
+    /**
+     * Méthode qui met à jour les farces des lutins
+     */
     public void updatePranks() {
         for (SimulatorCharacter character : characters) {
             if (character instanceof Lutin lutin) {
                 lutin.updateTransformation();
                 lutin.doPrank(lutin.getCurrentBuilding());
+            }
+        }
+    }
+
+    public void makeCharacterDoNoise() {
+        for (SimulatorCharacter character : characters) {
+            if (rd(100) < 5) {
+                character.doNoise();
             }
         }
     }

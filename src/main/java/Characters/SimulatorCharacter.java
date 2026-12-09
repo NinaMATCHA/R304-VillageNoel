@@ -142,10 +142,9 @@ public abstract class SimulatorCharacter {
 
     /**
      * Méthode qui fait les bruits des créatures
-     * @param race
      */
-    public void doNoise(String race) {
-        System.out.println("Coucou, je suis " + getRace() + ", je m'appelle " + getName() + " et j'ai " + getAge());
+    public void doNoise() {
+        System.out.println("Coucou, je suis " + getRace() + ", je m'appelle " + getName() + " et j'ai " + getAge() + " ans.");
     }
 
     /**
