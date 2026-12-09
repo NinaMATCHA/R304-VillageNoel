@@ -1,8 +1,8 @@
 package Characters.Creatures.Werewolves;
 
-import static Utils.Generate.tryChance;
-import static Utils.Generate.choose;
-import static Utils.Generate.rd;
+import Characters.SimulatorCharacter;
+import Building.SimulatorBuilding;
+import static Utils.Generate.*;
 
 import java.util.ArrayList;
 
@@ -181,6 +181,43 @@ public class Colony {
         for (Pack pack : packs) {
             for (Werewolf member : pack.getMembers()) {
                 member.hearHowl(howl);
+            }
+        }
+    }
+
+    /**
+     * Verifie si deux loups du sexe opposes sont solitaires, au meme endroit sans meute
+     * autour d'eux ce qui cree un nouveau couple et une nouvelle meute
+     */
+    public void checkForNewPack() {
+        ArrayList<Werewolf> loneMales = new ArrayList<>();
+        ArrayList<Werewolf> loneFemales = new ArrayList<>();
+
+        for (Werewolf werewolf : loneWerewolves) {
+            if (werewolf.getGender() == Werewolf.Gender.M) {
+                loneMales.add(werewolf);
+            } else {
+                loneFemales.add(werewolf);
+            }
+        }
+
+        ArrayList<SimulatorBuilding> placesWithPack = new ArrayList<>();
+        for (Pack pack : packs) {
+            if (!placesWithPack.contains(pack.getCouple().getMale().getCurrentBuilding())) {
+                placesWithPack.add(pack.getCouple().getMale().getCurrentBuilding());
+            }
+        }
+
+        for (Werewolf male : loneMales) {
+            for (Werewolf female : loneFemales) {
+                if (male.getCurrentBuilding() == female.getCurrentBuilding() && !placesWithPack.contains(male.getCurrentBuilding())) {
+                    Pack newPack = new Pack(new AlphaCouple(male, female), new ArrayList<>());
+                    this.newPack(newPack);
+                    this.removeLoneWerewolf(male);
+                    this.removeLoneWerewolf(female);
+                    System.out.println("Un nouveau couple de loups-garous a été formé : " + male.getName() + " et " + female.getName());
+                    break;
+                }
             }
         }
     }

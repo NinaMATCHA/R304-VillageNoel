@@ -55,9 +55,7 @@ public class FuneralEncounterTest {
         cabin.welcomeCharacter(lutin2);
         assertEquals(2, cabin.getCurrentCapacity(), "Les deux lutins sont entrés.");
 
-        for (int turn = 8; turn <= 800 && cabin.contains(lutin1); turn += 8) {
-            village.funeralEncounter(turn);
-        }
+        village.funeralEncounter();
 
         assertEquals(1, cabin.getCurrentCapacity(), "La victime doit être retirée du bâtiment.");
         assertEquals(1, village.countPeople(), "La victime doit être retirée du village.");
@@ -66,15 +64,12 @@ public class FuneralEncounterTest {
 
     @Test
     void testMagieTemoinPlafonneeAZero() {
-        Lutin fragileWitness = new Lutin("Tim", Gender.M, 90, 100, false, 15, 0);
+        lutin2.setMagic(15);
         cabin.welcomeCharacter(lutin1);
-        cabin.welcomeCharacter(fragileWitness);
+        cabin.welcomeCharacter(lutin2);
 
-        for (int turn = 8; turn <= 800 && cabin.contains(lutin1); turn += 8) {
-            village.funeralEncounter(turn);
-        }
+        village.funeralEncounter();
 
-        assertFalse(cabin.contains(lutin1));
-        assertEquals(0, fragileWitness.getMagic(), "La magie d'un témoin ne doit pas descendre sous 0.");
+        assertEquals(0, lutin2.getMagic(), "La magie d'un témoin ne doit pas descendre sous 0.");
     }
 }

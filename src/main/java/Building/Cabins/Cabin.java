@@ -4,6 +4,7 @@ import Building.Cleanliness;
 import Building.SimulatorBuilding;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
+import java.util.ArrayList;
 
 public class Cabin extends SimulatorBuilding {
 
@@ -20,9 +21,9 @@ public class Cabin extends SimulatorBuilding {
      * Méthode qui fait faire dormir tout le monde
      */
     public void sleepEveryone() {
-        SimulatorCharacter[] charactersPresent = getPresentCharacters();
+        ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
-            charactersPresent[i].sleep();
+            charactersPresent.get(i).sleep();
         }
     }
 }

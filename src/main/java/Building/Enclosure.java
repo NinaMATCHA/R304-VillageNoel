@@ -5,6 +5,7 @@ package Building;
 
 import Characters.Creatures.Creature;
 import Characters.SimulatorCharacter;
+import java.util.ArrayList;
 
 public class Enclosure extends SimulatorBuilding {
 
@@ -38,7 +39,7 @@ public class Enclosure extends SimulatorBuilding {
             return true;
         }
 
-        return character.getRace().equals(getPresentCharacters()[0].getRace());
+        return character.getRace().equals(getPresentCharacters().get(0).getRace());
     }
 
     @Override
@@ -50,9 +51,9 @@ public class Enclosure extends SimulatorBuilding {
      * Méthode qui fait faire dormir tout le monde dans le bâtiment
      */
     public void sleepEveryone() {
-        SimulatorCharacter[] charactersPresent = getPresentCharacters();
+        ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
-            charactersPresent[i].sleep();
+            charactersPresent.get(i).sleep();
         }
     }
 

@@ -3,6 +3,7 @@ package Characters;
 import Building.Confectionery;
 import Building.SimulatorBuilding;
 import Building.StockRoom;
+import Characters.Creatures.Werewolves.Werewolf;
 import Food.Food;
 import Food.FoodType;
 
@@ -218,7 +219,7 @@ public abstract class SimulatorCharacter {
         return magic;
     }
 
-    public characterInfo() {
+    public void characterInfo() {
         StringBuilder result = new StringBuilder();
         result.append(" - ")
                     .append(this.getName())
@@ -255,7 +256,9 @@ public abstract class SimulatorCharacter {
             return;
         }
 
-        System.out.println(getName() + " s'est deplace dans : " + destination.getClass().getName());
+        if (!(this instanceof Werewolf)) {
+            System.out.println(getName() + " s'est deplace dans : " + destination.getClass().getName());
+        }
         startingBuilding.removeCharacter(this);
     }
 

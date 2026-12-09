@@ -1,7 +1,6 @@
 import Building.SimulatorBuilding;
-import Characters.Creatures.Werewolves.Colony;
-import Characters.Creatures.Werewolves.Pack;
-import Characters.Creatures.Werewolves.Werewolf;
+import Characters.Creatures.*;
+import Characters.Creatures.Werewolves.*;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 import Building.Confectionery;
@@ -22,7 +21,6 @@ public class SantaClaussVillage {
     private Colony colony;
 
     private static final int TURN_BEFORE_CHARACTER_MOVE = 2;
-    private static final int TURN_BEFORE_FUNERAL_ENCOUNTER = 8;
 
     public SantaClaussVillage(SantaClaus santa, ArrayList<SimulatorCharacter> characters, double maxArea, int maxCapacity, ArrayList<SimulatorBuilding> currentBuildings, Colony colony) {
         this.santa = santa;
@@ -134,20 +132,17 @@ public class SantaClaussVillage {
             return;
         }
 
-        List<SimulatorCharacter> everyone = new ArrayList<>();
-
-        for (SimulatorBuilding building : getCurrentBuildings()) {
-            SimulatorCharacter[] characterPresent = building.getPresentCharacters();
-
-            for (int i = 0 ; i < building.getCurrentCapacity(); i++) {
-                everyone.add(characterPresent[i]);
-            }
-        }
-
-        for (SimulatorCharacter character : everyone) {
+        for (SimulatorCharacter character : getCharacters()) {
             SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
             if (destination.canAccept(character)) {
                 character.move(destination);
+            }
+        }
+
+        for (Pack pack : colony.getPacks()) {
+            SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
+            if (destination.canAccept(pack.getCouple().getMale())) {
+                pack.movePack(destination);
             }
         }
     }
@@ -163,9 +158,9 @@ public class SantaClaussVillage {
 
         List<SimulatorCharacter> everyone = new ArrayList<>();
         for (SimulatorBuilding building : getCurrentBuildings()) {
-            SimulatorCharacter[] charactersPresent = building.getPresentCharacters();
+            ArrayList<SimulatorCharacter>charactersPresent = building.getPresentCharacters();
             for (int i = 0; i < building.getCurrentCapacity(); i++) {
-                everyone.add(charactersPresent[i]);
+                everyone.add(charactersPresent.get(i));
             }
         }
 
@@ -174,14 +169,19 @@ public class SantaClaussVillage {
         }
     }
 
+    /** Methode qui verifie si les bonhommes de neige fondent. */
+    public void checkForMeltingSnowmen() {
+        this.getCharacters().forEach(character -> {
+            if (character instanceof Snowman snowman) {
+                snowman.killSnowman(snowman.getCurrentBuilding());
+            }
+        });
+    }
+
     /**
      * Méthode qui s'occupe d'enclencher les rencontres funèbres dans un bâtiment.
      */
-    public void funeralEncounter(int turn) {
-        if (turn % TURN_BEFORE_FUNERAL_ENCOUNTER != 0) {
-            return;
-        }
-
+    public void funeralEncounter() {
         if (colony.getAllWerewolves().isEmpty()) {
             return;
         }
@@ -200,6 +200,7 @@ public class SantaClaussVillage {
 
         // Choisir une victime au hasard parmi les humanoïdes
         int target = rd(humanoids.size());
+
         // Les témoins humanoïdes perdent beaucoup de magie
         System.out.println(werewolf.getName() + " dévore " + humanoids.get(target).getName() + " !");
         this.removeCharacter(humanoids.get(target));

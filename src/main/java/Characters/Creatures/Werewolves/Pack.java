@@ -2,6 +2,8 @@ package Characters.Creatures.Werewolves;
 
 import java.util.ArrayList;
 import Characters.SimulatorCharacter.Gender;
+import Characters.SimulatorCharacter;
+import Building.SimulatorBuilding;
 import static Utils.Generate.rd;
 
 /**
@@ -104,6 +106,23 @@ public class Pack {
 
     public void setAlphaCouple(AlphaCouple couple) {
         this.couple = couple;
+    }
+
+    public void movePack(SimulatorBuilding destination) {
+        if (couple.getMale().getCurrentBuilding() == destination) {
+            System.out.println("Le couple alpha est deja dans ce batiment.");
+            return;
+        }
+        if (!destination.canAccept(couple.getMale())) {
+            System.out.println("Le batiment ne peut pas accueillir la meute.");
+            return;
+        }
+        couple.getMale().move(destination);
+        couple.getFemale().move(destination);
+        for (Werewolf member : members) {
+            member.move(destination);
+            System.out.println(member.getName() + " s'est deplace dans : " + destination.getClass().getSimpleName());
+        }
     }
 
     /**

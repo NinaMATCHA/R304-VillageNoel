@@ -30,9 +30,9 @@ public class BellTower extends SimulatorBuilding {
     public int countMagicLevel(ArrayList<SimulatorBuilding> buildings) {
         int total = 0;
         for (SimulatorBuilding building : buildings) {
-            SimulatorCharacter[] characterPresent = building.getPresentCharacters();
+            ArrayList<SimulatorCharacter>characterPresent = building.getPresentCharacters();
             for (int i = 0; i < building.getCurrentCapacity(); i++) {
-                total += characterPresent[i].getMagic();
+                total += characterPresent.get(i).getMagic();
             }
         }
         return total;

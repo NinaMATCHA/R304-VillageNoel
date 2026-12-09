@@ -1,6 +1,7 @@
 package Building;
 
 import Characters.SimulatorCharacter;
+import java.util.ArrayList;
 
 public class Playground extends SimulatorBuilding {
 
@@ -27,10 +28,10 @@ public class Playground extends SimulatorBuilding {
      * Méthode qui fait faire jouer les personnages
      */
     public void play() {
-        SimulatorCharacter[] charactersPresent = getPresentCharacters();
+        ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
-            charactersPresent[i].doActivity();
-            charactersPresent[i].setMagic((int) (charactersPresent[i].getMagic() * 1.5));
+            charactersPresent.get(i).doActivity();
+            charactersPresent.get(i).setMagic((int) (charactersPresent.get(i).getMagic() * 1.5));
         }
     }
 

@@ -6,6 +6,7 @@ import Abilities.Worker;
 import Building.SimulatorBuilding;
 import Building.Workshop;
 import java.util.Random;
+import java.util.ArrayList;
 
 public class Lutin extends Humanoid implements Worker, Entertainable {
 
@@ -53,10 +54,10 @@ public class Lutin extends Humanoid implements Worker, Entertainable {
         Prank prank = pranks[new Random().nextInt(pranks.length)];
         System.out.println(getName() + " fait une farce... : " + prank.getLabel());
 
-        SimulatorCharacter[] characterPresentInBuilding = building.getPresentCharacters();
+        ArrayList<SimulatorCharacter> characterPresentInBuilding = building.getPresentCharacters();
 
         for (int i = 0; i < building.getCurrentCapacity(); i++) {
-            SimulatorCharacter c = characterPresentInBuilding[i];
+            SimulatorCharacter c = characterPresentInBuilding.get(i);
             if (c == this) {
                 continue;
             }

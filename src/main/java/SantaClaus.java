@@ -7,9 +7,22 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 
 public class SantaClaus {
+    private static final SantaClaus INSTANCE = new SantaClaus();
+
+    private SantaClaus() {
+        // Constructeur privé pour empêcher l'instanciation directe
+    }
+
+    public static SantaClaus getInstance() {
+        return SantaClausHolder.INSTANCE;
+    }
+
+    private static class SantaClausHolder {
+        private static final SantaClaus INSTANCE = new SantaClaus();
+    }
 
     public void examineBat(SimulatorBuilding Building) {
-        System.out.println(Building.showActualCharactersInBuildingAndBuildingInfo());
+        Building.showActualCharactersInBuildingAndBuildingInfo();
     }
 
     public void askCleanService(SimulatorBuilding building) {
@@ -89,15 +102,15 @@ public class SantaClaus {
                         }
 
                         // on choisit le perso
-                        SimulatorCharacter[] presents = start.getPresentCharacters();
+                        ArrayList<SimulatorCharacter>presents = start.getPresentCharacters();
                         for (int i = 0; i < start.getCurrentCapacity(); i++) {
-                            System.out.println(i + ". " + presents[i].getName());
+                            System.out.println(i + ". " + presents.get(i).getName());
                         }
                         int charIndex = scanner.nextInt();
                         if (charIndex < 0 || charIndex >= start.getCurrentCapacity()) {
                             throw new InvalidActionException("Personnage invalide.");
                         }
-                        SimulatorCharacter character = presents[charIndex];
+                        SimulatorCharacter character = presents.get(charIndex);
 
                         // destination
                         SimulatorBuilding destination = chooseBuilding(buildings, scanner);
