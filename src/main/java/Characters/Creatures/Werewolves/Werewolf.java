@@ -1,5 +1,6 @@
 package Characters.Creatures.Werewolves;
 import Characters.Creatures.Creature;
+import Utils.SimulationLog;
 
 /**
  * Représente un lycanthrope.
@@ -118,7 +119,7 @@ public class Werewolf extends Creature {
      */
     public void howl(Howl.HowlType type) {
         Howl howl = new Howl(this, type);
-        System.out.println(this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
+        SimulationLog.detail(this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
 
         if (this.pack != null) {
             this.pack.broadcastHowl(howl);
@@ -143,22 +144,22 @@ public class Werewolf extends Creature {
      */
     public boolean domination(Werewolf other) {
         if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {
-            System.out.println("Impossible : c'est la femelle alpha !");
+            SimulationLog.detail("Impossible : c'est la femelle alpha !");
             return false;
         } else if (impetuosityFactor * strength <= other.getStrength()) {
-            System.out.println("Impossible : l'adversaire semble trop fort...");
+            SimulationLog.detail("Impossible : l'adversaire semble trop fort...");
             return false;
         } else if (other.getRank() == Rank.OMEGA || other.getLevel() < this.getLevel()) {
-            System.out.println("Domination");
+            SimulationLog.detail("Domination");
             this.dominationFactor += 1;
             other.dominationFactor += -1;
             if (this.getRank().ordinal() > other.getRank().ordinal()) {
                 Rank tmp = this.getRank();
                 this.setRank(other.getRank());
                 other.setRank(tmp);
-                System.out.println("Rang echange : " + this.getRank());
+                SimulationLog.detail("Rang échangé : " + this.getRank());
                 calculateLevel();
-                System.out.println("level : " + this.getLevel());
+                SimulationLog.detail("Niveau : " + this.getLevel());
                 return true;
             }
         }
@@ -173,7 +174,7 @@ public class Werewolf extends Creature {
         this.pack.getColony().addLoneWerewolf(this);
         this.pack = null;
         this.rank = null;
-        System.out.println(this.getName() + " est maintenant un lycanthrope solitaire.");
+        SimulationLog.event(this.getName() + " est maintenant un lycanthrope solitaire.");
     }
 
     /**
@@ -186,6 +187,6 @@ public class Werewolf extends Creature {
         } else {
             this.setRace("Werewolf");
         }
-        System.out.println(this.getName() + " se transforme en " + this.getRace() + "!");
+        SimulationLog.event(this.getName() + " se transforme en " + this.getRace() + "!");
     }
 }

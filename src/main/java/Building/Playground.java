@@ -27,7 +27,7 @@ public class Playground extends SimulatorBuilding {
     /**
      * Méthode qui fait faire jouer les personnages
      */
-    public void play() {
+    public void doActivity() {
         ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
             charactersPresent.get(i).doActivity();

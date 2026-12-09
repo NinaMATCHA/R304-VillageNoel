@@ -23,7 +23,7 @@ public class School extends SimulatorBuilding{
     /**
      * Méthode qui fait faire l'activite du personnage en question qui est dedans
      */
-    public void doWhatever() {
+    public void doActivity() {
         ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
             charactersPresent.get(i).doActivity();

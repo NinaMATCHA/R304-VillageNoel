@@ -2,6 +2,7 @@ package Characters.Creatures.Werewolves;
 
 import Characters.SimulatorCharacter;
 import Building.SimulatorBuilding;
+import Utils.SimulationLog;
 import static Utils.Generate.*;
 
 import java.util.ArrayList;
@@ -105,7 +106,7 @@ public class Colony {
         if (turn % TURN_BEFORE_LOVING_SEASON != 0) {
                 return;
         } else {
-            System.out.println("La saison des amoureux commence chez les lycanthropes !");
+            SimulationLog.event("La saison des amoureux commence chez les lycanthropes !");
             while (tryChance(50, 10, turn)) {
                 Pack pack = choose(packs);
                 Werewolf male = pack.getCouple().getMale();
@@ -215,7 +216,7 @@ public class Colony {
                     this.newPack(newPack);
                     this.removeLoneWerewolf(male);
                     this.removeLoneWerewolf(female);
-                    System.out.println("Un nouveau couple de loups-garous a été formé : " + male.getName() + " et " + female.getName());
+                    SimulationLog.event("Un nouveau couple de loups-garous a été formé : " + male.getName() + " et " + female.getName());
                     break;
                 }
             }

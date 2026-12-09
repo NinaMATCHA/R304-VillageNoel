@@ -22,21 +22,18 @@ import Characters.Creatures.Werewolves.AgeCat;
 import Characters.Creatures.Werewolves.Rank;
 import Characters.Humanoids.ChildVisitor;
 import Characters.Humanoids.Elf;
+import Characters.Humanoids.Fairy;
 import Characters.Humanoids.Lutin;
 import Characters.SimulatorCharacter;
 import Characters.SimulatorCharacter.Gender;
+import Utils.SimulationLog;
 
 import static Utils.Generate.tryChance;
-import static Utils.Generate.choose;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Programme de démonstration et de test manuel du village du Père Noël.
- * Chaque partie affiche des résultats avec des println, et check() indique
- * si le comportement obtenu est celui attendu (OK / ECHEC).
- */
+
 public class Main {
 
     /** Magie totale du village à atteindre pour gagner / en dessous de laquelle on perd. */
@@ -88,6 +85,8 @@ public class Main {
         Elf elf = new Elf("Elvina", Gender.F, 200, 80, 80, 20);
         Elf elf2 = new Elf("Ylis", Gender.F, 144, 70, 70, 20);
         Elf elf3 = new Elf("Marx", Gender.M, 187, 85, 85, 20);
+        Fairy fairy = new Fairy("Luna", Gender.F, 150, 60, 60, 25);
+        Fairy fairy2 = new Fairy("Stella", Gender.F, 140, 55, 55, 25);
         ChildVisitor child = new ChildVisitor("Lea", Gender.F, 8, 24, 55, 40);
         ChildVisitor child2 = new ChildVisitor("Leo", Gender.M, 7, 19, 40, 40);
         Reindeer reindeer = new Reindeer("Rudolph", Gender.M, 6, 100, 65, 60);
@@ -96,7 +95,7 @@ public class Main {
         Snowman snowman1 = new Snowman("Lope", Gender.M, 1, 55, 100, 35, 0, true);
 
         ArrayList<SimulatorCharacter> characters = new ArrayList<SimulatorCharacter>(List.of(
-            lutin, lutin2, lutin3, elf, elf2, elf3, child, child2, reindeer, reindeer2, snowman, snowman1
+            lutin, lutin2, lutin3, elf, elf2, elf3, fairy, fairy2, child, child2, reindeer, reindeer2, snowman, snowman1
         ));
 
         // === CREATION D'UNE COLONIE DE LOUPS-GAROUS ====
@@ -139,6 +138,9 @@ public class Main {
         placeCharacter(femaleCabin, elf2);
         placeCharacter(femaleCabin, child);
 
+        placeCharacter(workshop, fairy);
+        placeCharacter(workshop, fairy2);
+
         placeCharacter(enclosure, reindeer);
         placeCharacter(enclosure, reindeer2);
 
@@ -156,10 +158,15 @@ public class Main {
             boolean playing = true;
             while (playing && turn <= 50) {
                 System.out.println("\n*** TOUR " + turn + " ***");
-                perTurn(village, turn);
-                village.moveCharacterInDifferentBuilding(turn);
-                tower.updateTime(60);
-                workshop.work();
+                SimulationLog.beginTurn();
+                try {
+                    perTurn(village, turn);
+                    village.moveCharacterInDifferentBuilding(turn);
+                    tower.updateTime(60);
+                    workshop.work();
+                } finally {
+                    SimulationLog.endTurn();
+                }
                 int magic = tower.countMagicLevel(buildings);
                 System.out.println("Heure : " + tower.getTime() + " | magie totale : " + magic);
                 if (magic >= WIN_MAGIC) {

@@ -1,6 +1,7 @@
 package Building;
 
 import Characters.SimulatorCharacter;
+import Utils.SimulationLog;
 import java.util.ArrayList;
 
 public abstract class SimulatorBuilding {
@@ -72,7 +73,7 @@ public abstract class SimulatorBuilding {
      */
     public boolean welcomeCharacter(SimulatorCharacter character) {
         if (currentCapacity >= maxCapacity) {
-            System.out.println("Le batiment est plein ! " + character.getName() + " ne peut pas entrer");
+            SimulationLog.detail("Le bâtiment est plein ! " + character.getName() + " ne peut pas entrer");
             return false;
         }
         if (!canAccept(character)) {
@@ -134,7 +135,7 @@ public abstract class SimulatorBuilding {
             throw new InvalidCleanException("Impossible, le batiment est deja propre.");
         }
         cleanliness = Cleanliness.BON;
-        System.out.println("Le bâtiment a ete nettoyé.");
+        SimulationLog.event("Le bâtiment a été nettoyé.");
     }
 
     /**
@@ -159,6 +160,9 @@ public abstract class SimulatorBuilding {
             cleanliness = Cleanliness.CORRECT;
         } else if (cleanliness == Cleanliness.CORRECT) {
             cleanliness = Cleanliness.MAUVAIS;
+            for (SimulatorCharacter character : presentCharacters) {
+                character.setMagic(Math.max(0, character.getMagic() - 5));
+            }
         }
     }
 }

@@ -23,7 +23,7 @@ public class Shop extends SimulatorBuilding {
     /**
      * Méthode qui fait en sorte que les personnages puissent acheter dans le magasin
      */
-    public void buy() {
+    public void doActivity() {
         ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
             charactersPresent.get(i).doActivity();
