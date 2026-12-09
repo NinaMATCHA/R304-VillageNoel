@@ -16,6 +16,7 @@ public class Werewolf extends Creature {
     private int level;
     private double impetuosityFactor;
     private Pack pack;
+    private Colony colony;
 
     /**
      * Constructeur de la classe Werewolf
@@ -74,6 +75,10 @@ public class Werewolf extends Creature {
         return this.pack;
     }
 
+    public Colony getColony() {
+        return colony;
+    }
+
     public void setRank(Rank rank) {
         this.rank = rank;
         calculateLevel();
@@ -81,6 +86,10 @@ public class Werewolf extends Creature {
 
     public void setPack(Pack pack) {
         this.pack = pack;
+    }
+
+    public void setColony(Colony colony) {
+        this.colony = colony;
     }
 
     public void setStrength(int strength) {
@@ -120,8 +129,17 @@ public class Werewolf extends Creature {
         Howl howl = new Howl(this, type);
         System.out.println(this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
 
-        if (this.pack != null) {
-            this.pack.broadcastHowl(howl);
+        if (this.colony != null) {
+            this.colony.broadcastHowl(howl);
+        }
+    }
+
+    private void respond(Howl.HowlType type) {
+        Howl response = new Howl(this, type, true);
+        System.out.println(this.getName() + " répond : AOUUUUU ! (" + type + ") ");
+
+        if (this.colony != null) {
+            this.colony.broadcastHowl(response);
         }
     }
 
@@ -130,9 +148,35 @@ public class Werewolf extends Creature {
      * @param howl Le hurlement reçu
      */
     public void hearHowl(Howl howl) {
-    // TODO : Implémenter la réaction à un hurlement reçu
         if (howl == null || howl.getHowler() == this) {
             return;
+        }
+
+        if (howl.isResponse()) {
+            return;
+        }
+
+        switch (howl.getType()) {
+            case PACK -> {
+                if (this.pack != null && this.pack != howl.getHowler().getPack()) {
+                    respond(Howl.HowlType.PACK);
+                } else if (this.pack != null) {
+                    respond(Howl.HowlType.PACK);
+                }
+            }
+            case DOMINANT -> {
+                if (getRank() == Rank.OMEGA
+                        || (getRank() != null
+                        && howl.getHowler().getRank() != null
+                        && getRank().getValue() > howl.getHowler().getRank().getValue())) {
+                    respond(Howl.HowlType.AGGRESSIVE);
+                } else {
+                    respond(Howl.HowlType.SUBMISSIVE);
+                }
+            }
+            case SUBMISSIVE, AGGRESSIVE -> {
+                // Ces réponses sont des messages finaux : elles ne déclenchent pas de réponse.
+            }
         }
     }
 
@@ -142,16 +186,38 @@ public class Werewolf extends Creature {
      * @return true si la domination est réussie, false sinon
      */
     public boolean domination(Werewolf other) {
+
+        // Impossible de dominer la femelle alpha
         if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {
             System.out.println("Impossible : c'est la femelle alpha !");
             return false;
-        } else if (impetuosityFactor * strength <= other.getStrength()) {
+        
+        // Impossible quand l'adversaire est trop fort
+        } else if (other.getRank() != Rank.OMEGA && impetuosityFactor * strength <= other.getStrength()) {
             System.out.println("Impossible : l'adversaire semble trop fort...");
+            this.dominationFactor -= 1;
+            if (this.pack != null) { // Lance aggression
+                Howl aggression = new Howl(other, Howl.HowlType.AGGRESSIVE);
+                System.out.println(other.getName() + " devient agressif envers " + this.getName());
+            }
             return false;
+
+        // Domination réussie
         } else if (other.getRank() == Rank.OMEGA || other.getLevel() < this.getLevel()) {
             System.out.println("Domination");
-            this.dominationFactor += 1;
-            other.dominationFactor += -1;
+            this.dominationFactor++;
+            other.dominationFactor--;
+
+            if (other.getRank() == Rank.OMEGA) {
+                return true;
+            }
+
+            if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.M)
+                    && this.ageCat == AgeCat.ADULT && this.pack != null) {
+                this.pack.setAlpha(this);
+                return true;
+            }
+
             if (this.getRank().ordinal() > other.getRank().ordinal()) {
                 Rank tmp = this.getRank();
                 this.setRank(other.getRank());
@@ -171,6 +237,7 @@ public class Werewolf extends Creature {
     public void loneWolf() {
         this.pack.removeMember(this);
         this.pack.getColony().addLoneWerewolf(this);
+        this.colony = this.pack.getColony();
         this.pack = null;
         this.rank = null;
         System.out.println(this.getName() + " est maintenant un lycanthrope solitaire.");
