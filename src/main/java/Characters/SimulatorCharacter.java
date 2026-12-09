@@ -99,7 +99,7 @@ public abstract class SimulatorCharacter {
         this.hungerMeter = hungerMeter;
     }
 
-    public int isTirednessMeter() {
+    public int getTirednessMeter() {
         return tirednessMeter;
     }
 
@@ -181,7 +181,7 @@ public abstract class SimulatorCharacter {
      * @return false ou true selon les cas
      */
     public boolean sleep() {
-        if (isTirednessMeter() == 0 ) {
+        if (getTirednessMeter() == 0 ) {
             System.out.println(getName() + " s'endort...");
             return true;
         }
@@ -232,7 +232,7 @@ public abstract class SimulatorCharacter {
                     .append(" | faim : ")
                     .append(this.getHungerMeter())
                     .append(" | Fatigué : ")
-                    .append(this.isTirednessMeter() ? "Oui" : "Non")
+                    .append(this.getTirednessMeter())
                     .append("\n");
         System.out.print(result.toString());
     }
@@ -250,7 +250,7 @@ public abstract class SimulatorCharacter {
             return;
         }
 
-        if (isTirednessMeter() == 0) {
+        if (getTirednessMeter() == 0) {
             return;
         }
 
@@ -322,9 +322,9 @@ public abstract class SimulatorCharacter {
         if (turn % TURN_BEFORE_GETTING_TIRED != 0) {
             return;
         } else {
-            setTirednessMeter(Math.max(0, isTirednessMeter() - 6));
+            setTirednessMeter(Math.max(0, getTirednessMeter() - 6));
 
-            if (isTirednessMeter() == 0) {
+            if (getTirednessMeter() == 0) {
                 System.out.println(getName() + " est epuise, " + (getGender() == Gender.M ? "il" : "elle") + " va dormir !");
 
                 if (getGender() == Gender.M) {

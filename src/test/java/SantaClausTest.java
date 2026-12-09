@@ -19,7 +19,7 @@ class SantaClausTest {
 
     @Test
     void askCleanService_nettoieUnBatimentSaleEtVide() {
-        SantaClaus santa = new SantaClaus();
+        SantaClaus santa = SantaClaus.getInstance();
         MaleCabin cabin = new MaleCabin(40, 5, Cleanliness.MAUVAIS);
 
         santa.askCleanService(cabin);
@@ -29,7 +29,7 @@ class SantaClausTest {
 
     @Test
     void askCleanService_neNettoiePasUnBatimentSaleOccupe() {
-        SantaClaus santa = new SantaClaus();
+        SantaClaus santa = SantaClaus.getInstance();
         MaleCabin cabin = new MaleCabin(40, 5, Cleanliness.MAUVAIS);
         Lutin lutin = new Lutin("Pipo", Gender.M, 120, 100, 100, 10, 0);
         cabin.welcomeCharacter(lutin);
@@ -41,7 +41,7 @@ class SantaClausTest {
 
     @Test
     void askCleanService_signaleQuandLeBatimentEstDejaPropre() {
-        SantaClaus santa = new SantaClaus();
+        SantaClaus santa = SantaClaus.getInstance();
         MaleCabin cabin = new MaleCabin(40, 5, Cleanliness.CORRECT);
 
         santa.askCleanService(cabin);

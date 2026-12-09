@@ -27,10 +27,10 @@ class SleepSystemTest {
         Lutin lutin = new Lutin("Pipo", Gender.M, 120, 100, 20, 10, 0);
 
         lutin.gettingTiredEveryTwoTurns(1, null, null);
-        assertEquals(20, lutin.isTirednessMeter());
+        assertEquals(20, lutin.getTirednessMeter());
 
         lutin.gettingTiredEveryTwoTurns(2, null, null);
-        assertEquals(14, lutin.isTirednessMeter());
+        assertEquals(14, lutin.getTirednessMeter());
     }
 
     @Test
@@ -39,7 +39,7 @@ class SleepSystemTest {
 
         lutin.gettingTiredEveryTwoTurns(2, null, null);
 
-        assertEquals(0, lutin.isTirednessMeter());
+        assertEquals(0, lutin.getTirednessMeter());
         assertTrue(lutin.sleep());
     }
 

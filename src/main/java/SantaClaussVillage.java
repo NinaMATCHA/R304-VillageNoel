@@ -132,7 +132,7 @@ public class SantaClaussVillage {
             return;
         }
 
-        for (SimulatorCharacter character : everyone) {
+        for (SimulatorCharacter character : characters) {
             List<SimulatorBuilding> destinations = new ArrayList<>();
             for (SimulatorBuilding building : currentBuildings) {
                 if (building != character.getCurrentBuilding()
@@ -145,11 +145,12 @@ public class SantaClaussVillage {
             if (!destinations.isEmpty()) {
                 SimulatorBuilding destination = destinations.get(rd(destinations.size()));
                 character.move(destination);
-        }
-        for (Pack pack : colony.getPacks()) {
-            SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
-            if (destination.canAccept(pack.getCouple().getMale())) {
-                pack.movePack(destination);
+            }
+            for (Pack pack : colony.getPacks()) {
+                SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
+                if (destination.canAccept(pack.getCouple().getMale())) {
+                    pack.movePack(destination);
+                }
             }
         }
     }
