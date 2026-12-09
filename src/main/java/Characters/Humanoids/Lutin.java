@@ -8,6 +8,8 @@ import Building.Workshop;
 import java.util.Random;
 import java.util.ArrayList;
 
+import static Utils.Generate.rd;
+
 public class Lutin extends Humanoid implements Worker, Entertainable {
 
     private int prankTurnsLeft;
@@ -30,16 +32,15 @@ public class Lutin extends Humanoid implements Worker, Entertainable {
 
     /**
      * Méthode qui transforme un lutin ou update la transformation
-     * @param random
      */
-    public void updateTransformation(Random random) {
+    public void updateTransformation() {
         if (isPrankster()) {
             prankTurnsLeft--;
 
             if (prankTurnsLeft == 0) {
                 System.out.println(getName() + " redevient un lutin normal.");
             }
-        } else if (random.nextInt(100) < TRANSFORMATION_CHANCE) {
+        } else if (rd(100) < TRANSFORMATION_CHANCE) {
             prankTurnsLeft = PRANK_DURATION;
             System.out.println(getName() + " est devenu un lutin prankeur !");
         }

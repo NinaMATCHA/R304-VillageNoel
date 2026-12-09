@@ -1,7 +1,9 @@
 import Building.SimulatorBuilding;
 import Characters.Creatures.*;
 import Characters.Creatures.Werewolves.*;
+import Characters.Humanoids.Elf;
 import Characters.Humanoids.Humanoid;
+import Characters.Humanoids.Lutin;
 import Characters.SimulatorCharacter;
 import Building.Confectionery;
 
@@ -214,6 +216,15 @@ public class SantaClaussVillage {
         for (SimulatorCharacter witness : humanoids) {
             if (witness instanceof Humanoid) {
                 witness.setMagic(Math.max(0, witness.getMagic() - 30));
+            }
+        }
+    }
+
+    public void updatePranks() {
+        for (SimulatorCharacter character : characters) {
+            if (character instanceof Lutin lutin) {
+                lutin.updateTransformation();
+                lutin.doPrank(lutin.getCurrentBuilding());
             }
         }
     }
