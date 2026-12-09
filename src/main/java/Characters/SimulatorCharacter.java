@@ -218,6 +218,21 @@ public abstract class SimulatorCharacter {
         return magic;
     }
 
+    public characterInfo() {
+        StringBuilder result = new StringBuilder();
+        result.append(" - ")
+                    .append(this.getName())
+                    .append(" (").append(this.getRace())
+                    .append("), magie : ")
+                    .append(this.getMagic())
+                    .append(" | faim : ")
+                    .append(this.getHungerMeter())
+                    .append(" | Fatigué : ")
+                    .append(this.isTirednessMeter() ? "Oui" : "Non")
+                    .append("\n");
+        System.out.print(result.toString());
+    }
+
     /**
      * Méthode qui permet de faire déplacer un personnage
      * @param destination le batiment ou partir

@@ -94,18 +94,16 @@ public class SantaClaussVillage {
      * @return int
      */
     public int countPeople() {
-        int total = 0;
-        for (SimulatorBuilding building : currentBuildings) {
-            total += building.getCurrentCapacity();
-        }
-        return total;
+        return characters.size();
     }
 
     /**
      * Méthode qui affiche tout les personnages présent au village
      */
     public void showEveryone() {
-        System.out.println("Personnages présent au village : " + countPeople());
+        for (SimulatorCharacter character : characters) {
+            character.characterInfo();
+        }
     }
 
     /**
@@ -113,12 +111,11 @@ public class SantaClaussVillage {
      */
     public void showEveryoneInAllBuildings() {
         for (SimulatorBuilding building : currentBuildings) {
-            System.out.println(building.showActualCharactersInBuildingAndBuildingInfo());
+            building.showActualCharactersInBuildingAndBuildingInfo();
         }
     }
 
     // TODO les personnages perdent de la nourriture et se fatigue
-
     public void buildingCleanlinessDecrease() {
         int i = 0;
         while (tryChance(100,20,i)) {

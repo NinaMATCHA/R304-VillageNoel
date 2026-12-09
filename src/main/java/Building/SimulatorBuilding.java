@@ -113,24 +113,15 @@ public abstract class SimulatorBuilding {
      * Méthode qui affiche les personnages actuel dans le bâtiment avec leurs informations
      * @return String
      */
-    public String showActualCharactersInBuildingAndBuildingInfo() {
+    public void showActualCharactersInBuildingAndBuildingInfo() {
         StringBuilder result = new StringBuilder("Caracteristique du batiment : " + area + " m², "
                 + currentCapacity + " personne(s) sur " + maxCapacity
                 + ", propreté : " + cleanliness + "\n");
+        System.out.print(result.toString());
         for (int i = 0; i < currentCapacity; i++) {
             SimulatorCharacter c = presentCharacters[i];
-            result.append(" - ")
-                    .append(c.getName())
-                    .append(" (").append(c.getRace())
-                    .append("), magie : ")
-                    .append(c.getMagic())
-                    .append(" | faim : ")
-                    .append(c.getHungerMeter())
-                    .append(" | Fatigué : ")
-                    .append(c.isTirednessMeter() ? "Oui" : "Non")
-                    .append("\n");
+            c.characterInfo();
         }
-        return result.toString();
     }
 
     /**
