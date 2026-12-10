@@ -1,0 +1,1 @@
+cmd.exe /X /C "C:\Users\ewand\.jdks\loom-ea-25-loom+1-11\bin\javadoc.exe @options @packages @argfile"
