@@ -1,6 +1,8 @@
 import Building.SimulatorBuilding;
 import Building.Cleanliness;
 import Characters.SimulatorCharacter;
+import Characters.Creatures.Werewolves.Colony;
+import Characters.Creatures.Werewolves.Werewolf;
 
 import java.util.Scanner;
 import java.util.ArrayList;
@@ -25,6 +27,10 @@ public class SantaClaus {
         Building.showActualCharactersInBuildingAndBuildingInfo();
     }
 
+    /**
+     * Methode qui demande l'entretien d'un bâtiment
+     * @param building
+     */
     public void askCleanService(SimulatorBuilding building) {
         String buildingName = building.getClass().getSimpleName();
         if (building.getCleanliness() != Cleanliness.MAUVAIS) {
@@ -41,6 +47,13 @@ public class SantaClaus {
         building.cleanUp();
     }
 
+    /**
+     * Methode qui deplace un personnage d'un batiment a un autre
+     * @param character
+     * @param startBuilding
+     * @param destination
+     * @throws InvalidActionException
+     */
     public void moveCharacter(SimulatorCharacter character, SimulatorBuilding startBuilding, SimulatorBuilding destination) throws InvalidActionException {
         if (startBuilding == null || destination == null) {
             throw new InvalidActionException("Le personnage n'est pas dans le batiment, ne peux etre deplace.");
@@ -59,6 +72,13 @@ public class SantaClaus {
         System.out.println(character.getName() + " a ete deplace");
     }
 
+    /**
+     * Methode qui fait dormir un personnage
+     * @param buildings
+     * @param scanner
+     * @return
+     * @throws InvalidActionException
+     */
     private SimulatorBuilding chooseBuilding(ArrayList<SimulatorBuilding> buildings, Scanner scanner) throws InvalidActionException {
         for (int i = 0; i < buildings.size(); i++) {
             System.out.println(i + ". " + buildings.get(i).getClass().getSimpleName());
@@ -82,11 +102,32 @@ public class SantaClaus {
     }
 
     public void play(ArrayList<SimulatorBuilding> buildings, Scanner scanner, int actionsPerTurn) {
+        ArrayList<SimulatorCharacter> characters = new ArrayList<>();
+        for (SimulatorBuilding building : buildings) {
+            for (SimulatorCharacter character : building.getPresentCharacters()) {
+                if (!characters.contains(character)) {
+                    characters.add(character);
+                }
+            }
+        }
+        play(buildings, scanner, actionsPerTurn, characters, null);
+    }
+
+    /**
+     * Methode qui fait jouer le joueur
+     * @param buildings
+     * @param scanner
+     * @param actionsPerTurn
+     * @param characters
+     * @param colony
+     */
+    public void play(ArrayList<SimulatorBuilding> buildings, Scanner scanner, int actionsPerTurn,
+                     ArrayList<SimulatorCharacter> characters, Colony colony) {
         int nbAction = actionsPerTurn;
 
         while (nbAction > 0) {
             System.out.println("\n--- Menu du Père Noël (" + nbAction + " action(s) restante(s)) ---");
-            System.out.println("1. Examiner un bâtiment");
+            System.out.println("1. Consulter les informations du village");
             System.out.println("2. Demander l'entretien d'un bâtiment");
             System.out.println("3. Déplacer un personnage");
             System.out.println("0. Terminer le tour");
@@ -96,9 +137,7 @@ public class SantaClaus {
 
                 switch (choice) {
                     case 1: {
-                        SimulatorBuilding b = chooseBuilding(buildings, scanner);
-                        examineBat(b);
-                        nbAction--;
+                        informationMenu(buildings, characters, colony, scanner);
                         break;
                     }
                     case 2: {
@@ -144,6 +183,82 @@ public class SantaClaus {
                 System.out.println("Erreur : Entrez un nombre.");
                 scanner.nextLine();
             }
+        }
+    }
+
+    /**
+     * Methode qui affiche les informations du village
+     * @param buildings
+     * @param characters
+     * @param colony
+     * @param scanner
+     * @return
+     * @throws InvalidActionException
+     */
+    private boolean informationMenu(ArrayList<SimulatorBuilding> buildings,
+                                    ArrayList<SimulatorCharacter> characters,
+                                    Colony colony, Scanner scanner) throws InvalidActionException {
+        while (true) {
+            System.out.println("\n--- Informations du village ---");
+            System.out.println("1. Examiner un bâtiment");
+            System.out.println("2. Consulter un personnage");
+            System.out.println("3. Consulter la colonie de loups-garous");
+            System.out.println("0. Retour au menu du Père Noël");
+
+            int choice = scanner.nextInt();
+            switch (choice) {
+                case 1:
+                    examineBat(chooseBuilding(buildings, scanner));
+                    return true;
+                case 2:
+                    showCharacterInformation(characters, scanner);
+                    return true;
+                case 3:
+                    System.out.println(colony);
+                    if (!colony.getLoneWerewolves().isEmpty()) {
+                        System.out.println("Loups-garous solitaires :");
+                        for (Werewolf werewolf : colony.getLoneWerewolves()) {
+                            System.out.println(werewolf);
+                        }
+                    }
+                    return true;
+                case 0:
+                    return false;
+                default:
+                    throw new InvalidActionException("Choix d'information invalide.");
+            }
+        }
+    }
+
+    /**
+     * Methode qui affiche les informations d'un personnage
+     * @param characters
+     * @param scanner
+     * @throws InvalidActionException
+     */
+    private void showCharacterInformation(ArrayList<SimulatorCharacter> characters, Scanner scanner)
+            throws InvalidActionException {
+        if (characters.isEmpty()) {
+            throw new InvalidActionException("Aucun personnage n'est disponible.");
+        }
+        for (int i = 0; i < characters.size(); i++) {
+            SimulatorCharacter character = characters.get(i);
+            System.out.println(i + ". " + character.getName() + " (" + character.getRace() + ")");
+        }
+
+        int index = scanner.nextInt();
+        if (index < 0 || index >= characters.size()) {
+            throw new InvalidActionException("Personnage invalide.");
+        }
+
+        SimulatorCharacter character = characters.get(index);
+        character.characterInfo();
+        System.out.println("Âge : " + character.getAge()
+                + " | Genre : " + character.getGender()
+                + " | Bâtiment : " + (character.getCurrentBuilding() == null
+                ? "aucun" : character.getCurrentBuilding().getClass().getSimpleName()));
+        if (character instanceof Werewolf werewolf) {
+            System.out.println(werewolf);
         }
     }
 }

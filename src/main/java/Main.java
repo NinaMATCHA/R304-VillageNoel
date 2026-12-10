@@ -26,7 +26,8 @@ import Characters.Humanoids.Fairy;
 import Characters.Humanoids.Lutin;
 import Characters.SimulatorCharacter;
 import Characters.SimulatorCharacter.Gender;
-import Utils.SimulationLog;
+import Utils.TurnMessages;
+
 
 import static Utils.Generate.tryChance;
 import java.util.Scanner;
@@ -38,7 +39,7 @@ import java.util.List;
 public class Main {
 
     private static final int LOSE_MAGIC = 0;
-    private static final int MAX_TURNS = 50;
+    private static final int MAX_TURNS = 10;
 
     private static void title(String text) {
         System.out.println("\n==================== " + text + " ====================");
@@ -62,7 +63,7 @@ public class Main {
         village.checkForMeltingSnowmen();
         village.updateCharacterHungerMeter(turn);
         int i = 0;
-        while (tryChance(40,20, i)) {
+        while (tryChance(50,25, i)) {
             village.funeralEncounter();
             i++;
         }
@@ -143,6 +144,7 @@ public class Main {
         MaleCabin maleCabin = new MaleCabin(40, 5, Cleanliness.CORRECT);
         FemaleCabin femaleCabin = new FemaleCabin(40, 5, Cleanliness.CORRECT);
         Enclosure enclosure = new Enclosure(60, 30, Cleanliness.MAUVAIS, false);
+        Enclosure enclosure2 = new Enclosure(60, 30, Cleanliness.MAUVAIS, false);
         Confectionery confectionery = new Confectionery(50, 5, Cleanliness.BON);
         Workshop workshop = new Workshop(100, 4, Cleanliness.CORRECT);
         Office office = new Office(35, 5, Cleanliness.BON);
@@ -151,7 +153,7 @@ public class Main {
         Playground playground = new Playground(80, 15, Cleanliness.CORRECT);
 
         ArrayList<SimulatorBuilding> buildings = new ArrayList<>(List.of(
-            house, tower, maleCabin, femaleCabin, enclosure, confectionery, workshop, office, stock,
+            house, tower, maleCabin, femaleCabin, enclosure, enclosure2, confectionery, workshop, office, stock,
             school, playground
         ));
 
@@ -189,15 +191,12 @@ public class Main {
             boolean playing = true;
             while (playing && turn <= MAX_TURNS) {
                 System.out.println("\n*** TOUR " + turn + " ***");
-                SimulationLog.beginTurn();
-                try {
-                    perTurn(village, turn);
-                    village.moveCharacterInDifferentBuilding(turn);
-                    tower.updateTime(60);
-                    workshop.work();
-                } finally {
-                    SimulationLog.endTurn();
-                }
+                TurnMessages.beginTurn();
+                perTurn(village, turn);
+                village.moveCharacterInDifferentBuilding(turn);
+                tower.updateTime(60);
+                workshop.work();
+                TurnMessages.displayTurn();
                 int magic = tower.countMagicLevel(buildings);
                 System.out.println("Heure : " + tower.getTime() + " | magie totale : " + magic);
                 if (magic >= difficulty.getVictoryMagic()) {
@@ -207,9 +206,12 @@ public class Main {
                     System.out.println("DEFAITE : la magie de Noël est trop faible.");
                     playing = false;
                 } else {
-                    santa.play(buildings, scanner, difficulty.getActionsPerTurn());
+                    santa.play(buildings, scanner, difficulty.getActionsPerTurn(), characters, colony);
                     turn++;
                 }
+            }
+            if (turn > MAX_TURNS) {
+                System.out.println("DEFAITE : le Père Noël n'a pas pu terminer sa tournée à temps.");
             }
             System.out.println("Fin de la partie.");
         }

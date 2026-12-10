@@ -1,7 +1,8 @@
 package Building;
 
 import Characters.SimulatorCharacter;
-import Utils.SimulationLog;
+import Utils.TurnMessages;
+
 import java.util.ArrayList;
 
 public abstract class SimulatorBuilding {
@@ -73,7 +74,7 @@ public abstract class SimulatorBuilding {
      */
     public boolean welcomeCharacter(SimulatorCharacter character) {
         if (currentCapacity >= maxCapacity) {
-            SimulationLog.detail("Le bâtiment est plein ! " + character.getName() + " ne peut pas entrer");
+            TurnMessages.add(TurnMessages.Category.BATIMENTS, "Le bâtiment est plein ! " + character.getName() + " ne peut pas entrer");
             return false;
         }
         if (!canAccept(character)) {
@@ -111,9 +112,9 @@ public abstract class SimulatorBuilding {
      * Méthode qui affiche les personnages actuel dans le bâtiment avec leurs informations
      */
     public void showActualCharactersInBuildingAndBuildingInfo() {
-        StringBuilder result = new StringBuilder("Caracteristique du batiment : " + area + " m², "
+        StringBuilder result = new StringBuilder("Caracteristique du batiment : " + area + " m² | capacite : "
                 + currentCapacity + " personne(s) sur " + maxCapacity
-                + ", propreté : " + cleanliness + "\n");
+                + " | propreté : " + cleanliness + "\n");
         System.out.print(result.toString());
         for (int i = 0; i < currentCapacity; i++) {
             SimulatorCharacter c = presentCharacters.get(i);
@@ -134,7 +135,7 @@ public abstract class SimulatorBuilding {
             throw new InvalidCleanException("Impossible, le batiment est deja propre.");
         }
         cleanliness = Cleanliness.BON;
-        SimulationLog.event("Le bâtiment a été nettoyé.");
+        TurnMessages.add(TurnMessages.Category.BATIMENTS, "Le bâtiment a été nettoyé.");
     }
 
     /**
@@ -160,7 +161,7 @@ public abstract class SimulatorBuilding {
         } else if (cleanliness == Cleanliness.CORRECT) {
             cleanliness = Cleanliness.MAUVAIS;
             for (SimulatorCharacter character : presentCharacters) {
-                character.setMagic(Math.max(0, character.getMagic() - 5));
+                character.setMagic(Math.max(0, character.getMagic() - 50));
             }
         }
     }

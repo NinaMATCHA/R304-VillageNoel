@@ -264,4 +264,17 @@ public class WerewolfTest {
         assertSame(playground, pack.getMembers().get(0).getCurrentBuilding());
         assertEquals(1, enclosure.getCurrentCapacity());
     }
+
+    @Test
+    void movePackNeFaitPasEntrerUneMeuteDeRacesDifferentesDansUnEnclosVide() {
+        Enclosure enclosure = new Enclosure(50, 10, Cleanliness.BON, false);
+        pack.getMembers().get(0).setRace("Human");
+
+        assertDoesNotThrow(() -> pack.movePack(enclosure));
+
+        assertEquals(0, enclosure.getCurrentCapacity());
+        assertNull(alphaMale.getCurrentBuilding());
+        assertNull(alphaFemale.getCurrentBuilding());
+        assertNull(pack.getMembers().get(0).getCurrentBuilding());
+    }
 }

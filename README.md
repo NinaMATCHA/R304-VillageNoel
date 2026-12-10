@@ -66,7 +66,6 @@ La magie n'évolue pas de la même façon partout : l'atelier ajoute 10 points a
 | `SimulatorBuilding` | Regroupe les capacités, les occupants, la propreté et les règles communes d'accueil et de nettoyage. |
 | `SimulatorCharacter` | Regroupe les caractéristiques et comportements communs : magie, faim, fatigue, activités et déplacements. |
 | `BellTower` | Gère l'heure et calcule la magie totale des personnages présents dans les bâtiments. |
-| `SimulationLog` | Affiche les événements produits pendant les différentes phases du tour. |
 | `Food` et `FoodType` | Représentent les aliments et leur catégorie. |
 
 Les bâtiments spécialisés définissent leurs propres règles d'accueil. Par exemple, l'atelier et le bureau accueillent des humanoïdes, l'enclos accueille des créatures d'une même race, et la confiserie accepte tous les personnages. Les capacités `Worker` et `Entertainable` décrivent des comportements réutilisables indépendamment de la classe concrète.
@@ -79,7 +78,7 @@ Chaque tour affiche un menu semblable à celui-ci :
 
 ```text
 --- Menu du Père Noël (3 action(s) restante(s)) ---
-1. Examiner un bâtiment
+1. Consulter les informations du village
 2. Demander l'entretien d'un bâtiment
 3. Déplacer un personnage
 0. Terminer le tour
@@ -87,15 +86,16 @@ Chaque tour affiche un menu semblable à celui-ci :
 
 Saisir le numéro de l'action, puis les numéros demandés par le programme. Les entrées attendues sont numériques, sauf la réponse initiale (`o` pour démarrer). Une action invalide affiche une erreur ; elle ne consomme pas d'action et le menu est de nouveau proposé.
 
-#### Examiner un bâtiment
+#### Consulter les informations du village
 
-1. Saisir `1`.
-2. Dans la liste numérotée, saisir le numéro du bâtiment voulu.
-3. Lire sa superficie, sa capacité, son état de propreté et la liste de ses occupants.
+1. Saisir `1` dans le menu du Père Noël.
+2. Choisir `1` pour examiner un bâtiment, `2` pour consulter la fiche d'un personnage ou `3` pour afficher les informations de la colonie de loups-garous.
+3. Pour examiner un bâtiment ou un personnage, sélectionner son numéro dans la liste. La fiche du personnage affiche ses caractéristiques et son bâtiment actuel ; les loups-garous affichent aussi leurs informations de rang.
+4. Choisir `0` dans le sous-menu pour revenir au menu du Père Noël sans consommer d'action.
 
 #### Demander l'entretien d'un bâtiment
 
-1. Saisir `2`.
+1. Saisir `2` dans le menu du Père Noël.
 2. Saisir le numéro du bâtiment.
 3. Le nettoyage est réalisé seulement si le bâtiment est **MAUVAIS** et vide. Il retrouve alors l'état **BON**.
 4. Si le bâtiment est occupé ou n'a pas besoin d'entretien, le programme explique pourquoi. Cette demande compte tout de même comme une action.
@@ -140,7 +140,7 @@ Les exemples ci-dessous supposent l'ordre des bâtiments du tableau précédent.
 2. Lancer `java -cp target/classes Main`.
 3. À la question de démarrage, saisir `o`.
 4. Laisser s'exécuter les événements du premier tour et attendre le menu du Père Noël.
-5. Saisir `1` pour examiner un bâtiment.
+5. Saisir `1` pour ouvrir les informations du village, puis `1` pour examiner un bâtiment.
 6. Saisir `6` pour sélectionner l'atelier.
 7. Vérifier ses informations et ses occupants ; l'inspection consomme une action.
 8. Au menu suivant, saisir `0` pour terminer le tour.
@@ -156,7 +156,7 @@ L'atelier accepte les humanoïdes. À l'état initial, les cabanes contiennent d
 4. Lire les noms proposés et saisir l'index d'un occupant humanoïde encore présent (par exemple, l'index affiché à côté de `Pipo` ou de `Marx`).
 5. Saisir `6` pour choisir l'atelier comme destination.
 6. Vérifier le message de déplacement. Si le bâtiment est plein ou si l'accueil échoue, le programme affiche une erreur et permet de refaire un choix.
-7. Saisir `1`, puis `6` pour examiner l'atelier et vérifier sa nouvelle occupation.
+7. Saisir `1`, puis `1`, puis `6` pour examiner l'atelier et vérifier sa nouvelle occupation.
 8. Saisir `0` pour terminer le tour. À la fin des tours suivants, les personnages restés dans l'atelier peuvent contribuer au gain de magie associé au travail.
 
 Le déplacement automatique, qui se produit un tour sur deux, peut ensuite faire changer les personnages de bâtiment. Le résultat dépend également des autres événements de la simulation.
@@ -166,7 +166,7 @@ Le déplacement automatique, qui se produit un tour sur deux, peut ensuite faire
 La réserve ne peut pas accueillir de personnage et est donc vide dans le scénario initial. Son état commence à **BON** ; il faut attendre que les événements aléatoires le fassent éventuellement passer à **MAUVAIS** avant de pouvoir la nettoyer.
 
 1. Démarrer une partie en répondant `o`.
-2. Au menu, saisir `1`, puis `8` pour examiner la réserve.
+2. Au menu, saisir `1`, puis `1`, puis `8` pour examiner la réserve.
 3. Si elle est **BON** ou **CORRECT**, saisir `0` pour terminer le tour.
 4. Répéter l'inspection entre les tours jusqu'à ce que son état soit **MAUVAIS**. La baisse de propreté est aléatoire : cela peut prendre plusieurs tours.
 5. Au menu, saisir `2` pour demander un entretien.
@@ -184,7 +184,7 @@ La réserve ne peut pas accueillir de personnage et est donc vide dans le scéna
 
 ## Tests
 
-Les tests automatisés sont écrits avec JUnit 5 et se trouvent dans `src/test/java`. Ils couvrent notamment les bâtiments, les déplacements et activités des personnages, la faim et la confiserie, le sommeil, les loups-garous, les rencontres, la réserve et le journal de simulation.
+Les tests automatisés sont écrits avec JUnit 5 et se trouvent dans `src/test/java`. Ils couvrent notamment les bâtiments, les déplacements et activités des personnages, la faim et la confiserie, le sommeil, les loups-garous, les rencontres et la réserve.
 
 Pour exécuter l'ensemble des tests :
 

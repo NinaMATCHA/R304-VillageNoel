@@ -14,7 +14,8 @@ import java.util.List;
 import static Utils.Generate.choose;
 import static Utils.Generate.tryChance;
 import static Utils.Generate.rd;
-import Utils.SimulationLog;
+import Utils.TurnMessages;
+
 
 public class SantaClaussVillage {
     private SantaClaus santa;
@@ -212,7 +213,7 @@ public class SantaClaussVillage {
         int target = rd(humanoids.size());
 
         // Les témoins humanoïdes perdent beaucoup de magie
-        SimulationLog.event(werewolf.getName() + " dévore " + humanoids.get(target).getName() + " !");
+        TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, werewolf.getName() + " dévore " + humanoids.get(target).getName() + " !");
         this.removeCharacter(humanoids.get(target));
         chosenBuilding.removeCharacter(humanoids.get(target));
         for (SimulatorCharacter witness : humanoids) {

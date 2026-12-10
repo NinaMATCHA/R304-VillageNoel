@@ -1,6 +1,7 @@
 package Characters.Humanoids;
 
 import Characters.SimulatorCharacter;
+import Utils.TurnMessages;
 import Abilities.Entertainable;
 import Abilities.Worker;
 import Building.SimulatorBuilding;
@@ -38,11 +39,11 @@ public class Lutin extends Humanoid implements Worker, Entertainable {
             prankTurnsLeft--;
 
             if (prankTurnsLeft == 0) {
-                System.out.println(getName() + " redevient un lutin normal.");
+                TurnMessages.add(TurnMessages.Category.FARCES, getName() + " redevient un lutin normal.");
             }
         } else if (rd(100) < TRANSFORMATION_CHANCE) {
             prankTurnsLeft = PRANK_DURATION;
-            System.out.println(getName() + " est devenu un lutin prankeur !");
+            TurnMessages.add(TurnMessages.Category.FARCES, getName() + " est devenu un lutin prankeur !");
         }
     }
 
@@ -53,7 +54,7 @@ public class Lutin extends Humanoid implements Worker, Entertainable {
 
         Prank[] pranks = Prank.values();
         Prank prank = pranks[new Random().nextInt(pranks.length)];
-        System.out.println(getName() + " fait une farce... : " + prank.getLabel());
+        TurnMessages.add(TurnMessages.Category.FARCES, getName() + " fait une farce... : " + prank.getLabel());
 
         ArrayList<SimulatorCharacter> characterPresentInBuilding = building.getPresentCharacters();
 
