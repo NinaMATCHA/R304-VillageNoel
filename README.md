@@ -28,15 +28,23 @@ mvn package
 java -cp target/classes Main
 ```
 
-À la question « Voulez-vous jouer un tour ? (o/n) », répondre `o` pour commencer. Toute autre réponse termine le programme.
+À la question « Voulez-vous jouer un tour ? (o/n) », répondre `o` pour commencer, puis choisir une difficulté (1 à 3). Toute autre réponse à la première question termine le programme.
 
 ## Règles du jeu
 
-La partie peut durer au maximum 50 tours. À chaque tour, le programme fait évoluer le village, affiche les événements, puis propose au joueur jusqu'à trois actions avec le menu du Père Noël. Le choix `0` permet de terminer les actions et de passer au tour suivant ; il n'est pas obligatoire d'utiliser les trois actions.
+Au démarrage d'une partie, le joueur choisit une difficulté. Elle détermine le nombre d'actions disponibles par tour et le seuil de magie à atteindre pour gagner :
+
+| Difficulté | Actions par tour | Magie pour gagner |
+|---|---:|---:|
+| Facile | 4 | 2 000 |
+| Normale | 3 | 2 500 |
+| Difficile | 2 | 3 000 |
+
+La partie peut durer au maximum 50 tours. À chaque tour, le programme fait évoluer le village, affiche les événements, puis propose au joueur ses actions avec le menu du Père Noël. Le choix `0` permet de terminer les actions et de passer au tour suivant ; il n'est pas obligatoire d'utiliser toutes les actions.
 
 Le niveau de magie affiché est la somme de la magie des personnages actuellement présents dans les bâtiments. Les personnages qui n'occupent aucun bâtiment ne sont donc pas comptabilisés.
 
-- **Victoire :** atteindre au moins 2 000 points de magie.
+- **Victoire :** atteindre le seuil de magie de la difficulté choisie.
 - **Défaite :** tomber à 0 point de magie ou moins.
 - **Fin de partie :** atteindre la limite de 50 tours sans avoir atteint l'un de ces seuils.
 

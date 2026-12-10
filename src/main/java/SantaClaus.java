@@ -78,7 +78,11 @@ public class SantaClaus {
      * @param scanner
      */
     public void play(ArrayList<SimulatorBuilding> buildings, Scanner scanner) {
-        int nbAction = 3;
+        play(buildings, scanner, 3);
+    }
+
+    public void play(ArrayList<SimulatorBuilding> buildings, Scanner scanner, int actionsPerTurn) {
+        int nbAction = actionsPerTurn;
 
         while (nbAction > 0) {
             System.out.println("\n--- Menu du Père Noël (" + nbAction + " action(s) restante(s)) ---");

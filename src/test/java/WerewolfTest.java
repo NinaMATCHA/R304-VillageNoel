@@ -1,3 +1,6 @@
+import Building.Cleanliness;
+import Building.Enclosure;
+import Building.Playground;
 import Characters.Creatures.Werewolves.AlphaCouple;
 import Characters.Creatures.Werewolves.Colony;
 import Characters.Creatures.Werewolves.Pack;
@@ -127,9 +130,9 @@ public class WerewolfTest {
 
     @Test
     void hurlementDominantProvoqueUneSoumissionOuUneAgressivite() {
-        // permet de verifier que les sorties soient celles attendues
-        
-        
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(output));
 
         try {
             alphaMale.howl(Howl.HowlType.DOMINANT);
@@ -226,5 +229,39 @@ public class WerewolfTest {
         assertFalse(left);
         assertEquals("Human", member.getRace());
         assertSame(pack, member.getPack());
+    }
+
+    @Test
+    void dominationEstImpossiblePourUnLoupSansRang() {
+        Werewolf loneWolf = pack.getMembers().get(0);
+        loneWolf.loneWolf();
+
+        assertNull(loneWolf.getRank());
+        assertFalse(loneWolf.domination(alphaMale));
+        assertDoesNotThrow(colony::evolvePacks);
+    }
+
+    @Test
+    void movePackIgnoreUneDestinationQuiNAcceptePasTousSesMembres() {
+        Enclosure enclosure = new Enclosure(50, 10, Cleanliness.BON, false);
+        Werewolf resident = createWerewolf("Résident", Gender.M, AgeCat.ADULT, Rank.BETA);
+        enclosure.welcomeCharacter(resident);
+
+        Playground playground = new Playground(50, 10, Cleanliness.BON);
+        playground.welcomeCharacter(alphaMale);
+        playground.welcomeCharacter(alphaFemale);
+        for (Werewolf member : pack.getMembers()) {
+            playground.welcomeCharacter(member);
+        }
+        pack.getMembers().get(0).setRace("Human");
+
+        assertTrue(enclosure.canAccept(alphaMale));
+        assertFalse(enclosure.canAccept(pack.getMembers().get(0)));
+
+        assertDoesNotThrow(() -> pack.movePack(enclosure));
+
+        assertSame(playground, alphaMale.getCurrentBuilding());
+        assertSame(playground, pack.getMembers().get(0).getCurrentBuilding());
+        assertEquals(1, enclosure.getCurrentCapacity());
     }
 }

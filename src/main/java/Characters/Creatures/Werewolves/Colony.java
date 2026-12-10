@@ -158,10 +158,20 @@ public class Colony {
             pack.updateHierarchy();
         }
         checkForNewPack();
+        ArrayList<Werewolf> rankedWerewolves = new ArrayList<>();
+        for (Werewolf werewolf : getAllWerewolves()) {
+            if (werewolf.getRank() != null && werewolf.getRace().equals("Werewolf")) {
+                rankedWerewolves.add(werewolf);
+            }
+        }
+        if (rankedWerewolves.size() < 2) {
+            return;
+        }
+
         int i = 0;
         while (tryChance(50, 10, i)) {
-            Werewolf member = choose(getAllWerewolves());
-            Werewolf other = choose(getAllWerewolves());
+            Werewolf member = choose(rankedWerewolves);
+            Werewolf other = choose(rankedWerewolves);
             if (member != other) {
                 member.domination(other);
             }

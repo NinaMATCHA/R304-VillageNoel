@@ -138,10 +138,29 @@ public class Pack {
             SimulationLog.detail("Le couple alpha est déjà dans ce bâtiment.");
             return;
         }
-        if (!destination.canAccept(couple.getMale())) {
+
+        ArrayList<Werewolf> packMembers = new ArrayList<>();
+        packMembers.add(couple.getMale());
+        packMembers.add(couple.getFemale());
+        packMembers.addAll(members);
+
+        int charactersToMove = 0;
+        for (Werewolf werewolf : packMembers) {
+            if (werewolf.getCurrentBuilding() != destination) {
+                if (!destination.canAccept(werewolf)) {
+                    SimulationLog.detail("Le bâtiment ne peut pas accueillir toute la meute.");
+                    return;
+                }
+                charactersToMove++;
+            }
+        }
+
+        int availableCapacity = destination.getMaxCapacity() - destination.getCurrentCapacity();
+        if (charactersToMove > availableCapacity) {
             SimulationLog.detail("Le bâtiment ne peut pas accueillir la meute.");
             return;
         }
+
         couple.getMale().move(destination);
         couple.getFemale().move(destination);
         for (Werewolf member : members) {

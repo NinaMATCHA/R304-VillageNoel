@@ -189,6 +189,10 @@ public class Werewolf extends Creature {
      * @return true si la domination est réussie, false sinon
      */
     public boolean domination(Werewolf other) {
+        if (other == null || this.getRank() == null || other.getRank() == null) {
+            SimulationLog.detail("La domination est impossible sans rang hiérarchique.");
+            return false;
+        }
 
         // Impossible de dominer la femelle alpha
         if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {

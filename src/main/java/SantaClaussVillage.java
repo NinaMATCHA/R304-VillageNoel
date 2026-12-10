@@ -152,11 +152,12 @@ public class SantaClaussVillage {
                 SimulatorBuilding destination = destinations.get(rd(destinations.size()));
                 character.move(destination);
             }
-            for (Pack pack : colony.getPacks()) {
-                SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
-                if (destination.canAccept(pack.getCouple().getMale())) {
-                    pack.movePack(destination);
-                }
+        }
+
+        for (Pack pack : colony.getPacks()) {
+            SimulatorBuilding destination = currentBuildings.get(rd(currentBuildings.size()));
+            if (destination.canAccept(pack.getCouple().getMale())) {
+                pack.movePack(destination);
             }
         }
     }

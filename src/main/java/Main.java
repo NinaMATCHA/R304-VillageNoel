@@ -31,14 +31,14 @@ import Utils.SimulationLog;
 import static Utils.Generate.tryChance;
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 
 
 public class Main {
 
-    /** Magie totale du village à atteindre pour gagner / en dessous de laquelle on perd. */
-    private static final int WIN_MAGIC = 2500;
     private static final int LOSE_MAGIC = 0;
+    private static final int MAX_TURNS = 50;
 
     private static void title(String text) {
         System.out.println("\n==================== " + text + " ====================");
@@ -62,7 +62,7 @@ public class Main {
         village.checkForMeltingSnowmen();
         village.updateCharacterHungerMeter(turn);
         int i = 0;
-        while (tryChance(30,15, i)) {
+        while (tryChance(40,20, i)) {
             village.funeralEncounter();
             i++;
         }
@@ -75,6 +75,33 @@ public class Main {
         if (!building.welcomeCharacter(character)) {
             String nom = building.getClass().getSimpleName();
             System.out.println(" /!\\ " + character.getName() + " N'a pas pus rentrer dans " + nom);
+        }
+    }
+
+    private static Difficulty chooseDifficulty(Scanner scanner) {
+        while (true) {
+            System.out.println("\nChoisissez une difficulté :");
+            System.out.println("1. Facile (4 actions par tour, victoire à 2000 points de magie)");
+            System.out.println("2. Normale (3 actions par tour, victoire à 2500 points de magie)");
+            System.out.println("3. Difficile (2 actions par tour, victoire à 3000 points de magie)");
+            System.out.print("Votre choix : ");
+
+            try {
+                int choice = scanner.nextInt();
+                switch (choice) {
+                    case 1:
+                        return Difficulty.EASY;
+                    case 2:
+                        return Difficulty.NORMAL;
+                    case 3:
+                        return Difficulty.HARD;
+                    default:
+                        System.out.println("Choix invalide : entrez 1, 2 ou 3.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Choix invalide : entrez un nombre.");
+                scanner.nextLine();
+            }
         }
     }
 
@@ -115,13 +142,13 @@ public class Main {
         BellTower tower = new BellTower(30, Cleanliness.BON);
         MaleCabin maleCabin = new MaleCabin(40, 5, Cleanliness.CORRECT);
         FemaleCabin femaleCabin = new FemaleCabin(40, 5, Cleanliness.CORRECT);
-        Enclosure enclosure = new Enclosure(60, 3, Cleanliness.MAUVAIS, false);
+        Enclosure enclosure = new Enclosure(60, 30, Cleanliness.MAUVAIS, false);
         Confectionery confectionery = new Confectionery(50, 5, Cleanliness.BON);
         Workshop workshop = new Workshop(100, 4, Cleanliness.CORRECT);
-        Office office = new Office(35, 2, Cleanliness.BON);
+        Office office = new Office(35, 5, Cleanliness.BON);
         StockRoom stock = new StockRoom(25, 0, Cleanliness.BON);
-        School school = new School(60, 6, Cleanliness.CORRECT);
-        Playground playground = new Playground(80, 8, Cleanliness.CORRECT);
+        School school = new School(60, 12, Cleanliness.CORRECT);
+        Playground playground = new Playground(80, 15, Cleanliness.CORRECT);
 
         ArrayList<SimulatorBuilding> buildings = new ArrayList<>(List.of(
             house, tower, maleCabin, femaleCabin, enclosure, confectionery, workshop, office, stock,
@@ -156,9 +183,11 @@ public class Main {
         System.out.println("Voulez-vous jouer un tour ? (o/n)");
         Scanner scanner = new Scanner(System.in);
         if (scanner.hasNext() && scanner.next().equalsIgnoreCase("o")) {
+            Difficulty difficulty = chooseDifficulty(scanner);
+            System.out.println("Difficulté choisie : " + difficulty.getLabel() + ".");
             int turn = 1;
             boolean playing = true;
-            while (playing && turn <= 50) {
+            while (playing && turn <= MAX_TURNS) {
                 System.out.println("\n*** TOUR " + turn + " ***");
                 SimulationLog.beginTurn();
                 try {
@@ -171,14 +200,14 @@ public class Main {
                 }
                 int magic = tower.countMagicLevel(buildings);
                 System.out.println("Heure : " + tower.getTime() + " | magie totale : " + magic);
-                if (magic >= WIN_MAGIC) {
+                if (magic >= difficulty.getVictoryMagic()) {
                     System.out.println("VICTOIRE ! La tournée du Père Noël peut partir.");
                     playing = false;
                 } else if (magic <= LOSE_MAGIC) {
                     System.out.println("DEFAITE : la magie de Noël est trop faible.");
                     playing = false;
                 } else {
-                    santa.play(buildings, scanner);
+                    santa.play(buildings, scanner, difficulty.getActionsPerTurn());
                     turn++;
                 }
             }
