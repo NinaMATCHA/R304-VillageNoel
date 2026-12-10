@@ -4,17 +4,23 @@ import Characters.SimulatorCharacter;
 import Food.Food;
 import Food.FoodType;
 import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 public class StockRoom extends SimulatorBuilding {
 
-    private List<Food> stock = new ArrayList<>();
+    private final Map<FoodType, Integer> stock = new EnumMap<>(FoodType.class);
 
     public StockRoom(double area, int maxCapacity, Cleanliness cleanliness) {
         super(area, maxCapacity, cleanliness);
     }
 
-    public List<Food> getStock() {
+    /**
+     * Retourne le stock regroupé par type de nourriture et quantité.
+     */
+    public Map<FoodType, Integer> getStock() {
         return stock;
     }
 
@@ -33,9 +39,15 @@ public class StockRoom extends SimulatorBuilding {
      * @param food
      */
     public void addFood(Food food) {
-        if (food != null) {
-            stock.add(food);
+        if (food == null) {
+            return;
         }
+
+        FoodType type = findFoodType(food);
+        if (type == null) {
+            throw new IllegalArgumentException("Type de nourriture inconnu : " + food.getName());
+        }
+        addFood(type, 1);
     }
 
     /**
@@ -47,9 +59,8 @@ public class StockRoom extends SimulatorBuilding {
         if (type == null || quantity <= 0) {
             return;
         }
-        for (int i = 0; i < quantity; i++) {
-            stock.add(new Food(type));
-        }
+        // Integer qui permet d'ajouter la quantite
+        stock.merge(type, quantity, Integer::sum);
     }
 
     /**
@@ -57,20 +68,36 @@ public class StockRoom extends SimulatorBuilding {
      * @param food
      */
     public void removeFood(Food food) {
-        stock.remove(food);
+        if (food == null) {
+            return;
+        }
+
+        FoodType type = findFoodType(food);
+        if (type != null) {
+            removeFood(type, 1);
+        }
+    }
+
+    private void removeFood(FoodType type, int quantity) {
+        int remaining = stock.getOrDefault(type, 0) - quantity;
+        if (remaining > 0) {
+            stock.put(type, remaining);
+        } else {
+            stock.remove(type);
+        }
+    }
+
+    private FoodType findFoodType(Food food) {
+        for (FoodType type : FoodType.values()) {
+            if (type.getName().equals(food.getName())) {
+                return type;
+            }
+        }
+        return null;
     }
 
     public int countFood(FoodType type) {
-        if (type == null) {
-            return 0;
-        }
-        int count = 0;
-        for (Food f : stock) {
-            if (f != null && type.getName().equals(f.getName())) {
-                count++;
-            }
-        }
-        return count;
+        return type == null ? 0 : stock.getOrDefault(type, 0);
     }
 
     public boolean hasFood(FoodType type) {
@@ -82,16 +109,11 @@ public class StockRoom extends SimulatorBuilding {
      * ou null si le stock n'en contient pas.
      */
     public Food takeFood(FoodType type) {
-        if (type == null) {
+        if (!hasFood(type)) {
             return null;
         }
-        for (int i = 0; i < stock.size(); i++) {
-            Food f = stock.get(i);
-            if (f != null && type.getName().equals(f.getName())) {
-                return stock.remove(i);
-            }
-        }
-        return null;
+        removeFood(type, 1);
+        return new Food(type);
     }
 
     /**
@@ -119,9 +141,14 @@ public class StockRoom extends SimulatorBuilding {
      * Méthode qui affiche la nourriture actuelle en stock
      */
     public void showFood() {
-        for (int i = 0; i < stock.size(); i++) {
-            Food f = stock.get(i);
-            System.out.println((i + 1) + ". " + f.getName() + " = " + f.getValue());
+        // Iterator qui permet de parcourir
+        Iterator<Map.Entry<FoodType, Integer>> iterator = stock.entrySet().iterator();
+        int i = 1;
+        while (iterator.hasNext()) {
+            Map.Entry<FoodType, Integer> entry = iterator.next();
+            FoodType type = entry.getKey();
+            System.out.println(i++ + ". " + type.getName()
+                    + " x" + entry.getValue() + " = " + type.getValue() + " par portion");
         }
     }
 }

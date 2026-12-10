@@ -9,6 +9,8 @@ import Food.FoodType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -47,11 +49,29 @@ public class StockRoomTest {
         stockRoom.addFood(FoodType.BISCUIT, 3);
         stockRoom.addFood(FoodType.GUIMAUVE, 2);
 
+        assertEquals(4, stockRoom.getStock().get(FoodType.BISCUIT));
+        assertEquals(2, stockRoom.getStock().get(FoodType.GUIMAUVE));
         assertEquals(4, stockRoom.countFood(FoodType.BISCUIT), "Il doit y avoir 4 biscuits en stock.");
         assertEquals(2, stockRoom.countFood(FoodType.GUIMAUVE), "Il doit y avoir 2 guimauves en stock.");
         assertEquals(0, stockRoom.countFood(FoodType.CHOCOLAT_CHAUD), "Il ne doit pas y avoir de chocolat chaud.");
         assertTrue(stockRoom.hasFood(FoodType.BISCUIT));
         assertFalse(stockRoom.hasFood(FoodType.CHOCOLAT_CHAUD));
+    }
+
+    @Test
+    void testShowFoodAfficheLesQuantites() {
+        stockRoom.addFood(FoodType.BISCUIT, 3);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(output));
+
+        try {
+            stockRoom.showFood();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        assertTrue(output.toString().contains("biscuit x3"));
     }
 
     @Test

@@ -158,6 +158,15 @@ public class Colony {
             pack.updateHierarchy();
         }
         checkForNewPack();
+        int i = 0;
+        while (tryChance(50, 10, i)) {
+            Werewolf member = choose(getAllWerewolves());
+            Werewolf other = choose(getAllWerewolves());
+            if (member != other) {
+                member.domination(other);
+            }
+            i++;
+        }
     }
 
     /**
