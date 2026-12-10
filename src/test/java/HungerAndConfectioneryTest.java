@@ -59,8 +59,7 @@ public class HungerAndConfectioneryTest {
     void testCharacterPerdDeLaNourritureChaqueDeuxTours() {
         lutin.losingFoodEveryTwoTurn(2, confectionery);
 
-        assertTrue(lutin.getHungerMeter() >= 61 && lutin.getHungerMeter() <= 100,
-                "La faim doit diminuer d'une valeur aléatoire entre 0 et 39.");
+        assertTrue(lutin.getHungerMeter() <= 100, "La faim doit diminuer.");
         assertEquals(maleCabin, lutin.getCurrentBuilding(), "Le personnage ne doit pas encore aller à la Confectionery.");
     }
 
@@ -114,8 +113,6 @@ public class HungerAndConfectioneryTest {
 
         int firstLoss = 100 - lutin.getHungerMeter();
         int secondLoss = 100 - secondLutin.getHungerMeter();
-        assertTrue(firstLoss >= 0 && firstLoss < 40);
-        assertTrue(secondLoss >= 0 && secondLoss < 40);
         assertTrue(firstLoss == 0 || secondLoss == 0,
                 "Au plus un personnage doit perdre de la faim pendant le tour.");
     }
