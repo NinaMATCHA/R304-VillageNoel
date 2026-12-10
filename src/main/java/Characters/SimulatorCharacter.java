@@ -256,10 +256,6 @@ public abstract class SimulatorCharacter {
      * @param destination le batiment ou partir
      */
     public void move(SimulatorBuilding destination) {
-        if (currentBuilding == null) {
-            return;
-        }
-
         if (destination == null || destination == currentBuilding) {
             return;
         }
@@ -292,7 +288,9 @@ public abstract class SimulatorCharacter {
             }
 
         }
-        startingBuilding.removeCharacter(this);
+        if (startingBuilding != null) {
+            startingBuilding.removeCharacter(this);
+        }
     }
 
     /**
