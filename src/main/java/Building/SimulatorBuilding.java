@@ -109,7 +109,6 @@ public abstract class SimulatorBuilding {
 
     /**
      * Méthode qui affiche les personnages actuel dans le bâtiment avec leurs informations
-     * @return String
      */
     public void showActualCharactersInBuildingAndBuildingInfo() {
         StringBuilder result = new StringBuilder("Caracteristique du batiment : " + area + " m², "
@@ -124,7 +123,7 @@ public abstract class SimulatorBuilding {
 
     /**
      * Méthode qui vérifie si le bâtiment peut etre nettoyé ou non
-     * @return
+     * @return true ou false selon les cas
      */
     public boolean canBeCleanUp() {
         return cleanliness == Cleanliness.MAUVAIS && currentCapacity == 0;
