@@ -1,10 +1,9 @@
 package Characters.Creatures;
 
 import Abilities.Entertainable;
-import Abilities.Worker;
 import Characters.SimulatorCharacter;
 
-public abstract class Creature extends SimulatorCharacter implements Worker, Entertainable {
+public abstract class Creature extends SimulatorCharacter implements Entertainable {
 
     public Creature() {
         super();

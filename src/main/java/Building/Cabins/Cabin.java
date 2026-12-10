@@ -6,7 +6,7 @@ import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 import java.util.ArrayList;
 
-public class Cabin extends SimulatorBuilding {
+public sealed class Cabin extends SimulatorBuilding permits FemaleCabin, MaleCabin {
 
     public Cabin(double area, int maxCapacity, Cleanliness cleanliness) {
         super(area, maxCapacity, cleanliness);

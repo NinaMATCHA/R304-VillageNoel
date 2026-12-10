@@ -8,6 +8,6 @@ public interface Worker {
 
     default void work() {
         System.out.print(getName() + " Le " + getRace() + " Travaille.");
-        setMagic(getMagic() + 10);
+        setMagic(getMagic() + 5);
     }
 }

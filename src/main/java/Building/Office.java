@@ -1,9 +1,14 @@
 package Building;
 
+import Characters.Humanoids.Elf;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 import java.util.ArrayList;
 
+
+/**
+ * Classe représentant un bureau de poste des elfs, seul les elfs peuvent y travailler
+ */
 public class Office extends SimulatorBuilding {
 
     public Office(double area, int maxCapacity, Cleanliness cleanliness) {
@@ -26,7 +31,9 @@ public class Office extends SimulatorBuilding {
     public void workEveryone() {
         ArrayList<SimulatorCharacter> charactersPresent = getPresentCharacters();
         for (int i = 0; i < getCurrentCapacity(); i++) {
-            charactersPresent.get(i).doActivity();
+            if (charactersPresent.get(i) instanceof Elf) {
+                ((Elf) charactersPresent.get(i)).work();
+            }
         }
     }
 }

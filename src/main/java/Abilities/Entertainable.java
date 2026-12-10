@@ -8,6 +8,6 @@ public interface Entertainable {
 
     default void play() {
         System.out.print(getName() + " Le " + getRace() + " se divertit.");
-        setMagic(getMagic() + 15);
+        setMagic(getMagic() + 10);
     }
 }

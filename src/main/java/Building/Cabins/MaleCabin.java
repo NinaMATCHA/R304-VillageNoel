@@ -4,7 +4,7 @@ import Building.Cleanliness;
 import Characters.Humanoids.Humanoid;
 import Characters.SimulatorCharacter;
 
-public class MaleCabin extends Cabin {
+public non-sealed class MaleCabin extends Cabin {
 
     public MaleCabin(double area, int maxCapacity, Cleanliness cleanliness) {
         super(area, maxCapacity, cleanliness);
