@@ -11,7 +11,8 @@ import java.util.List;
 
 import static Utils.Generate.choose;
 import static Utils.Generate.rd;
-import Utils.SimulationLog;
+import Utils.TurnMessages;
+
 
 /**
  * Class mère SimulatorCharacter qui recupère toutes les informations des characters
@@ -144,7 +145,8 @@ public abstract class SimulatorCharacter {
      * Méthode qui fait les bruits des créatures
      */
     public void doNoise() {
-        System.out.println("Coucou, je suis " + getRace() + ", je m'appelle " + getName() + " et j'ai " + getAge() + " ans.");
+        TurnMessages.add(TurnMessages.Category.PERSONNAGES,
+                "Coucou, je suis " + getRace() + ", je m'appelle " + getName() + " et j'ai " + getAge() + " ans.");
     }
 
     /**
@@ -154,21 +156,20 @@ public abstract class SimulatorCharacter {
      */
     public boolean eat(Food food) {
         if (sleep()) {
-            SimulationLog.detail(getName() + " est entrain de dormir...");
+            TurnMessages.add(TurnMessages.Category.PERSONNAGES, getName() + " est entrain de dormir...");
             return false;
         }
         if (!(getCurrentBuilding() instanceof Confectionery)) {
-            SimulationLog.detail(getName() + " ne peut pas manger car il n'est pas dans une confiserie.");
             return false;
         }
         if (food == null) {
-            SimulationLog.detail(getName() + " n'a rien à manger.");
+            TurnMessages.add(TurnMessages.Category.NOURRITURE, getName() + " n'a rien à manger.");
             return false;
         }
 
         int hungerGain = food.getValue();
         setHungerMeter(Math.min(100, getHungerMeter() + hungerGain));
-        SimulationLog.detail(getName() + " mange " + food.getName() + " (faim : " + getHungerMeter() + ").");
+        TurnMessages.add(TurnMessages.Category.NOURRITURE, getName() + " mange " + food.getName() + " (faim : " + getHungerMeter() + ").");
         return true;
     }
 
@@ -196,7 +197,7 @@ public abstract class SimulatorCharacter {
      */
     public boolean sleep() {
         if (getTirednessMeter() == 0 ) {
-            SimulationLog.detail(getName() + " s'endort...");
+            TurnMessages.add(TurnMessages.Category.PERSONNAGES, getName() + " s'endort...");
             return true;
         }
         else {
@@ -210,11 +211,11 @@ public abstract class SimulatorCharacter {
      */
     public boolean doActivity() {
         if (!sleep() && !eat(new Food(choose(foodTypes)))) {
-            SimulationLog.detail(getName() + " pars faire son activité...");
+            TurnMessages.add(TurnMessages.Category.ACTIVITES, getName() + " pars faire son activité...");
             return true;
         }
         else {
-            SimulationLog.detail(getName() + " est en train de dormir ou de manger.");
+            TurnMessages.add(TurnMessages.Category.PERSONNAGES, getName() + " est en train de dormir ou de manger.");
             return false;
         }
     }
@@ -226,11 +227,11 @@ public abstract class SimulatorCharacter {
      */
     public int changeMagic(int magic) {
         if (doActivity()) {
-            SimulationLog.detail(getName() + " s'amuse et gagne de la magie de Noel");
+            TurnMessages.add(TurnMessages.Category.ACTIVITES, getName() + " s'amuse et gagne de la magie de Noel");
             magic += 10;
         }
         else {
-            SimulationLog.detail(getName() + " ne fait rien, sa magie descend.");
+            TurnMessages.add(TurnMessages.Category.ACTIVITES, getName() + " ne fait rien, sa magie descend.");
             magic -= 10;
         }
         return magic;
@@ -271,19 +272,19 @@ public abstract class SimulatorCharacter {
 
         String nom = destination.getClass().getSimpleName();
         if (!(this instanceof Werewolf)) {
-            SimulationLog.event(getName() + " s'est deplace dans : " + nom);
+            TurnMessages.add(TurnMessages.Category.DEPLACEMENTS, getName() + " s'est deplace dans : " + nom);
 
             if (destination instanceof Playground) {
-                SimulationLog.detail(getName() + " va jouer dans le terrain de jeu !");
+                TurnMessages.add(TurnMessages.Category.ACTIVITES, getName() + " va jouer dans le terrain de jeu !");
                 ((Playground) destination).doActivity();
             } else if (destination instanceof Shop) {
-                SimulationLog.detail(getName() + " va faire du shopping !");
+                TurnMessages.add(TurnMessages.Category.ACTIVITES, getName() + " va faire du shopping !");
                 ((Shop) destination).doActivity();
             } else if (destination instanceof School) {
-                SimulationLog.detail(getName() + " va a l'ecole !");
+                TurnMessages.add(TurnMessages.Category.ACTIVITES, getName() + " va a l'ecole !");
                 ((School) destination).doActivity();
             } else if (destination instanceof Office) {
-                SimulationLog.detail(getName() + " va travailler !");
+                TurnMessages.add(TurnMessages.Category.ACTIVITES, getName() + " va travailler !");
                 ((Office) destination).workEveryone();
             }
 
@@ -300,9 +301,9 @@ public abstract class SimulatorCharacter {
         if (turn % TURN_BEFORE_LOSING_FOOD != 0) {
             return;
         } else {
-            setHungerMeter(Math.max(0, getHungerMeter() - rd(40)));
+            setHungerMeter(Math.max(0, getHungerMeter() - rd(70)));
             if (getHungerMeter() <= 10) {
-                SimulationLog.event(getName() + " est affamé et cherche la confiserie.");
+                TurnMessages.add(TurnMessages.Category.NOURRITURE, getName() + " est affamé et cherche la confiserie.");
                 if (confectionery != null && getCurrentBuilding() != confectionery && confectionery.canAccept(this)) {
                     this.move(confectionery);
                 }
@@ -329,7 +330,7 @@ public abstract class SimulatorCharacter {
             }
             Food taken = stockRoom.takeFood(type);
             if (taken == null) {
-                SimulationLog.detail("Plus de " + type.getName() + " en stock !");
+                TurnMessages.add(TurnMessages.Category.NOURRITURE, "Plus de " + type.getName() + " en stock !");
                 break;
             }
             if (!eat(taken)) {
@@ -349,13 +350,15 @@ public abstract class SimulatorCharacter {
         if (turn % TURN_BEFORE_GETTING_TIRED != 0) {
             return;
         } else {
-            setTirednessMeter(Math.max(0, getTirednessMeter() - rd(20)));;
+            setTirednessMeter(Math.max(0, getTirednessMeter() - rd(70)));;
             if (getTirednessMeter() == 0) {
-                SimulationLog.event(getName() + " est épuisé et va dormir.");
+                TurnMessages.add(TurnMessages.Category.PERSONNAGES, getName() + " est épuisé et va dormir.");
                 setMagic(Math.max(0, getMagic() - 20));
                 if (getGender() == Gender.M) {
+                    TurnMessages.add(TurnMessages.Category.PERSONNAGES, getName() + " va dormir dans la cabane des hommes.");
                     this.move(maleCabin);
                 } else if (getGender() == Gender.F) {
+                    TurnMessages.add(TurnMessages.Category.PERSONNAGES, getName() + " va dormir dans la cabane des femmes.");
                     this.move(femaleCabin);
                 }
             }

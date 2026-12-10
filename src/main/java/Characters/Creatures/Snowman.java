@@ -1,7 +1,8 @@
 package Characters.Creatures;
 
 import Building.SimulatorBuilding;
-import Utils.SimulationLog;
+import Utils.TurnMessages;
+
 
 public class Snowman extends Creature {
     private static final int MAX_TURNS_INDOOR = 3;
@@ -37,13 +38,13 @@ public class Snowman extends Creature {
 
         turnsIndoors++;
         if (turnsIndoors < MAX_TURNS_INDOOR) {
-            SimulationLog.detail("Le bonhomme de neige " + getName() + " commence a fondre (" + turnsIndoors + " / " + MAX_TURNS_INDOOR + ")");
+            TurnMessages.add(TurnMessages.Category.PERSONNAGES, "Le bonhomme de neige " + getName() + " commence a fondre (" + turnsIndoors + " / " + MAX_TURNS_INDOOR + ")");
             return false;
         }
 
         alive = false;
         building.removeCharacter(this);
-        SimulationLog.event(getName() + " a fondu.");
+        TurnMessages.add(TurnMessages.Category.PERSONNAGES, getName() + " a fondu.");
         return true;
     }
 }

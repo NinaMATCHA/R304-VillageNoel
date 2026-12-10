@@ -1,6 +1,7 @@
 package Characters.Creatures.Werewolves;
 import Characters.Creatures.Creature;
-import Utils.SimulationLog;
+import Utils.TurnMessages;
+
 
 import static Utils.Generate.rd;
 
@@ -115,13 +116,12 @@ public class Werewolf extends Creature {
 
     @Override
     public String toString() {
-        return "Werewolf{"
-                + ", strength=" + this.strength
-                + ", dominationFactor=" + this.dominationFactor
-                + ", rank=" + this.rank
-                + ", level=" + this.level
-                + ", impetuosityFactor=" + this.impetuosityFactor
-                + '}';
+        return "\n" + this.getName() + " : " +
+                "strength : " + this.strength
+                + " | dominationFactor : " + this.dominationFactor
+                + " | rank : " + this.rank
+                + " | level : " + this.level
+                + " | impetuosityFactor : " + this.impetuosityFactor;
     }
 
     /**
@@ -130,7 +130,7 @@ public class Werewolf extends Creature {
      */
     public void howl(Howl.HowlType type) {
         Howl howl = new Howl(this, type);
-        SimulationLog.detail(this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
+        TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, this.getName() + " hurle : AOUUUUU ! (" + type + ") ");
 
         if (this.colony != null) {
             this.colony.broadcastHowl(howl);
@@ -139,7 +139,7 @@ public class Werewolf extends Creature {
 
     private void respond(Howl.HowlType type) {
         Howl response = new Howl(this, type, true);
-        SimulationLog.detail(this.getName() + " répond : AOUUUUU ! (" + type + ") ");
+        TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, this.getName() + " répond : AOUUUUU ! (" + type + ") ");
 
         if (this.colony != null) {
             this.colony.broadcastHowl(response);
@@ -189,25 +189,29 @@ public class Werewolf extends Creature {
      * @return true si la domination est réussie, false sinon
      */
     public boolean domination(Werewolf other) {
+        if (other == null || this.getRank() == null || other.getRank() == null) {
+            TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "La domination est impossible sans rang hiérarchique.");
+            return false;
+        }
 
         // Impossible de dominer la femelle alpha
         if (other.getRank() == Rank.ALPHA && other.getGender().equals(Gender.F)) {
-            SimulationLog.detail("Impossible : c'est la femelle alpha !");
+            TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Impossible : c'est la femelle alpha !");
             return false;
 
         // Impossible quand l'adversaire est trop fort
         } else if (other.getRank() != Rank.OMEGA && impetuosityFactor * strength <= other.getStrength()) {
-            SimulationLog.detail("Impossible : l'adversaire semble trop fort...");
+            TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Impossible : l'adversaire semble trop fort...");
             this.dominationFactor -= 1;
             if (this.pack != null) { // Lance aggression
                 Howl aggression = new Howl(other, Howl.HowlType.AGGRESSIVE);
-                SimulationLog.detail(other.getName() + " devient agressif envers " + this.getName());
+                TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, other.getName() + " devient agressif envers " + this.getName());
             }
             return false;
 
         // Domination réussie
         } else if (other.getRank() == Rank.OMEGA || other.getLevel() < this.getLevel()) {
-            SimulationLog.detail("Domination");
+            TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Domination");
             this.dominationFactor++;
             other.dominationFactor--;
 
@@ -224,9 +228,9 @@ public class Werewolf extends Creature {
                 Rank tmp = this.getRank();
                 this.setRank(other.getRank());
                 other.setRank(tmp);
-                SimulationLog.detail("Rang échangé : " + this.getRank());
+                TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Rang échangé : " + this.getRank());
                 calculateLevel();
-                SimulationLog.detail("Niveau : " + this.getLevel());
+                TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Niveau : " + this.getLevel());
                 return true;
             }
         }
@@ -246,7 +250,7 @@ public class Werewolf extends Creature {
         }
         this.pack = null;
         this.rank = null;
-        SimulationLog.event(this.getName() + " est maintenant un lycanthrope solitaire.");
+        TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, this.getName() + " est maintenant un lycanthrope solitaire.");
     }
 
     /**
@@ -261,7 +265,7 @@ public class Werewolf extends Creature {
 
             if (rd(100) < leaveChance) {
                 leavePackAndEnclosure();
-                SimulationLog.event(this.getName()
+                TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, this.getName()
                         + " quitte définitivement sa meute et son enclos.");
                 return true;
             }
@@ -271,7 +275,7 @@ public class Werewolf extends Creature {
             this.setRace("Werewolf");
         }
 
-        SimulationLog.event(this.getName() + " se transforme en " + this.getRace() + "!");
+        TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, this.getName() + " se transforme en " + this.getRace() + "!");
         return false;
     }
 
@@ -284,7 +288,7 @@ public class Werewolf extends Creature {
         this.setRace("Human");
         if (forceLeave) {
             leavePackAndEnclosure();
-            SimulationLog.event(this.getName() + " quitte définitivement sa meute et son enclos.");
+            TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, this.getName() + " quitte définitivement sa meute et son enclos.");
             return true;
         }
         return false;

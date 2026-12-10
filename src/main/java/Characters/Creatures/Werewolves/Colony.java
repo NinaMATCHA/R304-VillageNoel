@@ -2,7 +2,8 @@ package Characters.Creatures.Werewolves;
 
 import Characters.SimulatorCharacter;
 import Building.SimulatorBuilding;
-import Utils.SimulationLog;
+import Utils.TurnMessages;
+
 import static Utils.Generate.*;
 
 import java.util.ArrayList;
@@ -142,7 +143,7 @@ public class Colony {
         if (turn % TURN_BEFORE_LOVING_SEASON != 0) {
                 return;
         } else {
-            SimulationLog.event("La saison des amoureux commence chez les lycanthropes !");
+            TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "La saison des amoureux commence chez les lycanthropes !");
             Pack pack = choose(packs);
             Werewolf male = pack.getCouple().getMale();
             Werewolf female = pack.getCouple().getFemale();
@@ -158,10 +159,20 @@ public class Colony {
             pack.updateHierarchy();
         }
         checkForNewPack();
+        ArrayList<Werewolf> rankedWerewolves = new ArrayList<>();
+        for (Werewolf werewolf : getAllWerewolves()) {
+            if (werewolf.getRank() != null && werewolf.getRace().equals("Werewolf")) {
+                rankedWerewolves.add(werewolf);
+            }
+        }
+        if (rankedWerewolves.size() < 2) {
+            return;
+        }
+
         int i = 0;
         while (tryChance(50, 10, i)) {
-            Werewolf member = choose(getAllWerewolves());
-            Werewolf other = choose(getAllWerewolves());
+            Werewolf member = choose(rankedWerewolves);
+            Werewolf other = choose(rankedWerewolves);
             if (member != other) {
                 member.domination(other);
             }
@@ -192,7 +203,7 @@ public class Colony {
     public void generateHowls() {
         int i = 0;
         Howl.HowlType type = null;
-        while (tryChance(80, 10, i)) {    
+        while (tryChance(50, 10, i)) {
             Werewolf member = choose(getAllWerewolves());
             switch (rd(4)) {
                 case 0 -> type = Howl.HowlType.PACK;
@@ -258,7 +269,7 @@ public class Colony {
                     this.newPack(newPack);
                     this.removeLoneWerewolf(male);
                     this.removeLoneWerewolf(female);
-                    SimulationLog.event("Un nouveau couple de loups-garous a été formé : " + male.getName() + " et " + female.getName());
+                    TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Un nouveau couple de loups-garous a été formé : " + male.getName() + " et " + female.getName());
                     break;
                 }
             }

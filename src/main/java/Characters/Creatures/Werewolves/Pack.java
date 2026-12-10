@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import Characters.SimulatorCharacter.Gender;
 import Characters.SimulatorCharacter;
 import Building.SimulatorBuilding;
-import Utils.SimulationLog;
+import Building.Enclosure;
+import Utils.TurnMessages;
+
 import static Utils.Generate.rd;
 
 /**
@@ -63,11 +65,11 @@ public class Pack {
     */
     public void reproduce(Werewolf male, Werewolf female) {
 
-        SimulationLog.event("Le couple alpha se reproduit !");
+        TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Le couple alpha se reproduit !");
         int nbBaby = rd(7) + 1;
         Rank litterRank = hasGamma() ? Rank.GAMMA : Rank.BETA;
 
-        SimulationLog.event("Le couple alpha a eu " + nbBaby + " bebes !");
+        TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Le couple alpha a eu " + nbBaby + " bebes !");
         for (int i = 0; i < nbBaby; i++) {
             Werewolf baby = new Werewolf(
                     "Louveteau " + (i + 1),
@@ -109,7 +111,7 @@ public class Pack {
         string.append(" ");
         string.append(couple.getFemale());
         string.append(" ");
-        string.append("Membres : ");
+        string.append("\n Membres : ");
         for (Werewolf member : members) {
             string.append(member.getName());
             string.append(" ");
@@ -135,18 +137,52 @@ public class Pack {
 
     public void movePack(SimulatorBuilding destination) {
         if (couple.getMale().getCurrentBuilding() == destination) {
-            SimulationLog.detail("Le couple alpha est déjà dans ce bâtiment.");
+            TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Le couple alpha est déjà dans ce bâtiment.");
             return;
         }
-        if (!destination.canAccept(couple.getMale())) {
-            SimulationLog.detail("Le bâtiment ne peut pas accueillir la meute.");
+
+        ArrayList<Werewolf> packMembers = new ArrayList<>();
+        packMembers.add(couple.getMale());
+        packMembers.add(couple.getFemale());
+        packMembers.addAll(members);
+
+        int charactersToMove = 0;
+        String enclosureRace = null;
+        if (destination instanceof Enclosure && destination.getCurrentCapacity() > 0) {
+            enclosureRace = destination.getPresentCharacters().get(0).getRace();
+        }
+
+        for (Werewolf werewolf : packMembers) {
+            if (werewolf.getCurrentBuilding() != destination) {
+                if (destination instanceof Enclosure) {
+                    if (enclosureRace == null) {
+                        enclosureRace = werewolf.getRace();
+                    } else if (!enclosureRace.equals(werewolf.getRace())) {
+                        TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS,
+                                "L'enclos ne peut pas accueillir toute la meute : ses membres doivent être de la même race.");
+                        return;
+                    }
+                } else if (!destination.canAccept(werewolf)) {
+                    TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Le bâtiment ne peut pas accueillir toute la meute.");
+                    return;
+                }
+                charactersToMove++;
+            }
+        }
+
+        int availableCapacity = destination.getMaxCapacity() - destination.getCurrentCapacity();
+        if (charactersToMove > availableCapacity) {
+            TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, "Le bâtiment ne peut pas accueillir la meute.");
             return;
         }
-        couple.getMale().move(destination);
-        couple.getFemale().move(destination);
-        for (Werewolf member : members) {
-            member.move(destination);
-            SimulationLog.detail(member.getName() + " s'est déplacé dans : " + destination.getClass().getSimpleName());
+
+        for (Werewolf werewolf : packMembers) {
+            SimulatorBuilding startingBuilding = werewolf.getCurrentBuilding();
+            werewolf.move(destination);
+            if (startingBuilding != destination && werewolf.getCurrentBuilding() == destination) {
+                TurnMessages.add(TurnMessages.Category.DEPLACEMENTS,
+                        werewolf.getName() + " s'est déplacé dans : " + destination.getClass().getSimpleName());
+            }
         }
     }
 
@@ -159,7 +195,7 @@ public class Pack {
         Werewolf alphaDechu = this.couple.getMale();
         if (alphaDechu != male) {
             if (rd(10) < 5) {
-                SimulationLog.event(alphaDechu.getName() + " a decide de quitter la meute !");
+                TurnMessages.add(TurnMessages.Category.LOUPS_GAROUS, alphaDechu.getName() + " a decide de quitter la meute !");
                 alphaDechu.loneWolf();
             } else {
                 addMember(alphaDechu);
