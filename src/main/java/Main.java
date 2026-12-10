@@ -82,8 +82,8 @@ public class Main {
         while (true) {
             System.out.println("\nChoisissez une difficulté :");
             System.out.println("1. Facile (4 actions par tour, victoire à 2000 points de magie)");
-            System.out.println("2. Normale (3 actions par tour, victoire à 2500 points de magie)");
-            System.out.println("3. Difficile (2 actions par tour, victoire à 3000 points de magie)");
+            System.out.println("2. Normale (3 actions par tour, victoire à 3000 points de magie)");
+            System.out.println("3. Difficile (2 actions par tour, victoire à 5000 points de magie)");
             System.out.print("Votre choix : ");
 
             try {
